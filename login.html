@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="EQUO — Acesso à plataforma de apoio à decisão para enfrentamento ao calor extremo e planejamento de arborização urbana em São Paulo.">
+  <title>EQUO — Acesso à Plataforma de Gestão e Arborização Urbana (São Paulo)</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+
+<body class="login-page">
+
+  <!-- Sprite SVG — Ícones reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <path d="M22 6l-10 7L2 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="M7 11V7a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="2" />
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linejoin="round" />
+        <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2" />
+      </symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24">
+        <path
+          d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="1" y1="1" x2="23" y2="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="M12 11v6M12 7v1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-help" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ══ Container Central com Divisão em Dois Painéis ══════════ -->
+  <main class="login-container" role="main">
+
+    <!-- ── Painel Esquerdo: Formulário de Autenticação ──────────── -->
+    <section class="login-panel-form" aria-labelledby="login-heading">
+
+      <!-- Marca e Identidade do Projeto -->
+      <div>
+        <div class="login-brand">
+          <span class="brand-logo-icon" aria-hidden="true">🌿</span>
+          <div class="brand-text">
+            <strong>EQUO</strong>
+            <small>Dados para cidades mais frescas, pessoas mais saudáveis</small>
+          </div>
+        </div>
+
+        <!-- Cabeçalho do formulário -->
+        <div class="login-intro">
+          <h1 id="login-heading" class="login-title">Bem-vindo de volta</h1>
+          <p class="login-sub">Acesse a plataforma de apoio à decisão para gestão de arborização urbana e enfrentamento
+            ao calor extremo em São Paulo.</p>
+        </div>
+
+        <!-- Alerta Geral de Erro -->
+        <div id="login-alert" class="login-alert" role="alert" hidden></div>
+
+        <!-- Formulário -->
+        <form id="login-form" novalidate aria-label="Formulário de acesso institucional à plataforma EQUO">
+
+          <!-- Campo E-mail -->
+          <div class="form-group">
+            <label for="email" class="form-label">E-mail institucional</label>
+            <div class="input-wrap">
+              <svg class="input-icon-left" aria-hidden="true">
+                <use href="#i-mail" />
+              </svg>
+              <input type="email" id="email" name="email" class="form-input" placeholder="demo@equo.local"
+                autocomplete="email" required aria-describedby="email-error">
+            </div>
+            <span class="field-error-msg" id="email-error" aria-live="polite"></span>
+          </div>
+
+          <!-- Campo Senha -->
+          <div class="form-group">
+            <label for="password" class="form-label">Senha de acesso</label>
+            <div class="input-wrap">
+              <svg class="input-icon-left" aria-hidden="true">
+                <use href="#i-lock" />
+              </svg>
+              <input type="password" id="password" name="password" class="form-input"
+                placeholder="Digite sua senha de acesso" autocomplete="current-password" required
+                aria-describedby="pass-error">
+              <button type="button" id="btn-toggle-pass" class="btn-toggle-pass" aria-label="Mostrar senha"
+                title="Mostrar ou ocultar senha">
+                <svg class="ic-eye" id="icon-eye" width="18" height="18" aria-hidden="true">
+                  <use href="#i-eye" />
+                </svg>
+                <svg class="ic-eye" id="icon-eye-off" width="18" height="18" aria-hidden="true" hidden>
+                  <use href="#i-eye-off" />
+                </svg>
+              </button>
+            </div>
+            <span class="field-error-msg" id="pass-error" aria-live="polite"></span>
+          </div>
+
+          <!-- Linha de Opções -->
+          <div class="form-options-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember" name="remember" checked>
+              <span>Lembrar neste navegador</span>
+            </label>
+            <a href="#esqueci" id="link-esqueci" class="link-forgot">Esqueci minha senha</a>
+          </div>
+
+          <!-- Botão Principal -->
+          <button type="submit" id="btn-login" class="btn-submit-login">
+            <span id="btn-text">Entrar na plataforma</span>
+            <span id="btn-spinner" class="spinner" aria-hidden="true" hidden></span>
+            <svg aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+
+        </form>
+
+        <!-- Nota de Transparência do Protótipo -->
+        <div class="login-demo-notice" role="note">
+          <svg aria-hidden="true">
+            <use href="#i-info" />
+          </svg>
+          <span><strong>Ambiente Demonstrativo (MVP):</strong> Utilize o e-mail <strong>demo@equo.local</strong> e a
+            senha <strong>EQUO-demo-2026</strong> para homologar o painel de São Paulo.</span>
+        </div>
+      </div>
+
+      <!-- Rodapé Discreto -->
+      <footer class="login-footer-info">
+        <span>EQUO © 2026 • Apoio à Decisão Municipal</span>
+        <span>Secretaria do Verde e do Meio Ambiente (SVMA)</span>
+      </footer>
+
+    </section>
+
+    <!-- ── Painel Direito: Apresentação Visual & Identidade EQUO ── -->
+    <aside class="login-panel-visual" aria-label="Apresentação institucional do EQUO">
+
+      <!-- Card Visual Flutuante com Gráficos Microclimáticos de SP -->
+      <div class="visual-card-preview" role="region" aria-label="Card ilustrativo de monitoramento microclimático">
+        <div class="preview-card-header">
+          <span class="preview-card-title">
+            <span aria-hidden="true">🌱</span>
+            Atenuação Térmica por Arborização
+          </span>
+          <span class="preview-badge-sp">São Paulo, SP</span>
+        </div>
+
+        <!-- Mini Gráfico Vetorial Explicativo com Silhueta Urbana e Arbórea -->
+        <div class="preview-chart-wrap">
+          <svg viewBox="0 0 320 120" class="preview-chart-svg" role="img"
+            aria-label="Comparativo térmico: redução da temperatura de superfície com cobertura arbórea urbana em São Paulo">
+            <defs>
+              <linearGradient id="grad-canopy" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1b8a63" stop-opacity="0.25" />
+                <stop offset="100%" stop-color="#1b8a63" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Linhas de grade sutis -->
+            <line x1="25" y1="20" x2="310" y2="20" stroke="#f1f5f9" stroke-width="1" />
+            <line x1="25" y1="55" x2="310" y2="55" stroke="#f1f5f9" stroke-width="1" />
+            <line x1="25" y1="90" x2="310" y2="90" stroke="#e2e8f0" stroke-width="1.2" />
+
+            <!-- Silhueta urbana sutil de edifícios paulistanos e copas de árvores ao fundo -->
+            <g fill="#e6edf3" opacity="0.65">
+              <rect x="72" y="48" width="15" height="42" rx="1" />
+              <rect x="91" y="36" width="18" height="54" rx="1" />
+              <rect x="113" y="42" width="16" height="48" rx="1" />
+              <rect x="133" y="52" width="18" height="38" rx="1" />
+              <rect x="180" y="40" width="18" height="50" rx="1" />
+              <rect x="202" y="48" width="15" height="42" rx="1" />
+            </g>
+            <g fill="#a7d8c5" opacity="0.65">
+              <circle cx="64" cy="78" r="9" />
+              <circle cx="128" cy="80" r="10" />
+              <circle cx="158" cy="76" r="11" />
+              <circle cx="176" cy="82" r="8" />
+              <circle cx="224" cy="78" r="9" />
+            </g>
+
+            <!-- Rótulos de eixo vertical -->
+            <text x="20" y="23" font-size="7.5" fill="#94a3b8" text-anchor="end" font-family="system-ui">38°C</text>
+            <text x="20" y="58" font-size="7.5" fill="#94a3b8" text-anchor="end" font-family="system-ui">30°C</text>
+            <text x="20" y="93" font-size="7.5" fill="#94a3b8" text-anchor="end" font-family="system-ui">22°C</text>
+
+            <!-- Curva Vermelha: Superfície Desprovida de Árvores (Ilha de Calor) -->
+            <path d="M 30,30 Q 90,24 160,26 T 305,25" fill="none" stroke="#e53935" stroke-width="2"
+              stroke-dasharray="4,3" />
+            <text x="32" y="20" font-size="7.5" fill="#c62828" font-weight="700" font-family="system-ui">Sem árvores:
+              36.8°C</text>
+
+            <!-- Área e Curva Verde: Microclima Arborizado Protegido -->
+            <path d="M 30,76 Q 90,64 160,56 T 305,62 L 305,90 L 30,90 Z" fill="url(#grad-canopy)" />
+            <path d="M 30,76 Q 90,64 160,56 T 305,62" fill="none" stroke="#1b8a63" stroke-width="2.5"
+              stroke-linecap="round" />
+            <text x="32" y="69" font-size="7.5" fill="#146e4e" font-weight="700" font-family="system-ui">Com copa
+              arbórea: 28.2°C</text>
+
+            <!-- Badge Circular de Alívio Térmico -->
+            <g transform="translate(268, 60)">
+              <circle cx="0" cy="0" r="17" fill="#f0fdf4" stroke="#86efac" stroke-width="1.8" />
+              <text x="0" y="-3" font-size="7.8" font-weight="800" fill="#166534" text-anchor="middle"
+                font-family="system-ui">-8.6°C</text>
+              <text x="0" y="7" font-size="5.5" font-weight="700" fill="#15803d" text-anchor="middle"
+                font-family="system-ui">alívio</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Métricas Resumidas da Cidade -->
+        <div class="preview-metrics-grid">
+          <div class="preview-metric-box">
+            <span class="preview-metric-label">Distritos Monitorados</span>
+            <span class="preview-metric-val">30</span>
+            <span class="preview-metric-sub">15 em alta prioridade</span>
+          </div>
+          <div class="preview-metric-box">
+            <span class="preview-metric-label">Cobertura Arbórea Média</span>
+            <span class="preview-metric-val">22%</span>
+            <span class="preview-metric-sub">Meta SVMA: 30%+</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conteúdo Institucional -->
+      <div class="visual-content">
+        <h2 class="visual-headline">Decisões mais informadas para cidades mais frescas.</h2>
+        <p class="visual-desc">
+          Plataforma analítica e de inteligência territorial para apoiar gestores públicos na identificação de
+          vulnerabilidade climática e no planejamento de infraestrutura verde em São Paulo.
+        </p>
+
+        <!-- Botão de Ajuda Institucional -->
+        <a href="#ajuda" id="btn-ajuda" class="visual-help-btn" role="button">
+          <svg aria-hidden="true">
+            <use href="#i-help" />
+          </svg>
+          <span>Precisa de ajuda com o acesso?</span>
+        </a>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <!-- ══ Modal de Apoio e Recuperação de Senha ══════════════════ -->
+  <div id="modal-ajuda" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-ajuda-title"
+    hidden>
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modal-ajuda-title" class="modal-title">
+          <svg width="20" height="20" aria-hidden="true" style="color:var(--sidebar-green);">
+            <use href="#i-info" />
+          </svg>
+          Acesso Institucional & Demonstração
+        </h2>
+        <button type="button" id="btn-fechar-modal" class="modal-close-btn" aria-label="Fechar janela">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          Este é um <strong>ambiente demonstrativo de homologação (MVP)</strong> do projeto EQUO, voltado à tomada de
+          decisão na Prefeitura de São Paulo.
+        </p>
+        <div class="modal-callout">
+          <strong>Credenciais de Demonstração (MVP):</strong><br>
+          <span style="display:block;margin-top:4px;">• <strong>E-mail:</strong> <code>demo@equo.local</code></span>
+          <span style="display:block;margin-top:2px;">• <strong>Senha:</strong> <code>EQUO-demo-2026</code></span>
+        </div>
+        <p class="modal-desc" style="margin-bottom:8px;">
+          Deseja preencher automaticamente as credenciais demonstrativas nos campos?
+        </p>
+        <div class="modal-actions">
+          <button type="button" id="btn-fechar-modal-sec" class="btn-secondary">Fechar</button>
+          <button type="button" id="btn-copy-demo" class="btn-secondary"
+            title="Copiar credenciais de demonstração">Copiar credenciais</button>
+          <button type="button" id="btn-fill-demo" class="btn-fill-demo">Preencher nos campos</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+
+</html>

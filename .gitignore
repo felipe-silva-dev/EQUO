@@ -1,0 +1,54 @@
+# ═══════════════════════════════════════════════════════════════
+# EQUO — .gitignore (Ambiente Front-End & Servidor Local)
+# ═══════════════════════════════════════════════════════════════
+
+# Sistema Operacional
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Arquivos temporários e dumps de teste
+*.tmp
+*.temp
+temp_*.*
+test_*.*
+
+# Capturas de tela geradas durante desenvolvimento
+screenshot*.png
+*screenshot*.png
+simulator_*.png
+
+# Python (server.py)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Variáveis de ambiente locais (caso venham a ser utilizadas)
+.env
+.env.local
+.env.*.local

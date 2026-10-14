@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="EQUO — Dashboard de apoio à decisão para gestores municipais de São Paulo identificarem áreas prioritárias de intervenção contra o calor extremo.">
+  <title>EQUO — Painel de Gestão e Arborização Urbana (São Paulo)</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
+</head>
+
+<body>
+
+  <!-- Sprite SVG — símbolos reutilizáveis, invisíveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z" fill="currentColor" />
+        <circle cx="12" cy="10" r="2.5" fill="#0f5a46" />
+      </symbol>
+      <symbol id="i-map" viewBox="0 0 24 24">
+        <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24">
+        <path d="M4 3v18h17M8 17v-6M13 17V7M18 17v-9" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M12 2l9 4v6c0 5-4 9-9 10-5-1-9-5-9-10V6zM8 12l3 3 5-6" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24">
+        <path d="M6 3h8l5 5v13H6zM9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-ai" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" />
+        <circle cx="12" cy="12" r="3" fill="currentColor" />
+        <path d="M12 1v5M12 18v5M1 12h5M18 12h5" stroke="currentColor" stroke-width="2" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="M12 11v6M12 7v1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linejoin="round" />
+        <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2" />
+      </symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-location" viewBox="0 0 24 24">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" fill="none" stroke="currentColor" stroke-width="2" />
+        <circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+  <!-- ══ Sidebar ══════════════════════════════════════════════ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🌿</span>
+      <div><strong>EQUO</strong><small>Dados para cidades mais frescas, pessoas mais saudáveis</small></div>
+    </div>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#dashboard" aria-current="page"><svg class="ic" aria-hidden="true">
+              <use href="#i-home" />
+            </svg>Dashboard</a></li>
+        <li><a href="#t-mapa"><svg class="ic" aria-hidden="true">
+              <use href="#i-map" />
+            </svg>Mapa interativo (SP)</a></li>
+        <li><a href="#t-graf"><svg class="ic" aria-hidden="true">
+              <use href="#i-chart" />
+            </svg>Análises e dados</a></li>
+        <li><a href="#t-ia"><svg class="ic" aria-hidden="true">
+              <use href="#i-check" />
+            </svg>Validação técnica</a></li>
+        <li><a href="#modal-transparencia" id="nav-transparencia"><svg class="ic" aria-hidden="true">
+              <use href="#i-ai" />
+            </svg>Transparência da IA</a></li>
+        <li><a href="#modal-sobre" id="nav-sobre"><svg class="ic" aria-hidden="true">
+              <use href="#i-info" />
+            </svg>Sobre o projeto</a></li>
+        <li><a href="#conteudo" aria-disabled="true" title="Relatórios disponíveis em ciclos futuros"><svg class="ic"
+              aria-hidden="true">
+              <use href="#i-doc" />
+            </svg>Relatórios municipais</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-art">
+      <img src="img/sidebar_art.jpg" alt="Mais árvores. Cidades mais justas. Futuros mais saudáveis."
+        class="sidebar-img">
+    </div>
+  </aside>
+
+  <!-- ══ Área principal ════════════════════════════════════════ -->
+  <div class="main" id="dashboard">
+    <header class="top">
+      <div class="search">
+        <label for="busca" class="sr">Buscar distrito, bairro ou indicador em São Paulo</label>
+        <input id="busca" type="search" placeholder="Buscar distrito, bairro ou indicador em São Paulo…" disabled>
+      </div>
+      <div class="top-right">
+        <button class="loc-btn" type="button" disabled aria-label="Localização selecionada: São Paulo, SP">
+          <svg class="ic" aria-hidden="true">
+            <use href="#i-location" />
+          </svg>São Paulo, SP <span class="arrow-down" aria-hidden="true">▾</span>
+        </button>
+        <button class="icon-btn icon-btn-bell" type="button" disabled aria-label="Notificações: 1 alerta não lido">
+          <svg class="ic" aria-hidden="true">
+            <use href="#i-bell" />
+          </svg>
+          <span class="bell-dot" aria-hidden="true"></span>
+        </button>
+        <div class="user-profile">
+          <div class="avatar" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="36" height="36">
+              <circle cx="18" cy="18" r="18" fill="#1b8a63" />
+              <circle cx="18" cy="14" r="6" fill="#e8f5f0" />
+              <path d="M8 30c0-5 4.5-8 10-8s10 3 10 8" fill="#e8f5f0" />
+            </svg>
+          </div>
+          <p class="user">Gestor Municipal<small>Secretaria do Verde e do Meio Ambiente (SVMA)</small></p>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo">
+
+      <!-- Hero com Paisagem Metropolitana de São Paulo ───────── -->
+      <section class="hero" aria-labelledby="t-ola">
+        <img src="img/hero_sp.jpg" alt="Panorama urbano de São Paulo com cobertura arbórea" class="hero-bg-img">
+        <p id="data-hoje"></p>
+        <h1 id="t-ola">Olá, Gestor!</h1>
+        <p>Aqui estão os principais dados e recomendações para enfrentar o calor extremo e planejar ações de arborização
+          urbana no município de São Paulo.</p>
+        <p class="hero-msg"><span class="hero-msg-icon" aria-hidden="true">🌿</span> Decisões mais informadas para
+          cidades mais resilientes.</p>
+      </section>
+
+      <!-- Aviso de dados simulados ────────────────── -->
+      <p class="aviso" role="note">
+        <strong>Dados demonstrativos simulados — Município de São Paulo.</strong> Valores fictícios estruturados para
+        validação do protótipo (MVP). Não são dados oficiais da Prefeitura de São Paulo nem representam estudos
+        científicos validados.
+      </p>
+      <p class="aviso erro" id="erro-js" role="alert" hidden>
+        Não foi possível carregar os dados do painel. Verifique o console do navegador (F12) para mais detalhes.
+      </p>
+      <noscript>
+        <p class="aviso erro">Este painel requer JavaScript para exibir os dados.</p>
+      </noscript>
+
+      <!-- KPIs ────────────────────────────────────── -->
+      <section class="kpis" id="kpis" aria-label="Indicadores resumidos de São Paulo"></section>
+
+      <!-- Grid de cards ───────────────────────────── -->
+      <div class="grid">
+
+        <!-- Mapa de São Paulo -->
+        <section class="card" aria-labelledby="t-mapa">
+          <div class="card-header">
+            <h2 id="t-mapa">
+              Mapa de prioridade de intervenção — São Paulo
+              <button class="info-btn" type="button" aria-label="Informações sobre o mapa esquemático de São Paulo">
+                <svg class="ic ic-sm" aria-hidden="true">
+                  <use href="#i-info" />
+                </svg>
+              </button>
+            </h2>
+          </div>
+          <div class="map-zone-bar" role="tablist" aria-label="Filtrar mapa e tabela por região">
+            <button class="zone-pill active" data-zona="todas" type="button" role="tab" aria-selected="true">Todas
+              (30)</button>
+            <button class="zone-pill" data-zona="Centro" type="button" role="tab" aria-selected="false">Centro
+              (6)</button>
+            <button class="zone-pill" data-zona="Zona Norte" type="button" role="tab" aria-selected="false">Norte
+              (6)</button>
+            <button class="zone-pill" data-zona="Zona Leste" type="button" role="tab" aria-selected="false">Leste
+              (7)</button>
+            <button class="zone-pill" data-zona="Zona Oeste" type="button" role="tab" aria-selected="false">Oeste
+              (5)</button>
+            <button class="zone-pill" data-zona="Zona Sul" type="button" role="tab" aria-selected="false">Sul
+              (6)</button>
+          </div>
+          <div class="mapa-wrap">
+            <div class="map-controls-zoom" aria-label="Controles de zoom do mapa">
+              <button class="map-ctrl-btn" id="btn-map-zoom-in" type="button" aria-label="Aumentar zoom"
+                title="Aumentar zoom">+</button>
+              <button class="map-ctrl-btn" id="btn-map-zoom-out" type="button" aria-label="Diminuir zoom"
+                title="Diminuir zoom">−</button>
+              <button class="map-ctrl-btn" id="btn-map-reset" type="button" aria-label="Centralizar mapa em São Paulo"
+                title="Centralizar visualização (reset)">⟲</button>
+            </div>
+            <svg id="mapa" viewBox="0 0 460 320" role="img"
+              aria-label="Mapa cartográfico dos distritos do Município de São Paulo destacando prioridades de arborização"></svg>
+            <div class="mapa-leg">
+              <strong>Nível de prioridade</strong>
+              <ul class="legend" id="legenda" aria-label="Legenda de prioridade"></ul>
+            </div>
+            <div id="map-tooltip" class="map-tooltip" role="tooltip" aria-hidden="true"></div>
+          </div>
+          <p class="nota">Base cartográfica oficial dos distritos do Município de São Paulo (GeoSampa). Níveis de
+            prioridade e indicadores são fictícios/demonstrativos para o MVP.</p>
+        </section>
+
+        <!-- Gráfico por Distrito -->
+        <section class="card" aria-labelledby="t-graf" id="card-grafico">
+          <div class="card-header">
+            <h2 id="t-graf">Principais indicadores por distrito (São Paulo)</h2>
+            <span class="periodo-badge" aria-label="Período: últimos 6 meses">Últimos 6 meses</span>
+          </div>
+          <div class="graf-zone-bar" role="tablist" aria-label="Filtrar gráfico por região">
+            <button class="graf-zone-pill active" data-gzona="top" type="button" role="tab" aria-selected="true">Top
+              Prioritários (8)</button>
+            <button class="graf-zone-pill" data-gzona="Centro" type="button" role="tab" aria-selected="false">Centro
+              (6)</button>
+            <button class="graf-zone-pill" data-gzona="Zona Norte" type="button" role="tab" aria-selected="false">Norte
+              (6)</button>
+            <button class="graf-zone-pill" data-gzona="Zona Leste" type="button" role="tab" aria-selected="false">Leste
+              (7)</button>
+            <button class="graf-zone-pill" data-gzona="Zona Oeste" type="button" role="tab" aria-selected="false">Oeste
+              (5)</button>
+            <button class="graf-zone-pill" data-gzona="Zona Sul" type="button" role="tab" aria-selected="false">Sul
+              (6)</button>
+            <button class="graf-zone-pill" data-gzona="todas" type="button" role="tab" aria-selected="false">Todos
+              (30)</button>
+          </div>
+          <div class="graf-legend-wrap">
+            <span class="graf-legend-title">Séries (clique para ocultar/exibir):</span>
+            <ul class="legend legend-interactive" id="legenda-graf" aria-label="Filtro de séries do gráfico"></ul>
+          </div>
+          <div class="grafico-wrap">
+            <svg id="grafico" viewBox="0 0 460 215" role="img"
+              aria-label="Gráfico de barras comparando indicadores simulados por distrito paulistano"></svg>
+            <div id="grafico-tooltip" class="graf-tooltip" role="tooltip" aria-hidden="true"></div>
+          </div>
+          <p class="nota">Clique nas barras ou nos nomes para destacar e sincronizar com o mapa. Clique nas legendas
+            para ligar/desligar séries.</p>
+        </section>
+
+        <!-- Tabela de Distritos -->
+        <section class="card" aria-labelledby="t-tab">
+          <div class="card-header">
+            <h2 id="t-tab">Distritos prioritários (SP) <span class="count-badge" id="count-badge"
+                aria-live="polite"></span></h2>
+            <a class="link-action" href="#conteudo" aria-disabled="true">Ver todos (96) →</a>
+          </div>
+          <div class="tab-toolbar">
+            <div class="tab-search-box">
+              <svg class="ic ic-sm" aria-hidden="true">
+                <use href="#i-search" />
+              </svg>
+              <input type="search" id="tab-busca" class="tab-busca" placeholder="Buscar distrito ou zona..."
+                aria-label="Buscar distrito por nome ou zona">
+            </div>
+            <div class="tab-sort-box">
+              <label for="tab-ordem" class="tab-sort-label">Ordenar:</label>
+              <select id="tab-ordem" class="tab-select" aria-label="Ordenar tabela de distritos">
+                <option value="prio-desc">Prioridade (maior)</option>
+                <option value="prio-asc">Prioridade (menor)</option>
+                <option value="nome-asc">Nome (A–Z)</option>
+                <option value="risco-desc">Risco de calor</option>
+                <option value="arb-asc">Menor arborização</option>
+                <option value="vuln-desc">Vulnerabilidade social</option>
+              </select>
+            </div>
+          </div>
+          <div class="scroll tab-scroll" tabindex="0" role="region"
+            aria-label="Tabela de distritos de São Paulo (rolável)">
+            <table>
+              <caption class="sr">Distritos paulistanos ordenados por pontuação calculada de prioridade (dados
+                demonstrativos simulados)</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="th-num" title="Posição no ranking">#</th>
+                  <th scope="col" class="th-regiao">Distrito / Zona</th>
+                  <th scope="col" class="th-score" title="Pontuação ponderada calculada">Score</th>
+                  <th scope="col" title="Risco de calor extremo (0-100)">Risco*</th>
+                  <th scope="col" title="Cobertura arbórea (%)">Arbóreo*</th>
+                  <th scope="col" title="Vulnerabilidade social (0-100)">Vuln.*</th>
+                  <th scope="col" title="Atendimentos de saúde (simulado)">Saúde*</th>
+                  <th scope="col" class="th-prio" title="Nível calculado de prioridade">Prioridade</th>
+                  <th scope="col" class="col-acoes" title="Ver e selecionar no mapa">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="tabela"></tbody>
+            </table>
+          </div>
+          <p class="nota">*Valores fictícios simulados para demonstração no Município de São Paulo. Não representam
+            medições oficiais.</p>
+        </section>
+
+        <!-- Destaque da IA -->
+        <section class="card" aria-labelledby="t-ia" id="card-ia">
+          <div class="card-header">
+            <h2 id="t-ia">
+              Destaque da IA — São Paulo
+              <button class="info-btn" id="btn-ia-info" type="button"
+                aria-label="Informações sobre os critérios de recomendação da IA">
+                <svg class="ic ic-sm" aria-hidden="true">
+                  <use href="#i-info" />
+                </svg>
+              </button>
+            </h2>
+            <button class="link-action-btn" id="btn-abrir-analise" type="button">Ver metodologia completa →</button>
+          </div>
+          <div id="ia"></div>
+          <div class="acoes">
+            <button class="btn" id="btn-ia-aprovar" type="button">✓ Aprovar recomendação</button>
+            <button class="btn btn-red" id="btn-ia-rejeitar" type="button">✗ Rejeitar</button>
+            <button class="btn btn-ghost" id="btn-ia-justificar" type="button">💬 Adicionar justificativa</button>
+          </div>
+          <div id="ia-status-feedback" class="ia-status-feedback" aria-live="polite"></div>
+          <p class="nota">Cenário simulado para teste de apoio à decisão no município de São Paulo. A priorização final
+            cabe exclusivamente à equipe técnica gestora.</p>
+        </section>
+
+      </div><!-- /grid -->
+    </main>
+  </div><!-- /main -->
+
+  <!-- Modal: Transparência da IA e Metodologia -->
+  <div id="modal-transparencia" class="modal-overlay" role="dialog" aria-modal="true"
+    aria-labelledby="modal-transp-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-transp-title" class="modal-title">
+          <svg class="ic" aria-hidden="true" style="color:#1b8a63;">
+            <use href="#i-ai" />
+          </svg>
+          Metodologia & Transparência Algorítmica
+        </h2>
+        <button class="modal-close-btn" type="button" aria-label="Fechar modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          O <strong>EQUO</strong> adota um modelo de apoio à decisão transparente e auditável pelo gestor público. A
+          pontuação de prioridade é calculada localmente por regra ponderada determinística, sem modelos de caixa-preta.
+        </p>
+
+        <div class="formula-box">
+          <span class="formula-title">Fórmula de Priorização de Intervenção (0 a 100):</span>
+          <code
+            class="formula-code">Score = (Risco × 0.40) + ((100 − Arborização) × 0.35) + (Vulnerabilidade × 0.25)</code>
+        </div>
+
+        <h3 class="modal-subtitle">Critérios e Pesos Adotados</h3>
+        <table class="modal-table">
+          <thead>
+            <tr>
+              <th>Indicador</th>
+              <th>Peso</th>
+              <th>Origem / Racional Técnico</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Risco de Calor Extremo</strong></td>
+              <td><span class="weight-badge">40%</span></td>
+              <td>Mapeamento térmico de superfície e intensidade estimada de ilhas de calor urbanas.</td>
+            </tr>
+            <tr>
+              <td><strong>Déficit Arbóreo</strong></td>
+              <td><span class="weight-badge">35%</span></td>
+              <td>Inverso da cobertura de copa arbórea (quanto menor a arborização, maior o déficit).</td>
+            </tr>
+            <tr>
+              <td><strong>Vulnerabilidade Social</strong></td>
+              <td><span class="weight-badge">25%</span></td>
+              <td>Índice de vulnerabilidade socioeconômica e infraestrutura urbana da população.</td>
+            </tr>
+            <tr>
+              <td><strong>Morbidade Térmica (Saúde)</strong></td>
+              <td><em>Apoio</em></td>
+              <td>Indicador de vigilância para priorização contextual e validação técnica em campo.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="modal-alert-box">
+          <strong>Limitações e Transparência:</strong>
+          <p>Os valores exibidos neste protótipo (MVP) são demonstrativos e simulados para validação funcional do fluxo
+            de tomada de decisão. A decisão final de intervenção cabe exclusivamente à equipe técnica gestora e aos
+            critérios deliberativos da Secretaria Municipal do Verde e do Meio Ambiente (SVMA).</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn modal-btn-close" type="button">Entendido / Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Justificativa Técnica do Gestor -->
+  <div id="modal-justificativa" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-just-title"
+    hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-just-title" class="modal-title">
+          <svg class="ic" aria-hidden="true" style="color:#1b8a63;">
+            <use href="#i-check" />
+          </svg>
+          Parecer e Justificativa Técnica
+        </h2>
+        <button class="modal-close-btn" type="button" aria-label="Fechar modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          Registre as considerações técnicas do gestor ou analista responsável sobre o distrito prioritário (<strong
+            id="modal-just-distrito">Brasilândia</strong>).
+        </p>
+        <form id="form-justificativa">
+          <div class="form-group">
+            <label for="txt-justificativa" class="form-label">Justificativa técnica / Despacho:</label>
+            <textarea id="txt-justificativa" class="form-textarea" rows="4"
+              placeholder="Ex.: Recomendação acolhida. Área prioritária devido ao adensamento no fundo de vale. Prever plantio de 250 mudas de espécies nativas no corredor viário principal durante a primavera..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ação técnica recomendada:</label>
+            <div class="form-radios">
+              <label><input type="radio" name="acao-tipo" value="Aprovar recomendação integral" checked> Aprovar
+                recomendação integral</label>
+              <label><input type="radio" name="acao-tipo" value="Vistoria técnica presencial"> Solicitar vistoria
+                técnica presencial</label>
+              <label><input type="radio" name="acao-tipo" value="Ajuste de espécies nativas"> Ajustar espécies para
+                maior sombreamento</label>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-ghost modal-btn-close" type="button">Cancelar</button>
+            <button class="btn" type="submit">Salvar Parecer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Sobre o Projeto EQUO -->
+  <div id="modal-sobre" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-sobre-title"
+    hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-sobre-title" class="modal-title">
+          <span aria-hidden="true">🌿</span>
+          Sobre a Plataforma EQUO
+        </h2>
+        <button class="modal-close-btn" type="button" aria-label="Fechar modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-lead">
+          <strong>EQUO — Dados para cidades mais frescas, pessoas mais saudáveis.</strong>
+        </p>
+        <p>
+          O EQUO é uma plataforma de apoio à decisão orientada a municípios brasileiros, concebida para identificar
+          territórios vulneráveis a ondas de calor extremo e orientar investimentos estratégicos em infraestrutura verde
+          e arborização urbana.
+        </p>
+        <div class="sobre-features">
+          <div class="sobre-feat-item">
+            <strong>🗺️ Cartografia Territorial</strong>
+            <p>Mapeamento de 30 distritos monitorados em São Paulo utilizando contornos oficiais do GeoSampa.</p>
+          </div>
+          <div class="sobre-feat-item">
+            <strong>📊 Painel de Indicadores</strong>
+            <p>Cruzamento de dados térmicos, déficit vegetal, vulnerabilidade social e impactos na saúde pública.</p>
+          </div>
+          <div class="sobre-feat-item">
+            <strong>🤖 Inteligência Explicável</strong>
+            <p>Recomendações técnicas com transparência algorítmica total, respeitando a deliberação dos gestores
+              públicos.</p>
+          </div>
+        </div>
+        <div class="modal-alert-box">
+          <small><strong>Versão MVP Homologação</strong> — Contextualizada para a Secretaria Municipal do Verde e do
+            Meio Ambiente (SVMA) de São Paulo. Todos os indicadores atuais são simulados.</small>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn modal-btn-close" type="button">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!--
+  AVISO TÉCNICO: script carregado sem type="module" para compatibilidade
+  com abertura via file:// em Firefox e demais navegadores.
+  O arquivo main.js não utiliza import/export e funciona como script regular.
+-->
+  <script src="main.js" defer></script>
+</body>
+
+</html>

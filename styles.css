@@ -1,0 +1,150 @@
+/* ═══════════════════════════════════════════════════════════════
+   EQUO — Base e layout
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --deep:  #0b3d33;
+  --green: #157a5b;
+  --blue:  #2b6fd6;
+  --bg:    #eef5fb;
+  --ink:   #0d1b2a;
+  --muted: #4a5a6a;
+  --vh:    #c62828;
+  --hi:    #c85f00;
+  --md:    #b88a00;
+  --lo:    #2e7d46;
+  --card-shadow: 0 1px 4px rgba(11,61,51,.07), 0 8px 24px rgba(11,61,51,.07);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.45;
+}
+
+/* Acessibilidade */
+.sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 8px; top: 8px;
+  background: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  z-index: 9999;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Layout principal */
+.sidebar {
+  width: 256px;
+  flex: none;
+  background: linear-gradient(180deg, var(--deep) 0%, #0e4839 50%, #053026 100%);
+  color: #fff;
+  padding: 22px 14px 0;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 0 24px 32px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0 12px;
+  border-bottom: 1px solid #dce8f2;
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.card {
+  min-width: 0;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+/* SVGs e imagens de layout — responsivos */
+.mapa-wrap svg,
+.skyline,
+.side-art,
+.sidebar-img,
+#grafico {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Ícones: tamanho fixo, não herdam a regra acima */
+.ic {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  overflow: visible;
+  vertical-align: middle;
+}
+
+.ic-sm {
+  width: 15px;
+  height: 15px;
+}
+
+/* Responsividade */
+@media (max-width: 960px) {
+  .grid { grid-template-columns: 1fr; }
+  .card-full { grid-column: 1; }
+}
+
+@media (max-width: 768px) {
+  body { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: static; }
+  .main { padding: 0 14px 24px; }
+  .top { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,827 @@
+/* ═══════════════════════════════════════════════════════════════
+   EQUO — Tela de Login (Identidade Visual São Paulo)
+   Cores e padrões visuais idênticos à Sidebar do Dashboard
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Cores da Sidebar do EQUO */
+  --sidebar-deep:    #053026;
+  --sidebar-mid:     #0b3d33;
+  --sidebar-top:     #0e4839;
+  --sidebar-green:   #1b8a63;
+  --sidebar-hover:   #146e4e;
+  --sidebar-light:   #bff0d9;
+  --sidebar-text:    #ddf0e8;
+  --sidebar-muted:   #c4e0d6;
+
+  /* Cores do formulário e tipografia */
+  --ink:             #0d1b2a;
+  --ink-secondary:   #334155;
+  --muted:           #64748b;
+  --border:          #cbd5e1;
+  --border-focus:    #1b8a63;
+  --bg-input:        #f8fafc;
+  --card-bg:         #ffffff;
+  --danger:          #dc2626;
+  --danger-bg:       #fef2f2;
+  --danger-border:   #fecaca;
+  --info-bg:         #f0fdf4;
+  --info-border:     #bbf7d0;
+  --info-text:       #166534;
+
+  /* Fontes e transições */
+  --font-family:     "Segoe UI", system-ui, -apple-system, sans-serif;
+  --radius-card:     26px;
+  --radius-inner:    18px;
+  --radius-field:    12px;
+  --transition:      all 0.18s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body.login-page {
+  font-family: var(--font-family);
+  color: var(--ink);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  /* Fundo idêntico à paleta profunda da sidebar com iluminação radial suave */
+  background: radial-gradient(circle at 85% 15%, #0e4839 0%, #0b3d33 45%, #053026 100%);
+  background-attachment: fixed;
+  line-height: 1.45;
+}
+
+/* ── Container Central Flutuante ──────────────────────────────── */
+.login-container {
+  width: 100%;
+  max-width: 1040px;
+  background: var(--card-bg);
+  border-radius: var(--radius-card);
+  box-shadow: 
+    0 24px 60px -12px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  overflow: hidden;
+  min-height: 610px;
+  animation: fadeInLogin 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInLogin {
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PAINEL ESQUERDO — Formulário de Login
+   ═══════════════════════════════════════════════════════════════ */
+.login-panel-form {
+  padding: 44px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  min-width: 0;
+}
+
+/* Marca / Logotipo EQUO */
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.brand-logo-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.brand-text strong {
+  font-size: 1.75rem;
+  letter-spacing: .02em;
+  color: #0b3d33;
+  display: block;
+  line-height: 1.05;
+}
+
+.brand-text small {
+  font-size: .74rem;
+  color: var(--muted);
+  display: block;
+  margin-top: 3px;
+  line-height: 1.3;
+}
+
+/* Cabeçalho do formulário */
+.login-intro {
+  margin-bottom: 24px;
+}
+
+.login-title {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.login-sub {
+  font-size: .88rem;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Alerta de erro de validação */
+.login-alert {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: .83rem;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.login-alert[hidden] {
+  display: none !important;
+}
+
+/* Campos do formulário */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-label {
+  display: block;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+}
+
+.input-icon-left {
+  position: absolute;
+  left: 14px;
+  width: 18px;
+  height: 18px;
+  color: #94a3b8;
+  pointer-events: none;
+  transition: color 0.15s ease;
+}
+
+.form-input {
+  width: 100%;
+  height: 46px;
+  padding: 10px 14px 10px 42px;
+  font-family: inherit;
+  font-size: .92rem;
+  color: var(--ink);
+  background: var(--bg-input);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-field);
+  transition: var(--transition);
+  outline: none;
+}
+
+.form-input::placeholder {
+  color: #94a3b8;
+  font-size: .88rem;
+}
+
+.form-input:hover {
+  border-color: #94a3b8;
+}
+
+.form-input:focus {
+  background: #ffffff;
+  border-color: var(--sidebar-green);
+  box-shadow: 0 0 0 3px rgba(27, 138, 99, 0.16);
+}
+
+.input-wrap:focus-within .input-icon-left {
+  color: var(--sidebar-green);
+}
+
+.form-input.has-error {
+  border-color: var(--danger);
+  background: #fffafa;
+}
+
+.form-input.has-error:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.field-error-msg {
+  font-size: .75rem;
+  color: var(--danger);
+  margin-top: 4px;
+  display: none;
+  font-weight: 500;
+}
+.field-error-msg.visible {
+  display: block;
+}
+
+/* Botão de alternar exibição da senha */
+.btn-toggle-pass {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.btn-toggle-pass:hover {
+  color: var(--ink);
+  background: #e2e8f0;
+}
+.btn-toggle-pass:focus-visible {
+  outline: 2px solid var(--sidebar-green);
+  outline-offset: 1px;
+}
+
+/* Linha com Lembrar e Esqueci Senha */
+.form-options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  font-size: .83rem;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--sidebar-green);
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.link-forgot {
+  color: var(--sidebar-green);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s ease;
+  font-size: .83rem;
+}
+.link-forgot:hover {
+  color: var(--sidebar-hover);
+  text-decoration: underline;
+}
+.link-forgot:focus-visible {
+  outline: 2px solid var(--sidebar-green);
+  border-radius: 4px;
+}
+
+/* Botão Principal "Entrar na Plataforma" */
+.btn-submit-login {
+  width: 100%;
+  height: 48px;
+  background: var(--sidebar-green);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-field);
+  font-family: inherit;
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 3px 12px rgba(27, 138, 99, 0.28);
+  transition: var(--transition);
+}
+
+.btn-submit-login:hover:not(:disabled) {
+  background: var(--sidebar-hover);
+  box-shadow: 0 4px 16px rgba(27, 138, 99, 0.38);
+  transform: translateY(-1px);
+}
+
+.btn-submit-login:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-submit-login:focus-visible {
+  outline: 3px solid rgba(27, 138, 99, 0.4);
+  outline-offset: 2px;
+}
+
+.btn-submit-login:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.btn-submit-login svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.15s ease;
+}
+
+.btn-submit-login:hover svg {
+  transform: translateX(3px);
+}
+
+/* Spinner de carregamento */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Nota demonstrativa institucional */
+.login-demo-notice {
+  margin-top: 18px;
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  color: var(--info-text);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: .77rem;
+  line-height: 1.4;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.login-demo-notice strong {
+  color: #14532d;
+}
+
+.login-demo-notice svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Rodapé institucional */
+.login-footer-info {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+  font-size: .73rem;
+  color: #94a3b8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PAINEL DIREITO — Apresentação Visual & Identidade EQUO
+   ═══════════════════════════════════════════════════════════════ */
+.login-panel-visual {
+  margin: 12px;
+  border-radius: var(--radius-inner);
+  /* Fundo idêntico à sidebar do EQUO */
+  background: linear-gradient(165deg, #09372e 0%, #062b23 45%, #031b15 100%);
+  color: #ffffff;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  min-width: 0;
+}
+
+/* Padrão de fundo suave com iluminação orgânica */
+.login-panel-visual::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(27, 138, 99, 0.32) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.login-panel-visual::after {
+  content: "";
+  position: absolute;
+  bottom: -60px;
+  left: -60px;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(14, 72, 57, 0.45) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Card Visual Flutuante (Inspirado na referência visual, adaptado ao EQUO) */
+.visual-card-preview {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 
+    0 20px 38px -10px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.2);
+  margin-bottom: 24px;
+}
+
+.preview-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.preview-card-title {
+  font-size: .8rem;
+  font-weight: 700;
+  color: #0b3d33;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.preview-badge-sp {
+  background: #e8f5f0;
+  color: #166534;
+  font-size: .68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 99px;
+  border: 1px solid #bbf7d0;
+}
+
+/* SVG do Gráfico de Atenuação Térmica no Card */
+.preview-chart-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.preview-chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Grid de métricas do Card */
+.preview-metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.preview-metric-box {
+  background: #f8fafc;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #edf2f7;
+}
+
+.preview-metric-label {
+  font-size: .68rem;
+  color: var(--muted);
+  font-weight: 600;
+  display: block;
+}
+
+.preview-metric-val {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0b3d33;
+  line-height: 1.2;
+}
+
+.preview-metric-sub {
+  font-size: .65rem;
+  color: #166534;
+  font-weight: 600;
+}
+
+/* Texto Institucional da Apresentação Visual */
+.visual-content {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+}
+
+.visual-headline {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+.visual-desc {
+  font-size: .84rem;
+  color: var(--sidebar-text);
+  line-height: 1.5;
+  margin-bottom: 22px;
+  opacity: 0.95;
+}
+
+/* Link de suporte no rodapé visual */
+.visual-help-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: .78rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition);
+  backdrop-filter: blur(4px);
+}
+
+.visual-help-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.visual-help-btn:focus-visible {
+  outline: 2px solid var(--sidebar-light);
+  outline-offset: 2px;
+}
+
+.visual-help-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MODAL DE AJUDA & RECUPERAÇÃO INSTITUCIONAL
+   ═══════════════════════════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 48, 38, 0.72);
+  backdrop-filter: blur(5px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-overlay[hidden] {
+  display: none !important;
+}
+
+.modal-box {
+  background: #ffffff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  padding: 26px 28px;
+  position: relative;
+  animation: modalScale 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalScale {
+  from { transform: scale(0.96); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 16px;
+}
+
+.modal-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0b3d33;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: #64748b;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+
+.modal-close-btn:hover {
+  background: #f1f5f9;
+  color: var(--ink);
+}
+
+.modal-desc {
+  font-size: .86rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.modal-callout {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  font-size: .8rem;
+  color: #166534;
+  line-height: 1.45;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-secondary {
+  background: #f1f5f9;
+  color: var(--ink);
+  border: 1px solid #cbd5e1;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: .84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+.btn-fill-demo {
+  background: var(--sidebar-green);
+  color: #ffffff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: .84rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(27, 138, 99, 0.25);
+}
+.btn-fill-demo:hover {
+  background: var(--sidebar-hover);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVIDADE — Tablets e Dispositivos Móveis
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  body.login-page {
+    padding: 16px 12px;
+    align-items: flex-start;
+  }
+
+  .login-container {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    width: 100%;
+    margin: 10px auto;
+    min-height: auto;
+  }
+
+  .login-panel-form {
+    padding: 36px 28px;
+  }
+
+  .login-panel-visual {
+    margin: 0;
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
+    padding: 28px 24px;
+  }
+
+  .visual-card-preview {
+    margin-bottom: 18px;
+  }
+
+  .visual-headline {
+    font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 540px) {
+  body.login-page {
+    padding: 8px 6px;
+  }
+
+  .login-container {
+    border-radius: 20px;
+    box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.4);
+  }
+
+  .login-panel-form {
+    padding: 24px 16px;
+  }
+
+  .login-brand {
+    margin-bottom: 18px;
+  }
+
+  .brand-logo-icon {
+    font-size: 1.6rem;
+  }
+
+  .brand-text strong {
+    font-size: 1.45rem;
+  }
+
+  .login-title {
+    font-size: 1.35rem;
+  }
+
+  .login-sub {
+    font-size: .82rem;
+  }
+
+  .form-options-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  /* Painel visual compacto no mobile */
+  .login-panel-visual {
+    padding: 20px 16px;
+  }
+
+  .visual-card-preview {
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+
+  .preview-metrics-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .visual-headline {
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+
+  .visual-desc {
+    font-size: .78rem;
+    margin-bottom: 16px;
+  }
+}
