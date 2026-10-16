@@ -322,7 +322,11 @@ var REGIOES = [
     "risco": 35,
     "arb": 62,
     "vuln": 40,
-    "saude": 25
+    "saude": 25,
+    "dadosCompletos": false,
+    "fonte": "SVMA / Malha de Sensores Rurais em Expansão",
+    "dataRef": "Sob levantamento ativo",
+    "justificativa": "Área de proteção ambiental e mananciais. A ausência temporária de telemetria completa não deve ser interpretada como baixa vulnerabilidade."
   },
   {
     "id": 29,
@@ -348,6 +352,13 @@ var REGIOES = [
   }
 ];
 
+// Garantir metadados e integridade em todos os distritos
+REGIOES.forEach(function(r) {
+  if (r.dadosCompletos === undefined) r.dadosCompletos = true;
+  if (!r.fonte) r.fonte = "GeoSampa / SVMA (2025)";
+  if (!r.dataRef) r.dataRef = "Julho/2025";
+});
+
 /**
  * calcPrioridade — Regra determinística ponderada (SIMULADA).
  * Pesos definidos para o MVP:
@@ -355,28 +366,39 @@ var REGIOES = [
  *   - Déficit de cobertura arbórea (100 - % arborização): 35%
  *   - Vulnerabilidade social: 25%
  *
- * Fórmula mantida estritamente intacta conforme especificação original.
- * NÃO utiliza machine learning. NÃO representa cálculo científico validado.
+ * Fórmula transparente mantida estritamente intacta conforme especificação original.
+ * Distritos sob levantamento (dados incompletos) têm score temporariamente não consolidado
+ * para evitar falsas conclusões ou subestimação de risco.
  */
 function calcPrioridade(r) {
+  if (r.dadosCompletos === false) {
+    return null;
+  }
   return Math.round(r.risco * 0.40 + (100 - r.arb) * 0.35 + r.vuln * 0.25);
 }
 
 var dados = REGIOES
   .map(function(r) { return Object.assign({}, r, { prioridade: calcPrioridade(r) }); })
-  .sort(function(a, b) { return b.prioridade - a.prioridade; });
+  .sort(function(a, b) {
+    if (a.prioridade === null) return 1;
+    if (b.prioridade === null) return -1;
+    return b.prioridade - a.prioridade;
+  });
 
 /* ═══════════════════════════════════════════════════════════════
    Constantes visuais e paleta institucional
    ═══════════════════════════════════════════════════════════════ */
 var CORES = {
-  "Muito alta": { hex: "#d32f2f", cls: "b-muito-alta", light: "#fde4e4" },
-  "Alta":        { hex: "#e65100", cls: "b-alta",       light: "#fdecdb" },
-  "Média":       { hex: "#f9a825", cls: "b-media",      light: "#fef7db" },
-  "Baixa":       { hex: "#2e7d32", cls: "b-baixa",      light: "#daf3e2" },
+  "Muito alta":       { hex: "#d32f2f", cls: "b-muito-alta",    light: "#fde4e4" },
+  "Alta":             { hex: "#e65100", cls: "b-alta",          light: "#fdecdb" },
+  "Média":            { hex: "#f9a825", cls: "b-media",         light: "#fef7db" },
+  "Baixa":            { hex: "#2e7d32", cls: "b-baixa",         light: "#daf3e2" },
+  "Sob levantamento": { hex: "#64748b", cls: "b-insuficiente", light: "#f1f5f9" }
 };
 
-function nivelPrioridade(p) {
+function nivelPrioridade(p, r) {
+  if (r && r.dadosCompletos === false) return "Sob levantamento";
+  if (p === null || p === undefined) return "Sob levantamento";
   if (p >= 80) return "Muito alta";
   if (p >= 65) return "Alta";
   if (p >= 50) return "Média";
@@ -501,6 +523,8 @@ var mapZoomBoxes = [
    ═══════════════════════════════════════════════════════════════ */
 var estado = {
   zonaAtiva: "todas",
+  camadaAtiva: "prioridade",
+  filtroNivel: "todos",
   termoBusca: "",
   ordenacao: "prio-desc",
   distritoSelecionadoId: null,
@@ -511,13 +535,47 @@ var estado = {
     vuln: true,
     saude: true
   },
-  iaStatus: null
+  validacoes: {}
 };
+
+/* ── Escalas cromáticas temáticas para as camadas do mapa ── */
+function corRisco(val, r) {
+  if (r && r.dadosCompletos === false) return "#64748b";
+  if (val >= 80) return "#d32f2f";
+  if (val >= 65) return "#ea580c";
+  if (val >= 50) return "#f59e0b";
+  return "#10b981";
+}
+
+function corArb(val, r) {
+  if (r && r.dadosCompletos === false) return "#64748b";
+  if (val >= 50) return "#15803d";
+  if (val >= 30) return "#22c55e";
+  if (val >= 18) return "#eab308";
+  return "#d32f2f";
+}
+
+function corVuln(val, r) {
+  if (r && r.dadosCompletos === false) return "#64748b";
+  if (val >= 70) return "#991b1b";
+  if (val >= 55) return "#ea580c";
+  if (val >= 40) return "#f59e0b";
+  return "#10b981";
+}
+
+function obterCorDistrito(reg) {
+  if (!reg) return "#64748b";
+  if (estado.camadaAtiva === "risco") return corRisco(reg.risco, reg);
+  if (estado.camadaAtiva === "arb")   return corArb(reg.arb, reg);
+  if (estado.camadaAtiva === "vuln")  return corVuln(reg.vuln, reg);
+  var nivel = nivelPrioridade(reg.prioridade, reg);
+  return (CORES[nivel] || CORES["Baixa"]).hex;
+}
 
 function filtrarEOrdenarDados() {
   var lista = dados.slice();
 
-  // Filtro de zona
+  // Filtro de macrozona
   if (estado.zonaAtiva && estado.zonaAtiva !== "todas") {
     lista = lista.filter(function(r) {
       if (estado.zonaAtiva === "Zona Sul") {
@@ -527,7 +585,14 @@ function filtrarEOrdenarDados() {
     });
   }
 
-  // Filtro de busca
+  // Filtro de nível de prioridade
+  if (estado.filtroNivel && estado.filtroNivel !== "todos") {
+    lista = lista.filter(function(r) {
+      return nivelPrioridade(r.prioridade, r) === estado.filtroNivel;
+    });
+  }
+
+  // Filtro de busca textual
   if (estado.termoBusca) {
     var t = estado.termoBusca.toLowerCase();
     lista = lista.filter(function(r) {
@@ -540,10 +605,18 @@ function filtrarEOrdenarDados() {
   // Ordenação
   switch (estado.ordenacao) {
     case "prio-desc":
-      lista.sort(function(a, b) { return b.prioridade - a.prioridade; });
+      lista.sort(function(a, b) {
+        if (a.prioridade === null) return 1;
+        if (b.prioridade === null) return -1;
+        return b.prioridade - a.prioridade;
+      });
       break;
     case "prio-asc":
-      lista.sort(function(a, b) { return a.prioridade - b.prioridade; });
+      lista.sort(function(a, b) {
+        if (a.prioridade === null) return 1;
+        if (b.prioridade === null) return -1;
+        return a.prioridade - b.prioridade;
+      });
       break;
     case "nome-asc":
       lista.sort(function(a, b) { return a.nome.localeCompare(b.nome, "pt-BR"); });
@@ -558,7 +631,11 @@ function filtrarEOrdenarDados() {
       lista.sort(function(a, b) { return b.vuln - a.vuln; });
       break;
     default:
-      lista.sort(function(a, b) { return b.prioridade - a.prioridade; });
+      lista.sort(function(a, b) {
+        if (a.prioridade === null) return 1;
+        if (b.prioridade === null) return -1;
+        return b.prioridade - a.prioridade;
+      });
   }
 
   return lista;
@@ -574,15 +651,18 @@ function setMapZoom(level) {
 function atualizarTooltip(reg) {
   var tooltip = document.getElementById("map-tooltip");
   if (!tooltip || !reg) return;
-  var nivel = nivelPrioridade(reg.prioridade);
-  var cor   = CORES[nivel].hex;
+  var nivel = nivelPrioridade(reg.prioridade, reg);
+  var cor   = obterCorDistrito(reg);
+  var scoreTxt = reg.prioridade !== null ? reg.prioridade + " pts" : "Sob levantamento";
+  var riscoTxt = reg.dadosCompletos !== false ? reg.risco + "/100" : "Em medição";
+
   tooltip.innerHTML =
     '<div class="map-tooltip-head">' +
       '<div><strong>' + esc(reg.nome) + '</strong><span class="map-tooltip-zone">' + esc(reg.zona) + '</span></div>' +
-      '<span class="map-tooltip-score" style="background:' + cor + '">' + nivel + ' • ' + reg.prioridade + ' pts</span>' +
+      '<span class="map-tooltip-score" style="background:' + cor + '">' + nivel + ' • ' + scoreTxt + '</span>' +
     '</div>' +
     '<div class="map-tooltip-grid">' +
-      '<div>Risco calor: <strong>' + reg.risco + '/100</strong></div>' +
+      '<div>Risco calor: <strong>' + riscoTxt + '</strong></div>' +
       '<div>Cobertura arbórea: <strong>' + reg.arb + '%</strong></div>' +
       '<div>Vulnerabilidade: <strong>' + reg.vuln + '/100</strong></div>' +
       '<div>Atend. saúde: <strong>' + reg.saude + '</strong></div>' +
@@ -592,16 +672,12 @@ function atualizarTooltip(reg) {
 
 function esconderTooltip() {
   if (estado.distritoSelecionadoId) {
-    // Mantém tooltip do distrito selecionado
     var sel = dados.find(function(d) { return d.id === estado.distritoSelecionadoId; });
     if (sel) { atualizarTooltip(sel); return; }
   }
   var tooltip = document.getElementById("map-tooltip");
   if (tooltip) tooltip.classList.remove("visible");
 }
-
-
-
 
 function destacarDistrito(id, doMap) {
   var poly = document.getElementById("map-poly-" + id);
@@ -636,6 +712,23 @@ function limparDestaque(id) {
   esconderTooltip();
 }
 
+function desmarcarDistrito() {
+  estado.distritoSelecionadoId = null;
+
+  document.querySelectorAll(".map-distrito, .map-pin").forEach(function(el) {
+    el.classList.remove("selected", "active");
+  });
+  document.querySelectorAll("#tabela tr").forEach(function(row) {
+    row.classList.remove("tr-selected");
+  });
+  document.querySelectorAll(".graf-group").forEach(function(g) {
+    g.classList.remove("graf-group-active");
+  });
+
+  esconderTooltip();
+  renderPainelDetalhes();
+}
+
 function selecionarDistrito(id, rolarTabela) {
   estado.distritoSelecionadoId = id;
 
@@ -643,46 +736,74 @@ function selecionarDistrito(id, rolarTabela) {
   document.querySelectorAll(".map-distrito, .map-pin").forEach(function(el) {
     var elId = parseInt(el.id.replace(/^map-(poly|pin)-/, ""), 10);
     if (elId === id) {
-      el.classList.add("selected");
-      el.classList.add("active");
+      el.classList.add("selected", "active");
     } else {
-      el.classList.remove("selected");
-      el.classList.remove("active");
+      el.classList.remove("selected", "active");
     }
   });
 
-  // Atualiza classes na tabela
+  // Atualiza classes na tabela (rola apenas o contêiner interno se solicitado, sem rolar a janela)
   document.querySelectorAll("#tabela tr").forEach(function(row) {
     var rowId = parseInt(row.getAttribute("data-id"), 10);
     if (rowId === id) {
       row.classList.add("tr-selected");
       if (rolarTabela) {
-        row.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        var tabScroll = document.querySelector(".tab-scroll");
+        if (tabScroll) {
+          var rowTop = row.offsetTop;
+          var containerTop = tabScroll.scrollTop;
+          var containerHeight = tabScroll.clientHeight;
+          if (rowTop < containerTop || rowTop > containerTop + containerHeight - 50) {
+            tabScroll.scrollTop = Math.max(0, rowTop - 40);
+          }
+        }
       }
     } else {
       row.classList.remove("tr-selected");
     }
   });
 
-  // Atualiza classes no gráfico
-  document.querySelectorAll(".graf-group").forEach(function(g) {
-    var gId = parseInt(g.getAttribute("data-id"), 10);
-    if (gId === id) {
-      g.classList.add("graf-group-active");
-    } else {
-      g.classList.remove("graf-group-active");
-    }
-  });
-
   var reg = dados.find(function(d) { return d.id === id; });
+
+  // Sincroniza o gráfico: se o distrito selecionado não fizer parte do filtro atual do gráfico, ajusta para exibi-lo
   if (reg) {
+    var gEl = document.querySelector('.graf-group[data-id="' + id + '"]');
+    if (!gEl) {
+      var zGraf = (reg.zona === "Extremo Sul") ? "Zona Sul" : reg.zona;
+      estado.graficoZona = zGraf;
+      document.querySelectorAll(".graf-zone-pill").forEach(function(b) {
+        var match = (b.getAttribute("data-gzona") === zGraf);
+        b.classList.toggle("active", match);
+        b.setAttribute("aria-selected", match ? "true" : "false");
+      });
+      renderGrafico();
+      gEl = document.querySelector('.graf-group[data-id="' + id + '"]');
+    }
+
+    if (gEl) {
+      document.querySelectorAll(".graf-group").forEach(function(g) {
+        var gId = parseInt(g.getAttribute("data-id"), 10);
+        g.classList.toggle("graf-group-active", gId === id);
+      });
+      // Centraliza a barra suavemente na rolagem horizontal do gráfico, sem afetar o scroll da janela
+      var wrap = document.querySelector(".grafico-wrap");
+      if (wrap && wrap.scrollWidth > wrap.clientWidth) {
+        var bgRect = gEl.querySelector(".graf-bg-rect");
+        if (bgRect) {
+          var barX = parseFloat(bgRect.getAttribute("x") || 0);
+          var targetScroll = barX - wrap.clientWidth / 2 + 25;
+          wrap.scrollTo({ left: Math.max(0, targetScroll), behavior: "smooth" });
+        }
+      }
+    }
+
     atualizarTooltip(reg);
     var modalNome = document.getElementById("modal-just-distrito");
     if (modalNome) modalNome.textContent = reg.nome + " (" + reg.zona + ")";
   }
 
-  // Atualiza o destaque da IA com o distrito selecionado
-  renderIA();
+  // Atualiza o painel de dossiê lateral
+  renderPainelDetalhes();
 }
 
 function definirZona(zona) {
@@ -709,10 +830,47 @@ function definirZona(zona) {
 /* ═══════════════════════════════════════════════════════════════
    Renderização do Mapa Cartográfico Interativo (GeoSampa)
    ═══════════════════════════════════════════════════════════════ */
+function renderLegendaMapa() {
+  var leg = document.getElementById("legenda");
+  var tit = document.getElementById("legenda-mapa-titulo");
+  if (!leg) return;
+
+  if (estado.camadaAtiva === "risco") {
+    if (tit) tit.textContent = "Risco de calor urbano";
+    leg.innerHTML =
+      '<li><span class="dot" style="background:#d32f2f"></span>Extremo (≥80)</li>' +
+      '<li><span class="dot" style="background:#ea580c"></span>Severo (65–79)</li>' +
+      '<li><span class="dot" style="background:#f59e0b"></span>Moderado (50–64)</li>' +
+      '<li><span class="dot" style="background:#10b981"></span>Baixo (&lt;50)</li>' +
+      '<li><span class="dot" style="background:#64748b"></span>Sob levantamento</li>';
+  } else if (estado.camadaAtiva === "arb") {
+    if (tit) tit.textContent = "Cobertura arbórea (%)";
+    leg.innerHTML =
+      '<li><span class="dot" style="background:#15803d"></span>Ampla (≥50%)</li>' +
+      '<li><span class="dot" style="background:#22c55e"></span>Moderada (30–49%)</li>' +
+      '<li><span class="dot" style="background:#eab308"></span>Crítica (18–29%)</li>' +
+      '<li><span class="dot" style="background:#d32f2f"></span>Déficit severo (&lt;18%)</li>' +
+      '<li><span class="dot" style="background:#64748b"></span>Sob levantamento</li>';
+  } else if (estado.camadaAtiva === "vuln") {
+    if (tit) tit.textContent = "Vulnerabilidade social";
+    leg.innerHTML =
+      '<li><span class="dot" style="background:#991b1b"></span>Muito alta (≥70)</li>' +
+      '<li><span class="dot" style="background:#ea580c"></span>Alta (55–69)</li>' +
+      '<li><span class="dot" style="background:#f59e0b"></span>Média (40–54)</li>' +
+      '<li><span class="dot" style="background:#10b981"></span>Baixa (&lt;40)</li>' +
+      '<li><span class="dot" style="background:#64748b"></span>Sob levantamento</li>';
+  } else {
+    if (tit) tit.textContent = "Nível de prioridade";
+    var niveis = ["Muito alta", "Alta", "Média", "Baixa", "Sob levantamento"];
+    leg.innerHTML = niveis.map(function(n) {
+      return '<li><span class="dot" style="background:' + CORES[n].hex + '" aria-hidden="true"></span>' + n + '</li>';
+    }).join("");
+  }
+}
+
 function renderMapa() {
   var svg = document.getElementById("mapa");
-  var leg = document.getElementById("legenda");
-  if (!svg || !leg) return;
+  if (!svg) return;
 
   svg.innerHTML = "";
 
@@ -815,36 +973,38 @@ function renderMapa() {
   DISTRITOS_ALVO_SP.forEach(function(d) {
     var reg = mapaById[d.id];
     if (!reg) return;
-    var nivel = nivelPrioridade(reg.prioridade);
-    var cor   = CORES[nivel].hex;
+    var nivel = nivelPrioridade(reg.prioridade, reg);
+    var cor   = obterCorDistrito(reg);
 
     var isAtivoNaBusca = idsFiltrados[d.id];
     var classes = "map-distrito";
     if (!isAtivoNaBusca) classes += " dimmed";
     if (estado.distritoSelecionadoId === d.id) classes += " selected active";
 
+    var scoreLabel = reg.prioridade !== null ? reg.prioridade + " pts" : "Sob levantamento";
+
     var path = svgEl("path", {
       d: d.d,
       fill: cor,
       stroke: "#ffffff",
       "stroke-width": "1.4",
-      opacity: isAtivoNaBusca ? "0.92" : "0.22",
+      opacity: isAtivoNaBusca ? "0.92" : "0.20",
       class: classes,
       id: "map-poly-" + reg.id,
       tabindex: "0",
       role: "button",
-      "aria-label": reg.nome + " (" + reg.zona + "): Prioridade " + nivel + " (" + reg.prioridade + " pts — simulado)"
+      "aria-label": reg.nome + " (" + reg.zona + "): " + nivel + " (" + scoreLabel + ")"
     });
 
     path.addEventListener("mouseenter", function() { destacarDistrito(reg.id, true); });
     path.addEventListener("mouseleave", function() { limparDestaque(reg.id); });
     path.addEventListener("focus", function() { destacarDistrito(reg.id, true); });
     path.addEventListener("blur", function() { limparDestaque(reg.id); });
-    path.addEventListener("click", function() { selecionarDistrito(reg.id, true); });
+    path.addEventListener("click", function() { selecionarDistrito(reg.id, false); });
     path.addEventListener("keydown", function(e) {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        selecionarDistrito(reg.id, true);
+        selecionarDistrito(reg.id, false);
       }
     });
 
@@ -857,8 +1017,8 @@ function renderMapa() {
   DISTRITOS_ALVO_SP.forEach(function(d) {
     var reg = mapaById[d.id];
     if (!reg) return;
-    var nivel = nivelPrioridade(reg.prioridade);
-    var cor   = CORES[nivel].hex;
+    var nivel = nivelPrioridade(reg.prioridade, reg);
+    var cor   = obterCorDistrito(reg);
     var isAtivoNaBusca = idsFiltrados[d.id];
 
     var pinG = svgEl("g", {
@@ -867,7 +1027,7 @@ function renderMapa() {
       transform: "translate(" + d.cx + "," + d.cy + ")",
       tabindex: "0",
       role: "button",
-      "aria-label": "Marcador: " + reg.nome + " (" + reg.prioridade + " pts)"
+      "aria-label": "Marcador: " + reg.nome + " (" + (reg.prioridade !== null ? reg.prioridade + " pts" : "Sob levantamento") + ")"
     });
 
     var cOuter = svgEl("circle", {
@@ -892,12 +1052,12 @@ function renderMapa() {
     pinG.addEventListener("blur", function() { limparDestaque(reg.id); });
     pinG.addEventListener("click", function(e) {
       e.stopPropagation();
-      selecionarDistrito(reg.id, true);
+      selecionarDistrito(reg.id, false);
     });
     pinG.addEventListener("keydown", function(e) {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        selecionarDistrito(reg.id, true);
+        selecionarDistrito(reg.id, false);
       }
     });
 
@@ -905,7 +1065,7 @@ function renderMapa() {
   });
   svg.appendChild(gPins);
 
-    /* 5. Rótulos Cartográficos Sutis (Halo Text) */
+  /* 5. Rótulos Cartográficos Sutis (Halo Text) */
   var gLabels = svgEl("g", { id: "map-labels-layer", "pointer-events": "none" });
   if (estado.zonaAtiva === "todas") {
     var marcas = [
@@ -940,11 +1100,8 @@ function renderMapa() {
   }
   svg.appendChild(gLabels);
 
-  /* Legenda de Prioridades */
-  var niveis = ["Muito alta", "Alta", "Média", "Baixa"];
-  leg.innerHTML = niveis.map(function(n) {
-    return '<li><span class="dot" style="background:' + CORES[n].hex + '" aria-hidden="true"></span>' + n + '</li>';
-  }).join("");
+  /* Atualiza Legenda Dinâmica */
+  renderLegendaMapa();
 
   /* Controles de Zoom do Mapa */
   var btnIn = document.getElementById("btn-map-zoom-in");
@@ -961,7 +1118,9 @@ function renderMapa() {
   }
   if (btnReset && !btnReset._wired) {
     btnReset._wired = true;
-    btnReset.addEventListener("click", function() { definirZona("todas"); });
+    btnReset.addEventListener("click", function() {
+      definirZona("todas");
+    });
   }
 }
 
@@ -981,8 +1140,17 @@ function mostrarGraficoTooltip(e, reg, ind, valExibido) {
     clientX = targetRect.left + targetRect.width / 2;
     clientY = targetRect.top;
   }
-  var left = clientX - rect.left;
+  var left = clientX - rect.left + wrap.scrollLeft;
   var top = clientY - rect.top;
+
+  var nivel = nivelPrioridade(reg.prioridade, reg);
+  var scoreLine = reg.prioridade !== null
+    ? ('Score Prioridade: <strong>' + reg.prioridade + ' pts</strong> • ' + nivel)
+    : ('Status: <strong style="color:#fbbf24;">Sob levantamento técnico</strong>');
+
+  var avisoIncompleto = (reg.dadosCompletos === false)
+    ? '<div style="font-size:0.68rem;color:#fcd34d;margin-top:3px;border-top:1px dashed rgba(255,255,255,0.2);padding-top:2px;">⚠️ Telemetria em expansão (SVMA)</div>'
+    : '';
 
   tooltip.innerHTML =
     '<div style="font-weight:700;margin-bottom:2px;color:#f8fafc;">' + esc(reg.nome) + ' <span style="font-weight:400;color:#94a3b8;">(' + esc(reg.zonaSigla) + ')</span></div>' +
@@ -990,9 +1158,10 @@ function mostrarGraficoTooltip(e, reg, ind, valExibido) {
       '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:' + ind.cor + '"></span>' +
       '<span>' + esc(ind.label) + ': <strong>' + valExibido + '</strong></span>' +
     '</div>' +
-    '<div style="font-size:0.7rem;color:#cbd5e1;">Score Prioridade: <strong>' + reg.prioridade + ' pts</strong> • ' + nivelPrioridade(reg.prioridade) + '</div>';
+    '<div style="font-size:0.7rem;color:#cbd5e1;">' + scoreLine + '</div>' +
+    avisoIncompleto;
 
-  tooltip.style.left = Math.max(10, Math.min(rect.width - 10, left)) + "px";
+  tooltip.style.left = Math.max(20, Math.min(wrap.scrollWidth - 20, left)) + "px";
   tooltip.style.top = Math.max(10, top - 8) + "px";
   tooltip.classList.add("visible");
   tooltip.setAttribute("aria-hidden", "false");
@@ -1028,22 +1197,30 @@ function renderGrafico() {
   // Filtro de distritos por zona do gráfico (suporta todos os 30 distritos)
   var lista = [];
   if (estado.graficoZona === "top") {
-    lista = dados.slice().sort(function(a, b) { return b.prioridade - a.prioridade; }).slice(0, 8);
+    lista = dados.slice().sort(function(a, b) { return (b.prioridade || 0) - (a.prioridade || 0); }).slice(0, 8);
   } else if (estado.graficoZona === "todas") {
-    lista = dados.slice().sort(function(a, b) { return b.prioridade - a.prioridade; });
+    lista = dados.slice().sort(function(a, b) { return (b.prioridade || 0) - (a.prioridade || 0); });
   } else {
     lista = dados.filter(function(d) {
       if (estado.graficoZona === "Zona Sul") {
         return d.zona === "Zona Sul" || d.zona === "Extremo Sul";
       }
       return d.zona === estado.graficoZona;
-    });
+    }).sort(function(a, b) { return (b.prioridade || 0) - (a.prioridade || 0); });
   }
 
   // Largura dinâmica se houver muitos distritos (ex.: 30 distritos)
-  var W = lista.length > 8 ? Math.max(500, lista.length * 36 + 60) : 480;
-  var H = 215;
+  var W = lista.length > 8 ? Math.max(500, lista.length * 38 + 60) : 480;
+  var H = 220;
   svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+
+  if (lista.length > 8) {
+    svg.style.width = W + "px";
+    svg.style.minWidth = W + "px";
+  } else {
+    svg.style.width = "100%";
+    svg.style.minWidth = "100%";
+  }
 
   var PAD = { top: 22, right: 16, bottom: 48, left: 34 };
   var nInd   = visiveis.length;
@@ -1108,39 +1285,54 @@ function renderGrafico() {
         var bh  = Math.max((val / 100) * plotH, 2);
         var bx  = startX + bi * (barW + barGap);
         var by  = PAD.top + plotH - bh;
+        var isIncompleteRisk = (reg.dadosCompletos === false && ind.chave === "risco");
 
-        var rect = svgEl("rect", {
-          class: "graf-bar",
+        var barAttrs = {
+          class: "graf-bar" + (isIncompleteRisk ? " graf-bar-incomplete" : ""),
           x: bx.toFixed(1), y: by.toFixed(1),
           width: barW.toFixed(1), height: bh.toFixed(1),
-          fill: ind.cor, rx: "2.5",
+          fill: isIncompleteRisk ? "#f59e0b" : ind.cor,
+          rx: "2.5",
           tabindex: "0", role: "button",
-          "aria-label": reg.nome + " (" + reg.zonaSigla + ") — " + ind.label + ": " + val + ind.suf,
-        });
+          "aria-label": isIncompleteRisk
+            ? (reg.nome + " (" + reg.zonaSigla + ") — " + ind.label + ": Em medição técnica (Sob levantamento)")
+            : (reg.nome + " (" + reg.zonaSigla + ") — " + ind.label + ": " + val + ind.suf),
+        };
+
+        if (isIncompleteRisk) {
+          barAttrs["stroke"] = "#d97706";
+          barAttrs["stroke-dasharray"] = "2 1.5";
+          barAttrs["stroke-width"] = "1.2";
+          barAttrs["opacity"] = "0.75";
+        }
+
+        var rect = svgEl("rect", barAttrs);
+
+        var valExibido = isIncompleteRisk ? "Em medição (sensores em expansão)" : (val + ind.suf);
 
         rect.addEventListener("mouseenter", function(e) {
-          mostrarGraficoTooltip(e, reg, ind, val + ind.suf);
+          mostrarGraficoTooltip(e, reg, ind, valExibido);
         });
         rect.addEventListener("mousemove", function(e) {
-          mostrarGraficoTooltip(e, reg, ind, val + ind.suf);
+          mostrarGraficoTooltip(e, reg, ind, valExibido);
         });
         rect.addEventListener("mouseleave", function() {
           esconderGraficoTooltip();
         });
         rect.addEventListener("focus", function(e) {
-          mostrarGraficoTooltip(e, reg, ind, val + ind.suf);
+          mostrarGraficoTooltip(e, reg, ind, valExibido);
         });
         rect.addEventListener("blur", function() {
           esconderGraficoTooltip();
         });
         rect.addEventListener("click", function(e) {
           e.stopPropagation();
-          selecionarDistrito(reg.id, true);
+          selecionarDistrito(reg.id, false);
         });
         rect.addEventListener("keydown", function(e) {
           if (e.key === "Enter" || e.key === " " || e.keyCode === 13 || e.keyCode === 32) {
             e.preventDefault();
-            selecionarDistrito(reg.id, true);
+            selecionarDistrito(reg.id, false);
           }
         });
 
@@ -1169,20 +1361,21 @@ function renderGrafico() {
         x: lx, y: H - PAD.bottom + 24,
         "text-anchor": "middle", "font-size": "6.8",
         "font-family": "system-ui,sans-serif",
-        fill: "#64748b",
+        fill: reg.dadosCompletos === false ? "#d97706" : "#64748b",
+        "font-weight": reg.dadosCompletos === false ? "700" : "400",
       });
-      txt2.textContent = reg.zonaSigla;
+      txt2.textContent = reg.dadosCompletos === false ? "Sob levant." : reg.zonaSigla;
 
       gLbl.appendChild(txt1);
       gLbl.appendChild(txt2);
 
       gLbl.addEventListener("click", function() {
-        selecionarDistrito(reg.id, true);
+        selecionarDistrito(reg.id, false);
       });
       gLbl.addEventListener("keydown", function(e) {
         if (e.key === "Enter" || e.key === " " || e.keyCode === 13 || e.keyCode === 32) {
           e.preventDefault();
-          selecionarDistrito(reg.id, true);
+          selecionarDistrito(reg.id, false);
         }
       });
 
@@ -1226,27 +1419,35 @@ function renderTabela() {
   var lista = filtrarEOrdenarDados();
 
   if (lista.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--muted)">' +
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--muted)">' +
       'Nenhum distrito encontrado para os critérios de busca selecionados.</td></tr>';
   } else {
     tbody.innerHTML = lista.map(function(r, idx) {
-      var nivel = nivelPrioridade(r.prioridade);
-      var cls   = CORES[nivel].cls;
+      var nivel = nivelPrioridade(r.prioridade, r);
+      var cls   = (CORES[nivel] || CORES["Baixa"]).cls;
       var isSel = (estado.distritoSelecionadoId === r.id);
+
+      var scoreHtml = r.dadosCompletos !== false
+        ? '<strong>' + r.prioridade + '</strong> <small>pts</small>'
+        : '<span style="color:#64748b;font-weight:600;">—</span> <small style="color:#64748b;">em curso</small>';
+
+      var calorHtml = r.dadosCompletos !== false
+        ? r.risco
+        : '<span style="color:#64748b;">—</span>';
+
       return '<tr data-id="' + r.id + '" class="' + (isSel ? 'tr-selected' : '') + '" tabindex="0" role="button" aria-label="Distrito ' + esc(r.nome) + ', prioridade ' + nivel + '">' +
         '<td class="cell-num">' + (idx + 1) + '</td>' +
         '<td class="cell-regiao">' +
           '<strong>' + esc(r.nome) + '</strong>' +
           '<span class="distrito-zona">' + esc(r.zona) + '</span>' +
         '</td>' +
-        '<td class="cell-score"><strong>' + r.prioridade + '</strong> <small>pts</small></td>' +
-        '<td class="cell-val">' + r.risco + '</td>' +
+        '<td class="cell-score">' + scoreHtml + '</td>' +
+        '<td class="cell-val">' + calorHtml + '</td>' +
         '<td class="cell-val">' + r.arb + '%</td>' +
         '<td class="cell-val">' + r.vuln + '</td>' +
-        '<td class="cell-val">' + r.saude + '</td>' +
         '<td class="cell-prio"><span class="badge ' + cls + '">' + nivel + '</span></td>' +
         '<td class="col-acoes">' +
-          '<button class="btn-icon" type="button" aria-label="Ver e selecionar ' + esc(r.nome) + ' no mapa">' +
+          '<button class="btn-icon" type="button" aria-label="Inspecionar ' + esc(r.nome) + ' no mapa e dossiê">' +
             '<svg class="ic ic-sm" aria-hidden="true"><use href="#i-eye"/></svg>' +
           '</button>' +
         '</td>' +
@@ -1279,216 +1480,279 @@ function renderTabela() {
   // Atualização do contador no cabeçalho
   var badge = document.getElementById("count-badge");
   if (badge) {
-    if (estado.zonaAtiva !== "todas" || estado.termoBusca) {
+    if (estado.zonaAtiva !== "todas" || estado.filtroNivel !== "todos" || estado.termoBusca) {
       badge.textContent = "Exibindo " + lista.length + " de " + dados.length + " distritos";
     } else {
-      var nAltos = dados.filter(function(d) { return d.prioridade >= 65; }).length;
+      var nAltos = dados.filter(function(d) { return d.prioridade !== null && d.prioridade >= 65; }).length;
       badge.textContent = dados.length + " distritos monitorados (" + nAltos + " em alta prioridade)";
     }
   }
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   Destaque da IA — Transparência Algorítmica & Contexto SP
+   Dossiê Territorial & Validação Humana (#painel-distrito)
    ═══════════════════════════════════════════════════════════════ */
-function renderIA() {
-  var div = document.getElementById("ia");
-  if (!div) return;
+function renderPainelDetalhes() {
+  var painel = document.getElementById("painel-distrito");
+  var btnReset = document.getElementById("btn-limpar-selecao");
+  if (!painel) return;
 
-  var top = (estado.distritoSelecionadoId && dados.find(function(d) { return d.id === estado.distritoSelecionadoId; })) || dados[0];
-  var nivel = nivelPrioridade(top.prioridade);
-  var corObj = CORES[nivel];
-  var isPrincipal = (top.id === dados[0].id);
+  var selId = estado.distritoSelecionadoId;
+  var reg = selId ? dados.find(function(d) { return d.id === selId; }) : null;
 
-  var tags = [
-    { label: "Risco térmico: " + top.risco + "/100",        bg: "#fde6d8", color: "#8a3a00" },
-    { label: "Déficit arbóreo: " + (100 - top.arb) + "%",     bg: "#fde6d8", color: "#8a3a00" },
-    { label: "Vulnerabilidade social: " + top.vuln + "/100", bg: "#fef3d6", color: "#7a5c00" },
-    { label: "Macrozona: " + top.zona,                       bg: "#e2eaf2", color: "#1e3a5f" },
-  ];
+  if (!reg) {
+    // ════════ MODO VISÃO GERAL (NENHUM DISTRITO SELECIONADO) ════════
+    if (btnReset) btnReset.hidden = true;
 
-  var badgeTitulo = isPrincipal ? "★ Recomendação Prioritária (IA)" : "Distrito em Análise Técnica";
+    var nAltos = dados.filter(function(d) { return d.prioridade !== null && d.prioridade >= 65; }).length;
+    var nCriticosArb = dados.filter(function(d) { return d.arb < 20; }).length;
+    var top5 = dados.filter(function(d) { return d.prioridade !== null; }).slice(0, 5);
 
-  div.innerHTML =
-    '<div class="ia-cols">' +
-      '<div class="ia-col-main">' +
-        '<div class="ia-photo-wrap">' +
-          '<svg viewBox="0 0 160 110" class="ia-photo-svg" role="img" aria-label="Ilustração de relevo e malha urbana do distrito de ' + esc(top.nome) + ' (' + esc(top.zona) + ')">' +
-            '<defs>' +
-              '<linearGradient id="photo-sky-sp" x1="0" y1="0" x2="0" y2="1">' +
-                '<stop offset="0%" stop-color="#b8daf0"/>' +
-                '<stop offset="100%" stop-color="#e3f0f9"/>' +
-              '</linearGradient>' +
-            '</defs>' +
-            '<rect width="160" height="110" rx="10" fill="url(#photo-sky-sp)"/>' +
-            '<path d="M0,52 Q40,38 80,45 T160,35 L160,110 L0,110 Z" fill="#93b3c8"/>' +
-            '<path d="M0,64 Q50,50 100,58 T160,50 L160,110 L0,110 Z" fill="#b0c8d8"/>' +
-            '<g fill="#c47a58">' +
-              '<polygon points="15,70 28,60 41,70"/><polygon points="48,68 60,58 72,68"/>' +
-              '<polygon points="82,71 96,60 110,71"/><polygon points="122,69 135,59 148,69"/>' +
-            '</g>' +
-            '<g fill="#dfd0ba">' +
-              '<rect x="18" y="70" width="20" height="22"/><rect x="52" y="68" width="18" height="24"/>' +
-              '<rect x="86" y="71" width="22" height="21"/><rect x="125" y="69" width="20" height="23"/>' +
-            '</g>' +
-            '<line x1="130" y1="36" x2="130" y2="58" stroke="#718fa4" stroke-width="1.5"/>' +
-            '<line x1="126" y1="44" x2="134" y2="44" stroke="#718fa4" stroke-width="1.2"/>' +
-            '<g fill="#1b5e20">' +
-              '<circle cx="8" cy="88" r="12"/><circle cx="44" cy="89" r="8"/>' +
-              '<circle cx="78" cy="90" r="9"/><circle cx="118" cy="89" r="9"/><circle cx="152" cy="88" r="11"/>' +
-            '</g>' +
-          '</svg>' +
+    painel.innerHTML =
+      '<div class="dossier-overview-head">' +
+        '<div class="dossier-tag">Visão Territorial SP</div>' +
+        '<h3 class="dossier-title">Panorama Territorial de São Paulo</h3>' +
+        '<p class="dossier-subtitle">Selecione qualquer distrito no mapa ou na lista abaixo para inspecionar os indicadores microclimáticos, rastreabilidade e recomendação técnica da IA.</p>' +
+      '</div>' +
+
+      '<div class="dossier-stats-grid">' +
+        '<div class="dossier-stat-card">' +
+          '<span class="dossier-stat-num">30</span>' +
+          '<span class="dossier-stat-lbl">Distritos monitorados</span>' +
         '</div>' +
-        '<div class="ia-main-meta">' +
-          '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px;">' +
-            '<span class="badge ' + corObj.cls + '">Prioridade: ' + esc(nivel) + '</span>' +
-            '<span style="font-size:0.72rem;font-weight:700;color:#166534;background:#dcfce7;padding:2px 7px;border-radius:4px;">' + badgeTitulo + '</span>' +
-          '</div>' +
-          '<h3 class="ia-nome">' + esc(top.nome) + ' — ' + esc(top.zona) + '</h3>' +
-          '<p class="ia-desc">' +
-            (isPrincipal
-              ? 'Distrito #1 do ranking de prioridade municipal em São Paulo. Alta retenção térmica e grave déficit de áreas verdes.'
-              : 'Distrito selecionado pelo gestor para inspeção técnica e avaliação de intervenção.') +
-          '</p>' +
+        '<div class="dossier-stat-card urgent">' +
+          '<span class="dossier-stat-num">' + nAltos + '</span>' +
+          '<span class="dossier-stat-lbl">Alta / Muito alta prioridade</span>' +
+        '</div>' +
+        '<div class="dossier-stat-card warn">' +
+          '<span class="dossier-stat-num">' + nCriticosArb + '</span>' +
+          '<span class="dossier-stat-lbl">Déficit arbóreo severo (&lt;20%)</span>' +
+        '</div>' +
+        '<div class="dossier-stat-card info">' +
+          '<span class="dossier-stat-num">1</span>' +
+          '<span class="dossier-stat-lbl">Sob levantamento técnico</span>' +
         '</div>' +
       '</div>' +
-      '<aside class="ia-box-expl" role="note" aria-label="Explicação algorítmica demonstrativa">' +
-        '<div class="ia-box-header">' +
-          '<span class="ia-sparkle" aria-hidden="true">✦</span>' +
-          '<strong>Composição da Pontuação Ponderada</strong>' +
+
+      '<div class="dossier-urgent-list">' +
+        '<h4 class="dossier-section-title">Distritos com Maior Urgência de Intervenção</h4>' +
+        '<div class="urgent-items">' +
+          top5.map(function(d, idx) {
+            var n = nivelPrioridade(d.prioridade, d);
+            var cls = (CORES[n] || CORES["Baixa"]).cls;
+            return '<button class="urgent-item-btn" type="button" data-id="' + d.id + '" title="Inspecionar ' + esc(d.nome) + ' no mapa">' +
+              '<span class="urgent-rank">#' + (idx + 1) + '</span>' +
+              '<div class="urgent-info">' +
+                '<strong>' + esc(d.nome) + '</strong>' +
+                '<span class="urgent-sub">' + esc(d.zona) + ' • Risco calor ' + d.risco + ' • ' + d.arb + '% copas</span>' +
+              '</div>' +
+              '<span class="badge ' + cls + '">' + d.prioridade + ' pts</span>' +
+            '</button>';
+          }).join("") +
         '</div>' +
-        '<div class="ia-breakdown">' +
-          '<div class="ia-breakdown-row">' +
-            '<span>Risco térmico (<strong>' + top.risco + '</strong> × 40%)</span>' +
-            '<span>' + (top.risco * 0.40).toFixed(1) + ' pts</span>' +
-          '</div>' +
-          '<div class="ia-breakdown-row">' +
-            '<span>Déficit arbóreo (<strong>' + (100 - top.arb) + '%</strong> × 35%)</span>' +
-            '<span>' + ((100 - top.arb) * 0.35).toFixed(1) + ' pts</span>' +
-          '</div>' +
-          '<div class="ia-breakdown-row">' +
-            '<span>Vulnerabilidade (<strong>' + top.vuln + '</strong> × 25%)</span>' +
-            '<span>' + (top.vuln * 0.25).toFixed(1) + ' pts</span>' +
-          '</div>' +
-          '<div class="ia-breakdown-row">' +
-            '<span>Pontuação Total Calculada:</span>' +
-            '<span style="color:#1b8a63;">' + top.prioridade + ' pts (' + esc(nivel) + ')</span>' +
-          '</div>' +
-        '</div>' +
-        '<button class="ia-accordion-toggle" id="btn-toggle-ia-expl" type="button" aria-expanded="false">' +
-          '<span id="ia-toggle-arrow">▸</span> Ver critérios completos e limites' +
-        '</button>' +
-        '<div id="ia-expl-content" class="ia-accordion-content" hidden>' +
-          '<p style="margin:0 0 6px;"><strong>Critérios algorítmicos para ' + esc(top.nome) + ':</strong></p>' +
-          '<p style="margin:0 0 6px;">A regra determinística local avalia a convergência de ondas térmicas e ausência de praças e arborização viária. Com score <strong>' + top.prioridade + '</strong>, o local é classificado como de prioridade <em>' + esc(nivel) + '</em> para plantio compensatório.</p>' +
-          '<p style="margin:0;"><strong>Limitações dos dados:</strong> Dados fictícios e simulados para validação do protótipo no município de São Paulo. A decisão final de intervenção e emissão de ordem de serviço cabe exclusivamente à SVMA.</p>' +
-        '</div>' +
-      '</aside>' +
-    '</div>' +
-    '<div class="ia-tags" aria-label="Fatores de risco identificados">' +
-      tags.map(function(t) {
-        return '<span class="ia-tag" style="background:' + t.bg + ';color:' + t.color + '">' + esc(t.label) + '</span>';
-      }).join("") +
-    '</div>' +
-    '<div class="ia-transp-note">' +
-      '<small><strong>Transparência algorítmica:</strong> Score gerado por regra determinística ponderada local para homologação do MVP em São Paulo ' +
-      '(Risco 40%, Déficit arbóreo 35%, Vulnerabilidade social 25%). Não utiliza modelo preditivo proprietário nem dados pessoais. ' +
-      'A tomada de decisão final é atribuição exclusiva do gestor público municipal.</small>' +
-    '</div>';
+      '</div>' +
 
-  var btnToggle = document.getElementById("btn-toggle-ia-expl");
-  var boxToggle = document.getElementById("ia-expl-content");
-  var arrowToggle = document.getElementById("ia-toggle-arrow");
-  if (btnToggle && boxToggle) {
-    btnToggle.addEventListener("click", function() {
-      var aberto = !boxToggle.hidden;
-      boxToggle.hidden = aberto;
-      btnToggle.setAttribute("aria-expanded", aberto ? "false" : "true");
-      if (arrowToggle) arrowToggle.textContent = aberto ? "▸" : "▾";
+      '<div class="dossier-transp-footer">' +
+        '<small><strong>✦ Governança Algorítmica:</strong> O EQUO calcula prioridades através de fórmula determinística ponderada local (Risco 40%, Déficit arbóreo 35%, Vulnerabilidade 25%). Não utiliza predições climáticas não comprovadas. A decisão de intervenção cabe exclusivamente à equipe técnica gestora.</small>' +
+      '</div>';
+
+    // Wiring dos itens urgentes da visão geral
+    painel.querySelectorAll(".urgent-item-btn").forEach(function(b) {
+      b.addEventListener("click", function() {
+        var id = parseInt(b.getAttribute("data-id"), 10);
+        selecionarDistrito(id, false);
+      });
     });
-  }
-}
 
-/* ═══════════════════════════════════════════════════════════════
-   Ações de Validação e Feedback da IA
-   ═══════════════════════════════════════════════════════════════ */
-function atualizarFeedbackIA() {
-  var box = document.getElementById("ia-status-feedback");
-  if (!box) return;
-  if (!estado.iaStatus) {
-    box.className = "ia-status-feedback";
-    box.innerHTML = "";
-    return;
-  }
-  box.className = "ia-status-feedback visible " + estado.iaStatus.tipo;
-  if (estado.iaStatus.tipo === "aprovado") {
-    box.innerHTML = "<strong>✓ Recomendação Aprovada</strong> pelo Gestor Municipal às " + estado.iaStatus.hora + ". " +
-      "Priorização de intervenção confirmada para inclusão no planejamento de arborização urbana da SVMA.";
-  } else if (estado.iaStatus.tipo === "rejeitado") {
-    box.innerHTML = "<strong>✗ Recomendação Não Acatada</strong> pelo Gestor Municipal às " + estado.iaStatus.hora + ". " +
-      "Distrito devolvido para reavaliação de critérios e nova amostragem técnica.";
-  } else if (estado.iaStatus.tipo === "justificado") {
-    box.innerHTML = "<strong>💬 Parecer Técnico Registrado (" + esc(estado.iaStatus.acao) + ")</strong> às " + estado.iaStatus.hora + ":<br>" +
-      "<em>“" + esc(estado.iaStatus.justificativa) + "”</em>";
-  }
-}
+  } else {
+    // ════════ MODO DISTRITO SELECIONADO ════════
+    if (btnReset) btnReset.hidden = false;
 
-function initIAValidation() {
-  var btnAprovar = document.getElementById("btn-ia-aprovar");
-  var btnRejeitar = document.getElementById("btn-ia-rejeitar");
-  var btnJustificar = document.getElementById("btn-ia-justificar");
+    var nivel = nivelPrioridade(reg.prioridade, reg);
+    var corObj = CORES[nivel] || CORES["Baixa"];
+    var statusValidacao = estado.validacoes && estado.validacoes[reg.id];
 
-  if (btnAprovar && !btnAprovar._wired) {
-    btnAprovar._wired = true;
-    btnAprovar.addEventListener("click", function() {
-      var d = new Date();
-      var hora = d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-      estado.iaStatus = { tipo: "aprovado", hora: hora };
-      atualizarFeedbackIA();
-    });
-  }
+    var alertaDadosHtml = "";
+    if (reg.dadosCompletos === false) {
+      alertaDadosHtml =
+        '<div class="alert-dados-insuficientes" role="alert">' +
+          '<div class="alert-icon" aria-hidden="true">⚠️</div>' +
+          '<div class="alert-body">' +
+            '<strong>Aviso de Integridade dos Dados: Levantamento em Andamento</strong>' +
+            '<p>Este distrito (' + esc(reg.nome) + ') compreende extensas áreas de conservação aos mananciais e preservação florestal. ' +
+            'A malha de microestações térmicas da SVMA está em expansão. ' +
+            '<strong>A ausência temporária de telemetria completa NÃO equivale a baixa prioridade nem descarta a vulnerabilidade do território.</strong> ' +
+            'A emissão de score definitivo e síntese conclusiva de IA foi suspensa em favor da cautela técnica até a consolidação da série temporal.</p>' +
+          '</div>' +
+        '</div>';
+    }
 
-  if (btnRejeitar && !btnRejeitar._wired) {
-    btnRejeitar._wired = true;
-    btnRejeitar.addEventListener("click", function() {
-      var d = new Date();
-      var hora = d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-      estado.iaStatus = { tipo: "rejeitado", hora: hora };
-      atualizarFeedbackIA();
-    });
-  }
+    var scoreLabel = reg.prioridade !== null
+      ? reg.prioridade + ' <small>pts</small>'
+      : '<small style="font-size:0.85rem;">Sob levantamento</small>';
 
-  if (btnJustificar && !btnJustificar._wired) {
-    btnJustificar._wired = true;
-    btnJustificar.addEventListener("click", function() {
-      abrirModal("modal-justificativa");
-    });
-  }
+    var aiText = "";
+    if (reg.dadosCompletos === false) {
+      aiText = "Síntese automática suspensa por integridade de amostragem. Recomenda-se vistoria de campo da DPA/SVMA para validação presencial das condições de sombreamento nos núcleos habitacionais.";
+    } else if (reg.prioridade >= 80) {
+      aiText = "Alta vulnerabilidade e severa ilha de calor urbana. Recomendada priorização máxima para plantio de espécies nativas de grande porte (ex.: Ipê-amarelo, Quaresmeira e Jacarandá) em passeios públicos e implantação de microrreservas de sombreamento.";
+    } else if (reg.prioridade >= 65) {
+      aiText = "Déficit moderado de áreas verdes com retenção térmica expressiva. Recomendado adensamento arbóreo em calçadas largas e corredores de conexão verde entre praças locais.";
+    } else if (reg.prioridade >= 50) {
+      aiText = "Região em faixa intermediária de prioridade. Ações recomendadas concentram-se no enriquecimento de fragmentos vegetais existentes e mitigação pontual de ilhas de calor viárias.";
+    } else {
+      aiText = "Equilíbrio relativo de cobertura vegetal e menor retenção térmica observada. Diretriz principal: conservação e manejo fitossanitário das árvores adultas já consolidadas.";
+    }
 
-  var formJust = document.getElementById("form-justificativa");
-  if (formJust && !formJust._wired) {
-    formJust._wired = true;
-    formJust.addEventListener("submit", function(e) {
-      e.preventDefault();
-      var txt = document.getElementById("txt-justificativa");
-      var rad = document.querySelector('input[name="acao-tipo"]:checked');
-      var justificativa = txt ? txt.value.trim() : "";
-      var acao = rad ? rad.value : "Parecer registrado";
-      if (!justificativa) {
-        justificativa = "Aprovado com validação técnica de campo e alocação de espécies nativas.";
+    var validacaoFeedbackHtml = "";
+    if (statusValidacao) {
+      if (statusValidacao.tipo === "aprovado") {
+        validacaoFeedbackHtml =
+          '<div class="dossier-status-feedback aprovado visible">' +
+            '<strong>✓ Parecer: Intervenção Aprovada</strong> às ' + esc(statusValidacao.hora) + '. ' +
+            'Distrito incluído no cronograma do Plano Municipal de Arborização Urbana (PMAU/SVMA).' +
+          '</div>';
+      } else if (statusValidacao.tipo === "rejeitado") {
+        validacaoFeedbackHtml =
+          '<div class="dossier-status-feedback rejeitado visible">' +
+            '<strong>✗ Parecer: Intervenção Suspensa / Reavaliação</strong> às ' + esc(statusValidacao.hora) + '. ' +
+            'Encaminhado para nova vistoria técnica de engenharia ambiental.' +
+          '</div>';
+      } else if (statusValidacao.tipo === "justificado") {
+        validacaoFeedbackHtml =
+          '<div class="dossier-status-feedback justificado visible">' +
+            '<strong>📝 Despacho Registrado (' + esc(statusValidacao.acao) + ')</strong> às ' + esc(statusValidacao.hora) + ':<br>' +
+            '<em>“' + esc(statusValidacao.justificativa) + '”</em>' +
+          '</div>';
       }
-      var d = new Date();
-      var hora = d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-      estado.iaStatus = {
-        tipo: "justificado",
-        hora: hora,
-        acao: acao,
-        justificativa: justificativa
-      };
-      fecharModais();
-      atualizarFeedbackIA();
-    });
+    }
+
+    var backBtnHtml =
+      '<div class="dossier-back-bar">' +
+        '<button class="btn-voltar-panorama" id="btn-voltar-panorama" type="button" aria-label="Voltar ao panorama territorial de São Paulo">' +
+          '<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>' +
+          '<span>← Voltar ao panorama</span>' +
+        '</button>' +
+      '</div>';
+
+    painel.innerHTML =
+      backBtnHtml +
+      '<div class="dossier-selected-head">' +
+        '<div class="dossier-head-meta">' +
+          '<div class="dossier-head-badges">' +
+            '<span class="badge ' + corObj.cls + '">' + nivel + '</span>' +
+            '<span class="badge-distrito-zona">' + esc(reg.zona) + '</span>' +
+          '</div>' +
+          '<h3 class="dossier-selected-title">' + esc(reg.nome) + '</h3>' +
+          '<p class="dossier-selected-sub">Distrito de São Paulo • ID Territorial #' + reg.id + '</p>' +
+        '</div>' +
+        '<div class="dossier-score-box">' +
+          '<span class="dossier-score-val" style="color:' + corObj.hex + '">' + scoreLabel + '</span>' +
+          '<span class="dossier-score-tag">Score Ponderado</span>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="dossier-traceability">' +
+        '<span><strong>Base e Rastreabilidade:</strong> ' + esc(reg.fonte || 'GeoSampa / SVMA (2025)') + ' • Ref: ' + esc(reg.dataRef || 'Julho/2025') + '</span>' +
+      '</div>' +
+
+      alertaDadosHtml +
+
+      '<div class="dossier-indicators-grid">' +
+        '<div class="dossier-ind-card">' +
+          '<span class="ind-card-lbl">Risco de Calor</span>' +
+          '<strong class="ind-card-val" style="color:#d32f2f;">' + (reg.dadosCompletos !== false ? reg.risco + '<small>/100</small>' : 'Em medição') + '</strong>' +
+          '<span class="ind-card-sub">Exposição a ondas térmicas</span>' +
+        '</div>' +
+        '<div class="dossier-ind-card">' +
+          '<span class="ind-card-lbl">Cobertura Arbórea</span>' +
+          '<strong class="ind-card-val" style="color:#2e7d32;">' + reg.arb + '%</strong>' +
+          '<span class="ind-card-sub">Déficit de copas: ' + (100 - reg.arb) + '%</span>' +
+        '</div>' +
+        '<div class="dossier-ind-card">' +
+          '<span class="ind-card-lbl">Vulnerabilidade Social</span>' +
+          '<strong class="ind-card-val" style="color:#e65100;">' + reg.vuln + '<small>/100</small>' + '</strong>' +
+          '<span class="ind-card-sub">Sensibilidade socioeconômica</span>' +
+        '</div>' +
+        '<div class="dossier-ind-card">' +
+          '<span class="ind-card-lbl">Atendimentos de Saúde</span>' +
+          '<strong class="ind-card-val" style="color:#0284c7;">' + reg.saude + '</strong>' +
+          '<span class="ind-card-sub">Demandas associadas ao calor</span>' +
+        '</div>' +
+      '</div>' +
+
+      (reg.dadosCompletos !== false ?
+        ('<div class="dossier-criteria-box">' +
+          '<div class="criteria-box-title"><strong>✦ Decomposição do Score Ponderado (Transparência):</strong></div>' +
+          '<div class="criteria-row"><span>Risco Térmico (' + reg.risco + ' × 40%)</span><strong>' + (reg.risco * 0.40).toFixed(1) + ' pts</strong></div>' +
+          '<div class="criteria-row"><span>Déficit Arbóreo (' + (100 - reg.arb) + '% × 35%)</span><strong>' + ((100 - reg.arb) * 0.35).toFixed(1) + ' pts</strong></div>' +
+          '<div class="criteria-row"><span>Vulnerabilidade Social (' + reg.vuln + ' × 25%)</span><strong>' + (reg.vuln * 0.25).toFixed(1) + ' pts</strong></div>' +
+          '<div class="criteria-row criteria-total"><span>Pontuação Total Calculada:</span><strong style="color:' + corObj.hex + '">' + reg.prioridade + ' pts (' + nivel + ')</strong></div>' +
+        '</div>') : '') +
+
+      '<div class="dossier-ai-box">' +
+        '<div class="ai-box-head">' +
+          '<span class="ai-sparkle" aria-hidden="true">✦</span>' +
+          '<strong>Interpretação Assistiva da IA (Sem modelo de caixa-preta)</strong>' +
+        '</div>' +
+        '<p class="ai-box-text">' + esc(aiText) + '</p>' +
+      '</div>' +
+
+      '<div class="dossier-validation-section">' +
+        '<h4 class="dossier-section-title">Validação Técnica Humana (Decisão do Gestor)</h4>' +
+        '<p class="validation-note">A IA do EQUO é estritamente consultiva. Nenhuma intervenção urbana é executada sem o despacho explícito da autoridade técnica.</p>' +
+        '<div class="dossier-validation-actions">' +
+          '<button class="btn-dossier btn-dossier-approve" id="btn-validar-aprovar" type="button">✓ Aprovar Intervenção</button>' +
+          '<button class="btn-dossier btn-dossier-reject" id="btn-validar-rejeitar" type="button">✗ Suspender</button>' +
+          '<button class="btn-dossier btn-dossier-justify" id="btn-validar-despacho" type="button">📝 Despacho Técnico</button>' +
+        '</div>' +
+        validacaoFeedbackHtml +
+      '</div>';
+
+    // Wiring do botão de retorno ao panorama
+    var btnVoltar = document.getElementById("btn-voltar-panorama");
+    if (btnVoltar) {
+      btnVoltar.addEventListener("click", function() {
+        desmarcarDistrito();
+      });
+    }
+
+    // Wiring dos botões de validação
+    var btnAp = document.getElementById("btn-validar-aprovar");
+    var btnRe = document.getElementById("btn-validar-rejeitar");
+    var btnDe = document.getElementById("btn-validar-despacho");
+
+    if (btnAp) {
+      btnAp.addEventListener("click", function() {
+        var hora = (new Date()).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+        if (!estado.validacoes) estado.validacoes = {};
+        estado.validacoes[reg.id] = { tipo: "aprovado", hora: hora };
+        renderPainelDetalhes();
+      });
+    }
+
+    if (btnRe) {
+      btnRe.addEventListener("click", function() {
+        var hora = (new Date()).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+        if (!estado.validacoes) estado.validacoes = {};
+        estado.validacoes[reg.id] = { tipo: "rejeitado", hora: hora };
+        renderPainelDetalhes();
+      });
+    }
+
+    if (btnDe) {
+      btnDe.addEventListener("click", function() {
+        var modalNome = document.getElementById("modal-just-distrito");
+        if (modalNome) modalNome.textContent = reg.nome + " (" + reg.zona + ")";
+        abrirModal("modal-justificativa");
+      });
+    }
   }
+}
+
+// Compatibilidade com chamadas legadas de renderIA
+function renderIA() {
+  renderPainelDetalhes();
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -1552,9 +1816,9 @@ function initModais() {
     });
   }
 
-  var btnIaInfo = document.getElementById("btn-ia-info");
-  if (btnIaInfo) {
-    btnIaInfo.addEventListener("click", function(e) {
+  var btnMapaInfo = document.getElementById("btn-mapa-info");
+  if (btnMapaInfo) {
+    btnMapaInfo.addEventListener("click", function(e) {
       e.preventDefault();
       abrirModal("modal-transparencia");
     });
@@ -1565,6 +1829,34 @@ function initModais() {
     navSobre.addEventListener("click", function(e) {
       e.preventDefault();
       abrirModal("modal-sobre");
+    });
+  }
+
+  // Formulário de justificativa / parecer técnico
+  var formJust = document.getElementById("form-justificativa");
+  if (formJust && !formJust._wired) {
+    formJust._wired = true;
+    formJust.addEventListener("submit", function(e) {
+      e.preventDefault();
+      var selId = estado.distritoSelecionadoId || dados[0].id;
+      var txt = document.getElementById("txt-justificativa");
+      var rad = document.querySelector('input[name="acao-tipo"]:checked');
+      var justificativa = txt ? txt.value.trim() : "";
+      var acao = rad ? rad.value : "Parecer registrado";
+      if (!justificativa) {
+        justificativa = "Aprovado com validação técnica de campo e alocação de espécies nativas.";
+      }
+      var d = new Date();
+      var hora = d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      if (!estado.validacoes) estado.validacoes = {};
+      estado.validacoes[selId] = {
+        tipo: "justificado",
+        hora: hora,
+        acao: acao,
+        justificativa: justificativa
+      };
+      fecharModais();
+      renderPainelDetalhes();
     });
   }
 }
@@ -1581,6 +1873,37 @@ function initControles() {
     });
   });
 
+  // Botões de camadas temáticas no mapa
+  document.querySelectorAll(".map-layer-bar .layer-pill").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll(".map-layer-bar .layer-pill").forEach(function(p) {
+        var match = (p === btn);
+        p.classList.toggle("active", match);
+        p.setAttribute("aria-selected", match ? "true" : "false");
+      });
+      estado.camadaAtiva = btn.getAttribute("data-camada") || "prioridade";
+      renderMapa();
+    });
+  });
+
+  // Filtro por nível de prioridade
+  var selectPrio = document.getElementById("filtro-nivel-prio");
+  if (selectPrio) {
+    selectPrio.addEventListener("change", function() {
+      estado.filtroNivel = this.value;
+      renderMapa();
+      renderTabela();
+    });
+  }
+
+  // Botão de limpar seleção (voltar à visão geral)
+  var btnLimpar = document.getElementById("btn-limpar-selecao");
+  if (btnLimpar) {
+    btnLimpar.addEventListener("click", function() {
+      desmarcarDistrito();
+    });
+  }
+
   // Botões de filtro por zona no gráfico (suporta todos os 30 distritos)
   document.querySelectorAll(".graf-zone-pill").forEach(function(btn) {
     btn.addEventListener("click", function() {
@@ -1595,17 +1918,40 @@ function initControles() {
     });
   });
 
-  // Campo de busca na tabela
-  var inputBusca = document.getElementById("tab-busca");
-  if (inputBusca) {
-    inputBusca.addEventListener("input", function() {
-      estado.termoBusca = this.value.trim();
-      renderTabela();
-      renderMapa();
+  // Campos de busca sincronizados (cabeçalho e tabela)
+  var inputBuscaPrincipal = document.getElementById("busca");
+  var inputBuscaTabela = document.getElementById("tab-busca");
+
+  function onBuscaInput(val) {
+    estado.termoBusca = val.trim();
+    if (inputBuscaPrincipal && inputBuscaPrincipal.value !== val) inputBuscaPrincipal.value = val;
+    if (inputBuscaTabela && inputBuscaTabela.value !== val) inputBuscaTabela.value = val;
+    renderTabela();
+    renderMapa();
+  }
+
+  if (inputBuscaPrincipal) {
+    inputBuscaPrincipal.addEventListener("input", function() {
+      onBuscaInput(this.value);
+    });
+    inputBuscaPrincipal.addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        var lista = filtrarEOrdenarDados();
+        if (lista.length > 0) {
+          selecionarDistrito(lista[0].id, true);
+        }
+      }
     });
   }
 
-  // Seletor de ordenação
+  if (inputBuscaTabela) {
+    inputBuscaTabela.addEventListener("input", function() {
+      onBuscaInput(this.value);
+    });
+  }
+
+  // Seletor de ordenação da tabela
   var selectOrdem = document.getElementById("tab-ordem");
   if (selectOrdem) {
     selectOrdem.addEventListener("change", function() {
@@ -1614,10 +1960,7 @@ function initControles() {
     });
   }
 
-  // Ações de validação da IA
-  initIAValidation();
-
-  // Modais de suporte
+  // Modais de suporte e formulários
   initModais();
 }
 
@@ -1626,16 +1969,72 @@ function initControles() {
    ═══════════════════════════════════════════════════════════════ */
 (function init() {
   try {
+    // Carregar e aplicar preferências salvas do usuário (Configurações)
+    try {
+      if (localStorage.getItem("equo_high_contrast") === "true") {
+        document.body.classList.add("high-contrast");
+      }
+      if (localStorage.getItem("equo_reduce_motion") === "true") {
+        document.body.classList.add("reduce-motion");
+      }
+      var fs = localStorage.getItem("equo_font_size");
+      if (fs === "large") {
+        document.body.classList.add("text-scale-large");
+      } else if (fs === "small") {
+        document.body.classList.add("text-scale-small");
+      }
+      var defLayer = localStorage.getItem("equo_default_layer");
+      if (defLayer && ["prioridade", "risco", "arb", "vuln"].indexOf(defLayer) !== -1) {
+        estado.camadaAtiva = defLayer;
+      }
+    } catch (ePref) {
+      // Ignora erro caso localStorage esteja restrito
+    }
+
     renderData();
     renderKPIs();
     renderMapa();
     renderGrafico();
     renderTabela();
-    renderIA();
+    renderPainelDetalhes();
     initControles();
+
+    // Sincronizar botão visual da camada ativa se alterado por preferência
+    if (estado.camadaAtiva) {
+      document.querySelectorAll(".map-layer-bar .layer-pill").forEach(function(btn) {
+        var match = (btn.getAttribute("data-camada") === estado.camadaAtiva);
+        btn.classList.toggle("active", match);
+        btn.setAttribute("aria-selected", match ? "true" : "false");
+      });
+    }
+
+    // Suporte a parâmetros de URL para navegação direta e testes (ex.: ?distrito=1 ou ?gzona=todas)
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var gzonaParam = params.get("gzona");
+      if (gzonaParam) {
+        estado.graficoZona = gzonaParam;
+        document.querySelectorAll(".graf-zone-pill").forEach(function(b) {
+          var match = (b.getAttribute("data-gzona") === gzonaParam);
+          b.classList.toggle("active", match);
+          b.setAttribute("aria-selected", match ? "true" : "false");
+        });
+        renderGrafico();
+      }
+      var dParam = params.get("distrito");
+      if (dParam) {
+        var parsedId = parseInt(dParam, 10);
+        if (!isNaN(parsedId)) {
+          selecionarDistrito(parsedId, false);
+        }
+      }
+    } catch (eParam) {
+      // Ignora erro caso URLSearchParams não esteja disponível
+    }
   } catch (err) {
     console.error("[EQUO] Erro ao carregar painel de São Paulo:", err);
     var erroEl = document.getElementById("erro-js");
     if (erroEl) erroEl.hidden = false;
   }
 })();
+
