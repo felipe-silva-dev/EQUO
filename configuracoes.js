@@ -6,6 +6,7 @@
   "use strict";
 
   // Elementos do DOM
+  var chkDark = document.getElementById("chk-dark-theme");
   var chkContrast = document.getElementById("chk-high-contrast");
   var chkMotion = document.getElementById("chk-reduce-motion");
   var selFont = document.getElementById("sel-font-size");
@@ -26,6 +27,10 @@
 
   function carregarPreferencias() {
     try {
+      // Tema escuro
+      var isDark = localStorage.getItem("equo_theme") === "dark";
+      if (chkDark) chkDark.checked = isDark;
+
       // Alto contraste
       var contrast = localStorage.getItem("equo_high_contrast") === "true";
       if (chkContrast) chkContrast.checked = contrast;
@@ -47,6 +52,10 @@
       var defLayer = localStorage.getItem("equo_default_layer") || "prioridade";
       if (selLayer) selLayer.value = defLayer;
 
+      // Aplica preferências compartilhadas
+      if (window.EquoShared && typeof window.EquoShared.aplicarPreferencias === "function") {
+        window.EquoShared.aplicarPreferencias();
+      }
     } catch (err) {
       console.warn("[EQUO] Não foi possível acessar o LocalStorage:", err);
     }
@@ -55,6 +64,9 @@
   function salvarPreferencia(chave, valor, mensagem) {
     try {
       localStorage.setItem(chave, valor);
+      if (window.EquoShared && typeof window.EquoShared.aplicarPreferencias === "function") {
+        window.EquoShared.aplicarPreferencias();
+      }
       mostrarToast(mensagem);
     } catch (err) {
       console.warn("[EQUO] Erro ao gravar preferência:", err);
@@ -62,11 +74,24 @@
   }
 
   function initListeners() {
+    // Alternância de Tema Escuro / Claro
+    if (chkDark) {
+      chkDark.addEventListener("change", function () {
+        var ativo = this.checked;
+        var novoTema = ativo ? "dark" : "light";
+        if (window.EquoShared && typeof window.EquoShared.setTema === "function") {
+          window.EquoShared.setTema(novoTema);
+        } else {
+          salvarPreferencia("equo_theme", novoTema);
+        }
+        mostrarToast(ativo ? "Modo escuro (tema grafite) ativado." : "Modo claro padrão ativado.");
+      });
+    }
+
     // Alternância de alto contraste
     if (chkContrast) {
       chkContrast.addEventListener("change", function () {
         var ativo = this.checked;
-        document.body.classList.toggle("high-contrast", ativo);
         salvarPreferencia("equo_high_contrast", ativo ? "true" : "false",
           ativo ? "Modo de alto contraste ativado." : "Modo de alto contraste desativado.");
       });
@@ -76,7 +101,6 @@
     if (chkMotion) {
       chkMotion.addEventListener("change", function () {
         var ativo = this.checked;
-        document.body.classList.toggle("reduce-motion", ativo);
         salvarPreferencia("equo_reduce_motion", ativo ? "true" : "false",
           ativo ? "Animações reduzidas." : "Animações padrão reativadas.");
       });
@@ -86,9 +110,6 @@
     if (selFont) {
       selFont.addEventListener("change", function () {
         var val = this.value;
-        document.body.classList.remove("text-scale-large", "text-scale-small");
-        if (val === "large") document.body.classList.add("text-scale-large");
-        else if (val === "small") document.body.classList.add("text-scale-small");
         salvarPreferencia("equo_font_size", val, "Escala de texto atualizada.");
       });
     }
@@ -101,6 +122,31 @@
       });
     }
 
+    // Filtro interativo de busca nas configurações
+    var inputBusca = document.getElementById("busca-conf");
+    if (inputBusca) {
+      inputBusca.addEventListener("input", function () {
+        var termo = this.value.toLowerCase().trim();
+        var cards = document.querySelectorAll(".settings-card");
+        cards.forEach(function (card) {
+          var rows = card.querySelectorAll(".settings-item-row");
+          var cardTemMatch = false;
+          rows.forEach(function (row) {
+            var txt = row.textContent.toLowerCase();
+            var match = !termo || txt.indexOf(termo) !== -1;
+            row.style.display = match ? "" : "none";
+            if (match) cardTemMatch = true;
+          });
+          var headerTxt = (card.querySelector(".settings-card-header") || {}).textContent || "";
+          if (headerTxt.toLowerCase().indexOf(termo) !== -1) {
+            cardTemMatch = true;
+            rows.forEach(function (r) { r.style.display = ""; });
+          }
+          card.style.display = cardTemMatch ? "" : "none";
+        });
+      });
+    }
+
     // Redefinir preferências
     if (btnReset) {
       btnReset.addEventListener("click", function () {
@@ -109,7 +155,16 @@
           localStorage.removeItem("equo_reduce_motion");
           localStorage.removeItem("equo_font_size");
           localStorage.removeItem("equo_default_layer");
+          if (window.EquoShared && typeof window.EquoShared.setTema === "function") {
+            window.EquoShared.setTema("light");
+          } else {
+            localStorage.removeItem("equo_theme");
+          }
           carregarPreferencias();
+          if (inputBusca) {
+            inputBusca.value = "";
+            inputBusca.dispatchEvent(new Event("input"));
+          }
           mostrarToast("Todas as preferências foram restauradas para o padrão.");
         } catch (err) {
           console.warn("[EQUO] Erro ao redefinir preferências:", err);
@@ -118,15 +173,25 @@
     }
   }
 
-  // Inicialização
-  document.addEventListener("DOMContentLoaded", function () {
-    carregarPreferencias();
-    initListeners();
+  // Sincroniza quando o tema mudar via botão do cabeçalho ou outra aba
+  window.addEventListener("equo:themechange", function (e) {
+    if (chkDark) {
+      chkDark.checked = e.detail && e.detail.theme === "dark";
+    }
   });
 
-  // Execução imediata no carregamento do script caso o DOM já esteja pronto
-  if (document.readyState === "complete" || document.readyState === "interactive") {
+  var initialized = false;
+  function init() {
+    if (initialized) return;
+    initialized = true;
     carregarPreferencias();
     initListeners();
+  }
+
+  // Inicialização segura única
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
   }
 })();

@@ -756,3 +756,93 @@ body.login-page {
     justify-content: center;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   EQUO — Tela de Login no Tema Escuro
+   ═══════════════════════════════════════════════════════════════ */
+body.dark-theme.login-page {
+  --card-bg: #1e1e1e;
+  --ink: #f3f4f6;
+  --ink-secondary: #d1d5db;
+  --muted: #9ca3af;
+  --border: #383838;
+  --bg-input: #171717;
+  --info-bg: #12281e;
+  --info-border: #059669;
+  --info-text: #a7f3d0;
+  background: radial-gradient(circle at 85% 15%, #081d16 0%, #061510 45%, #030a08 100%) !important;
+}
+
+body.dark-theme.login-page .login-container {
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px #383838 !important;
+}
+
+body.dark-theme.login-page .login-panel-form {
+  background: #1e1e1e !important;
+}
+
+body.dark-theme.login-page .form-input {
+  background: #171717 !important;
+  color: #f3f4f6 !important;
+  border-color: #383838 !important;
+}
+
+body.dark-theme.login-page .form-input:focus {
+  border-color: #10b981 !important;
+  background: #1c1c1c !important;
+}
+
+body.dark-theme.login-page .form-label {
+  color: #d1d5db !important;
+}
+
+body.dark-theme.login-page .input-icon {
+  color: #9ca3af !important;
+}
+
+body.dark-theme.login-page .btn-toggle-pass {
+  color: #9ca3af !important;
+}
+
+body.dark-theme.login-page .btn-toggle-pass:hover {
+  color: #f3f4f6 !important;
+}
+
+body.dark-theme.login-page .login-demo-notice {
+  background: #12281e !important;
+  border-color: #065f46 !important;
+  color: #a7f3d0 !important;
+}
+
+body.dark-theme.login-page .login-footer-security {
+  border-top-color: #2e2e2e !important;
+  color: #9ca3af !important;
+}
+
+body.dark-theme.login-page .modal-card {
+  background: #1e1e1e !important;
+  border: 1px solid #383838 !important;
+  color: #f3f4f6 !important;
+}
+
+body.dark-theme.login-page .modal-header {
+  border-bottom: 1px solid #2e2e2e !important;
+}
+
+body.dark-theme.login-page .modal-callout {
+  background: #172a20 !important;
+  border-color: #065f46 !important;
+  color: #a7f3d0 !important;
+}
+
+body.dark-theme.login-page .btn-secondary {
+  background: #262626 !important;
+  border-color: #404040 !important;
+  color: #e5e7eb !important;
+}
+
+body.dark-theme.login-page .btn-secondary:hover {
+  background: #333333 !important;
+  color: #ffffff !important;
+}
+

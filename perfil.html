@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="EQUO — Perfil do Usuário Demonstrativo: Gerencie sua identidade de teste e visualize informações da sessão no protótipo de São Paulo.">
+  <title>EQUO — Perfil do Usuário Demonstrativo</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
+  <script>
+    (function() {
+      try {
+        if (localStorage.getItem("equo_theme") === "dark") {
+          document.documentElement.classList.add("dark-theme");
+          document.addEventListener("DOMContentLoaded", function() {
+            document.body.classList.add("dark-theme");
+          });
+        }
+      } catch(e) {}
+    })();
+  </script>
+</head>
+
+<body>
+
+  <!-- Sprite SVG — símbolos reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="12" y1="1" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="12" y1="21" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="1" y1="12" x2="3" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="21" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="M12 11v6M12 7v1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-location" viewBox="0 0 24 24">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" fill="none" stroke="currentColor" stroke-width="2" />
+        <circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2" />
+      </symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="12" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+  <!-- ══ Sidebar ══════════════════════════════════════════════ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🌿</span>
+      <div><strong>EQUO</strong><small>Dados para cidades mais frescas, pessoas mais saudáveis</small></div>
+    </div>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="index.html"><svg class="ic" aria-hidden="true">
+              <use href="#i-home" />
+            </svg>Dashboard</a></li>
+        <li><a href="sobre.html"><svg class="ic" aria-hidden="true">
+              <use href="#i-info" />
+            </svg>Sobre o projeto</a></li>
+        <li><a href="configuracoes.html"><svg class="ic" aria-hidden="true">
+              <use href="#i-settings" />
+            </svg>Configurações</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-art">
+      <img src="img/sidebar_art.jpg" alt="Mais árvores. Cidades mais justas. Futuros mais saudáveis."
+        class="sidebar-img">
+    </div>
+  </aside>
+
+  <!-- ══ Área Principal ════════════════════════════════════════ -->
+  <div class="main">
+    <header class="top">
+      <div class="search" style="display:flex;align-items:center;">
+        <span class="top-breadcrumb" style="font-size:0.88rem;font-weight:600;color:var(--text);display:flex;align-items:center;gap:6px;">
+          <svg class="ic ic-sm" aria-hidden="true" style="color:#1b8a63;"><use href="#i-user"/></svg>
+          Perfil Demonstrativo do Gestor
+        </span>
+      </div>
+      <div class="top-right">
+        <button class="loc-btn" type="button" aria-label="Recorte territorial: São Paulo, SP (Protótipo demonstrativo)">
+          <svg class="ic" aria-hidden="true">
+            <use href="#i-location" />
+          </svg>São Paulo, SP <span class="loc-tag">Protótipo</span>
+        </button>
+
+        <!-- Alternância rápida de Tema Claro / Escuro -->
+        <button class="icon-btn" id="btn-toggle-theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+          <svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+
+        <!-- Sino de notificações funcional -->
+        <div class="notif-wrapper">
+          <button class="icon-btn icon-btn-bell" id="btn-notificacoes" type="button"
+            aria-label="Notificações: 3 alertas demonstrativos" aria-haspopup="dialog" aria-expanded="false">
+            <svg class="ic" aria-hidden="true">
+              <use href="#i-bell" />
+            </svg>
+            <span class="bell-dot" id="bell-dot" aria-hidden="true"></span>
+            <span class="bell-count" id="bell-count" aria-hidden="true">3</span>
+          </button>
+          <div id="painel-notificacoes" class="notif-panel" role="dialog" aria-label="Notificações do protótipo" hidden></div>
+        </div>
+
+        <!-- Menu do perfil do usuário -->
+        <div class="user-profile-wrapper" id="user-menu-wrapper">
+          <button class="user-profile user-profile-btn" id="btn-user-profile" type="button"
+            aria-haspopup="menu" aria-expanded="false" aria-label="Abrir menu do perfil demonstrativo">
+            <div class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="36" height="36">
+                <circle cx="18" cy="18" r="18" fill="#1b8a63" />
+                <circle cx="18" cy="14" r="6" fill="#e8f5f0" />
+                <path d="M8 30c0-5 4.5-8 10-8s10 3 10 8" fill="#e8f5f0" />
+              </svg>
+            </div>
+            <p class="user"><span class="user-display-name">Gestor Demonstrativo</span><small>Painel Demonstrativo — MVP</small></p>
+            <svg class="ic ic-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <div id="user-dropdown-menu" class="user-dropdown-menu" role="menu" hidden></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo">
+
+      <!-- Hero Institucional do Perfil -->
+      <section class="page-hero" aria-labelledby="t-perfil-titulo">
+        <div class="page-hero-content">
+          <span class="page-hero-tag">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#i-user"/></svg>
+            Sessão Demonstrativa (MVP)
+          </span>
+          <h1 id="t-perfil-titulo" class="page-hero-title">Meu Perfil Demonstrativo</h1>
+          <p class="page-hero-desc">
+            Informações da sessão local e personalização do nome de exibição para apresentação do protótipo EQUO.
+          </p>
+        </div>
+        <div class="page-hero-meta">
+          <span class="meta-chip">👤 Tipo: Perfil Simulado</span>
+          <span class="meta-chip">💾 Armazenamento: Local</span>
+          <span class="meta-chip">📍 Recorte: São Paulo, SP</span>
+        </div>
+      </section>
+
+      <div class="profile-stack">
+
+        <!-- Card 1: Identificação da Sessão Demonstrativa -->
+        <article class="profile-card" aria-labelledby="t-perfil-dados">
+          <div class="profile-header-banner">
+            <div class="avatar-large" aria-hidden="true">
+              <svg viewBox="0 0 36 36">
+                <circle cx="18" cy="18" r="18" fill="#157a5b" />
+                <circle cx="18" cy="13" r="6.5" fill="#e8f5f0" />
+                <path d="M6 31c0-5.5 5.5-9 12-9s12 3.5 12 9" fill="#e8f5f0" />
+              </svg>
+            </div>
+            <div class="profile-banner-info">
+              <h2 id="t-perfil-dados" class="user-display-name">Gestor Demonstrativo</h2>
+              <span class="profile-role-tag">
+                <svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"/></svg>
+                Analista de Apoio à Decisão Ambiental (Demonstração)
+              </span>
+            </div>
+          </div>
+
+          <!-- Banner de Transparência -->
+          <div class="modal-alert-box" style="margin: 0 0 16px; background: #f0fdf4; border-color: #86efac;">
+            <strong style="color: #166534; display: block; margin-bottom: 4px;">Aviso de Transparência do Perfil:</strong>
+            <p style="margin: 0; color: #166534; font-size: 0.85rem; line-height: 1.5;">
+              Este é um <strong>perfil fictício</strong> criado exclusivamente para visualização e homologação do protótipo EQUO.
+              Não se trata de uma conta institucional autenticada e nenhuma credencial governamental, CPF ou dado pessoal real é coletado ou armazenado.
+            </p>
+          </div>
+
+          <h3 style="font-size: 0.96rem; color: #0f172a; margin: 18px 0 6px;">Informações da Sessão Ativa</h3>
+          <div class="profile-info-grid">
+            <div class="profile-info-item">
+              <span class="profile-info-label">Ambiente</span>
+              <span class="profile-info-value">Protótipo MVP Demonstrativo</span>
+            </div>
+            <div class="profile-info-item">
+              <span class="profile-info-label">E-mail de Teste</span>
+              <span class="profile-info-value"><code>demo@equo.local</code></span>
+            </div>
+            <div class="profile-info-item">
+              <span class="profile-info-label">Recorte Territorial</span>
+              <span class="profile-info-value">São Paulo, SP (30 distritos)</span>
+            </div>
+            <div class="profile-info-item">
+              <span class="profile-info-label">Permissões Demonstrativas</span>
+              <span class="profile-info-value">Consulta & Validação Técnica Simulada</span>
+            </div>
+            <div class="profile-info-item">
+              <span class="profile-info-label">Persistência</span>
+              <span class="profile-info-value">LocalStorage deste navegador</span>
+            </div>
+            <div class="profile-info-item">
+              <span class="profile-info-label">Conexão Externa</span>
+              <span class="profile-info-value">Nenhuma (Execução local)</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Coluna Direita: Ações do Perfil -->
+        <div class="profile-col-right" style="display:flex;flex-direction:column;gap:20px;">
+          <!-- Card 2: Edição do Nome de Exibição -->
+          <article class="profile-card" aria-labelledby="t-perfil-edicao">
+            <div class="card-header" style="margin-bottom: 12px;">
+              <div>
+                <h2 id="t-perfil-edicao" style="font-size: 1.15rem; margin: 0 0 4px; color: #0f172a;">Personalizar Nome de Exibição</h2>
+                <p class="card-subtitle" style="margin: 0; color: #64748b; font-size: 0.85rem;">
+                  Altere o nome que aparece no cabeçalho e nas assinaturas de pareceres técnicos simulados. O valor é salvo no navegador.
+                </p>
+              </div>
+            </div>
+
+            <form id="form-editar-perfil" novalidate>
+              <div class="profile-input-group">
+                <label for="input-perfil-nome">Nome de exibição:</label>
+                <input type="text" id="input-perfil-nome" class="profile-input" maxlength="40"
+                  placeholder="Ex.: Gestor Demonstrativo" aria-describedby="perfil-erro-msg">
+                <div id="perfil-erro-msg" class="profile-error-text" role="alert"></div>
+              </div>
+
+              <div class="profile-actions-row">
+                <button type="submit" id="btn-salvar-perfil" class="btn btn-primary">Salvar alterações</button>
+                <button type="button" id="btn-cancelar-perfil" class="btn btn-ghost">Cancelar</button>
+                <button type="button" id="btn-restaurar-perfil" class="btn btn-ghost">Restaurar padrão</button>
+              </div>
+            </form>
+          </article>
+
+          <!-- Card 3: Encerramento da Demonstração -->
+          <article class="profile-card" aria-labelledby="t-perfil-sair">
+            <div class="card-header" style="margin-bottom: 10px;">
+              <div>
+                <h2 id="t-perfil-sair" style="font-size: 1.15rem; margin: 0 0 4px; color: #0f172a;">Encerrar Demonstração</h2>
+                <p class="card-subtitle" style="margin: 0; color: #64748b; font-size: 0.85rem;">
+                  Retorne à tela inicial de login demonstrativo para reiniciar o fluxo de apresentação.
+                </p>
+              </div>
+            </div>
+            <a href="login.html" class="btn btn-ghost" style="color: #b91c1c; border-color: #fca5a5; display: inline-flex; align-items: center; gap: 8px;">
+              <svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Sair da plataforma
+            </a>
+          </article>
+        </div>
+
+      </div>
+    </main>
+  </div><!-- /main -->
+
+  <!-- Toast flutuante de notificação -->
+  <div id="settings-toast" class="settings-toast" role="status" aria-live="polite">
+    <svg class="ic ic-sm settings-toast-icon" aria-hidden="true"><use href="#i-check"/></svg>
+    <span class="toast-msg">Nome de exibição atualizado com sucesso!</span>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="perfil.js"></script>
+</body>
+
+</html>

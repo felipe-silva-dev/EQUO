@@ -9,6 +9,18 @@
   <title>EQUO — Painel de Gestão e Arborização Urbana (São Paulo)</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="components.css">
+  <script>
+    (function() {
+      try {
+        if (localStorage.getItem("equo_theme") === "dark") {
+          document.documentElement.classList.add("dark-theme");
+          document.addEventListener("DOMContentLoaded", function() {
+            document.body.classList.add("dark-theme");
+          });
+        }
+      } catch(e) {}
+    })();
+  </script>
 </head>
 
 <body>
@@ -16,6 +28,20 @@
   <!-- Sprite SVG — símbolos reutilizáveis, invisíveis -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="12" y1="1" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="12" y1="21" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="1" y1="12" x2="3" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="21" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
       <symbol id="i-home" viewBox="0 0 24 24">
         <path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor" />
       </symbol>
@@ -72,6 +98,10 @@
       <symbol id="i-arrow-left" viewBox="0 0 24 24">
         <path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="12" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
     </defs>
   </svg>
 
@@ -111,26 +141,45 @@
         <input id="busca" type="search" placeholder="Buscar distrito no mapa de São Paulo…">
       </div>
       <div class="top-right">
-        <button class="loc-btn" type="button" aria-label="Localização: São Paulo, SP (Piloto Demonstrativo)">
+        <button class="loc-btn" type="button" aria-label="Recorte territorial: São Paulo, SP (Protótipo demonstrativo)">
           <svg class="ic" aria-hidden="true">
             <use href="#i-location" />
-          </svg>São Paulo, SP <span class="loc-tag">Piloto</span>
+          </svg>São Paulo, SP <span class="loc-tag">Protótipo</span>
         </button>
-        <button class="icon-btn icon-btn-bell" type="button" disabled aria-label="Notificações: 1 alerta não lido">
-          <svg class="ic" aria-hidden="true">
-            <use href="#i-bell" />
-          </svg>
-          <span class="bell-dot" aria-hidden="true"></span>
+
+        <!-- Alternância rápida de Tema Claro / Escuro -->
+        <button class="icon-btn" id="btn-toggle-theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+          <svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg>
         </button>
-        <div class="user-profile">
-          <div class="avatar" aria-hidden="true">
-            <svg viewBox="0 0 36 36" width="36" height="36">
-              <circle cx="18" cy="18" r="18" fill="#1b8a63" />
-              <circle cx="18" cy="14" r="6" fill="#e8f5f0" />
-              <path d="M8 30c0-5 4.5-8 10-8s10 3 10 8" fill="#e8f5f0" />
+
+        <!-- Sino de notificações funcional -->
+        <div class="notif-wrapper">
+          <button class="icon-btn icon-btn-bell" id="btn-notificacoes" type="button"
+            aria-label="Notificações: 3 alertas demonstrativos" aria-haspopup="dialog" aria-expanded="false">
+            <svg class="ic" aria-hidden="true">
+              <use href="#i-bell" />
             </svg>
-          </div>
-          <p class="user">Gestor Municipal<small>Secretaria do Verde e do Meio Ambiente (SVMA)</small></p>
+            <span class="bell-dot" id="bell-dot" aria-hidden="true"></span>
+            <span class="bell-count" id="bell-count" aria-hidden="true">3</span>
+          </button>
+          <div id="painel-notificacoes" class="notif-panel" role="dialog" aria-label="Notificações do protótipo" hidden></div>
+        </div>
+
+        <!-- Menu do perfil do usuário -->
+        <div class="user-profile-wrapper" id="user-menu-wrapper">
+          <button class="user-profile user-profile-btn" id="btn-user-profile" type="button"
+            aria-haspopup="menu" aria-expanded="false" aria-label="Abrir menu do perfil demonstrativo">
+            <div class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="36" height="36">
+                <circle cx="18" cy="18" r="18" fill="#1b8a63" />
+                <circle cx="18" cy="14" r="6" fill="#e8f5f0" />
+                <path d="M8 30c0-5 4.5-8 10-8s10 3 10 8" fill="#e8f5f0" />
+              </svg>
+            </div>
+            <p class="user"><span class="user-display-name">Gestor Demonstrativo</span><small>Painel Demonstrativo — MVP</small></p>
+            <svg class="ic ic-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <div id="user-dropdown-menu" class="user-dropdown-menu" role="menu" hidden></div>
         </div>
       </div>
     </header>
@@ -142,17 +191,14 @@
         <img src="img/hero_sp.jpg" alt="Panorama urbano de São Paulo com cobertura arbórea" class="hero-bg-img">
         <p id="data-hoje"></p>
         <h1 id="t-ola">Olá, Gestor!</h1>
-        <p>Aqui estão os principais dados e recomendações para enfrentar o calor extremo e planejar ações de arborização
-          urbana no município de São Paulo.</p>
+        <p>Ambiente demonstrativo para suporte à decisão na priorização de arborização urbana e mitigação de ilhas de calor em São Paulo.</p>
         <p class="hero-msg"><span class="hero-msg-icon" aria-hidden="true">🌿</span> Decisões mais informadas para
           cidades mais resilientes.</p>
       </section>
 
       <!-- Aviso de dados simulados ────────────────── -->
       <p class="aviso" role="note">
-        <strong>Dados demonstrativos simulados — Município de São Paulo.</strong> Valores fictícios estruturados para
-        validação do protótipo (MVP). Não são dados oficiais da Prefeitura de São Paulo nem representam estudos
-        científicos validados.
+        <strong>Ambiente Demonstrativo (MVP) — Recorte São Paulo.</strong> Indicadores microclimáticos e scores são valores simulados para validação da interface e do fluxo de análise técnica. Os limites territoriais utilizam a malha cartográfica oficial de São Paulo. Não são dados oficiais de órgãos públicos nem estudos científicos homologados.
       </p>
       <p class="aviso erro" id="erro-js" role="alert" hidden>
         Não foi possível carregar os dados do painel. Verifique o console do navegador (F12) para mais detalhes.
@@ -207,6 +253,7 @@
                 <button class="layer-pill" data-camada="risco" type="button" title="Exposição e risco de calor urbano">Calor Urbano</button>
                 <button class="layer-pill" data-camada="arb" type="button" title="Cobertura arbórea e déficit de copas">Vegetação</button>
                 <button class="layer-pill" data-camada="vuln" type="button" title="Vulnerabilidade socioeconômica">Vulnerabilidade</button>
+                <button class="layer-pill" data-camada="alagamento" type="button" title="Susceptibilidade a inundações e drenagem urbana">Alagamentos</button>
               </div>
             </div>
 
@@ -276,6 +323,7 @@
               <label for="tab-ordem" class="tab-sort-label">Ordenar:</label>
               <select id="tab-ordem" class="tab-select" aria-label="Ordenar tabela de distritos">
                 <option value="prio-desc">Prioridade (maior)</option>
+                <option value="alagamento-desc">Risco de alagamento (maior)</option>
                 <option value="prio-asc">Prioridade (menor)</option>
                 <option value="nome-asc">Nome (A–Z)</option>
                 <option value="risco-desc">Risco de calor</option>
@@ -295,6 +343,7 @@
                   <th scope="col" title="Risco de calor urbano (0-100)">Calor*</th>
                   <th scope="col" title="Cobertura arbórea (%)">Vegetação*</th>
                   <th scope="col" title="Vulnerabilidade social (0-100)">Vulnerab.*</th>
+                  <th scope="col" title="Susceptibilidade a inundações e alagamentos (0-100)">Alagamento*</th>
                   <th scope="col" class="th-prio" title="Nível de prioridade">Classificação</th>
                   <th scope="col" class="col-acoes" title="Inspecionar no mapa">Ação</th>
                 </tr>
@@ -399,7 +448,7 @@
           <strong>Limitações e Transparência:</strong>
           <p>Os valores exibidos neste protótipo (MVP) são demonstrativos e simulados para validação funcional do fluxo
             de tomada de decisão. A decisão final de intervenção cabe exclusivamente à equipe técnica gestora e aos
-            critérios deliberativos da Secretaria Municipal do Verde e do Meio Ambiente (SVMA).</p>
+            critérios deliberativos dos órgãos ambientais competentes.</p>
         </div>
       </div>
       <div class="modal-footer">
@@ -452,11 +501,8 @@
     </div>
   </div>
 
-  <!--
-  AVISO TÉCNICO: script carregado sem type="module" para compatibilidade
-  com abertura via file:// em Firefox e demais navegadores.
-  O arquivo main.js não utiliza import/export e funciona como script regular.
--->
+  <!-- Scripts: utilitários compartilhados e controlador do dashboard -->
+  <script src="shared.js"></script>
   <script src="main.js" defer></script>
 </body>
 

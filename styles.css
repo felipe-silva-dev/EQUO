@@ -177,31 +177,232 @@ body {
 body.high-contrast {
   --bg: #f8fafc;
   --ink: #000000;
-  --muted: #1e293b;
-  --card-shadow: 0 0 0 2px #0f172a;
+  --muted: #0f172a;
+  --card-shadow: 0 0 0 2px #000000;
 }
-body.high-contrast .card {
-  border: 2px solid #0f172a !important;
-}
+
+/* Estrutura, Sidebar e Cabeçalho */
 body.high-contrast .sidebar {
   background: #021a14 !important;
-  border-right: 2px solid #ffffff;
+  border-right: 3px solid #000000;
 }
 body.high-contrast .sidebar nav a {
-  color: #ffffff;
+  color: #ffffff !important;
+  font-weight: 700;
 }
 body.high-contrast .sidebar nav a[aria-current] {
   background: #ffffff !important;
   color: #000000 !important;
-  font-weight: 800;
-  box-shadow: 0 0 0 2px #000000 !important;
+  font-weight: 900;
+  box-shadow: 0 0 0 3px #000000 !important;
 }
 body.high-contrast .sidebar nav a[aria-current] svg {
   color: #000000 !important;
 }
+body.high-contrast .top {
+  border-bottom: 2px solid #000000;
+}
+body.high-contrast .search input {
+  border: 2px solid #000000 !important;
+  color: #000000 !important;
+  font-weight: 700;
+  background: #ffffff !important;
+}
+body.high-contrast .loc-btn,
+body.high-contrast .icon-btn,
+body.high-contrast .user-profile-btn {
+  border: 2px solid #000000 !important;
+  color: #000000 !important;
+  background: #ffffff !important;
+  font-weight: 700;
+}
+body.high-contrast .user {
+  color: #000000 !important;
+}
+body.high-contrast .user small {
+  color: #000000 !important;
+  font-weight: 700;
+}
+
+/* Cartões, Seções e Banners */
+body.high-contrast .card,
+body.high-contrast .settings-card,
+body.high-contrast .profile-card,
+body.high-contrast .modal-card,
+body.high-contrast .doc-pillar-card,
+body.high-contrast .data-box-card,
+body.high-contrast .formula-box,
+body.high-contrast .hero,
+body.high-contrast .page-hero,
+body.high-contrast .aviso,
+body.high-contrast .modal-alert-box,
+body.high-contrast .ai-role-box {
+  border: 2px solid #000000 !important;
+  box-shadow: none !important;
+  color: #000000 !important;
+}
+body.high-contrast .card-subtitle,
+body.high-contrast .settings-card-subtitle,
+body.high-contrast .pillar-desc,
+body.high-contrast .settings-item-desc,
+body.high-contrast .page-hero-desc {
+  color: #0f172a !important;
+  font-weight: 600;
+}
+
+/* Botões e Controles Gerais */
 body.high-contrast .btn {
   border: 2px solid #000000 !important;
+  font-weight: 800 !important;
 }
+body.high-contrast .btn-primary {
+  background: #021a14 !important;
+  color: #ffffff !important;
+}
+body.high-contrast .btn-ghost {
+  color: #000000 !important;
+  background: #ffffff !important;
+}
+
+/* Tabela de Distritos */
+body.high-contrast table.tab {
+  border: 2px solid #000000 !important;
+}
+body.high-contrast table.tab th {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  border-bottom: 2px solid #000000 !important;
+}
+body.high-contrast table.tab td {
+  color: #000000 !important;
+  border-bottom: 1.5px solid #475569 !important;
+  font-weight: 600;
+}
+body.high-contrast table.tab tr.tr-selected td {
+  background: #dcfce7 !important;
+  color: #000000 !important;
+  font-weight: 900;
+  border-top: 2px solid #000000 !important;
+  border-bottom: 2px solid #000000 !important;
+}
+body.high-contrast .badge {
+  border: 2px solid #000000 !important;
+  font-weight: 800 !important;
+}
+
+/* Mapa Cartográfico SVG */
+body.high-contrast .map-distrito {
+  stroke: #000000 !important;
+  stroke-width: 1.5 !important;
+}
+body.high-contrast .map-distrito.selected {
+  stroke: #000000 !important;
+  stroke-width: 3.5 !important;
+}
+body.high-contrast .map-pin circle:first-child {
+  stroke: #000000 !important;
+  stroke-width: 2 !important;
+}
+body.high-contrast #map-labels-layer text {
+  fill: #000000 !important;
+  stroke: #ffffff !important;
+  stroke-width: 3.5 !important;
+  font-weight: 900 !important;
+}
+body.high-contrast .map-ctrl-btn,
+body.high-contrast .layer-pill,
+body.high-contrast .zone-pill,
+body.high-contrast .graf-zone-pill {
+  border: 2px solid #000000 !important;
+  color: #000000 !important;
+  font-weight: 800 !important;
+  background: #ffffff !important;
+}
+body.high-contrast .layer-pill.active,
+body.high-contrast .zone-pill.active,
+body.high-contrast .graf-zone-pill.active {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+body.high-contrast .map-legenda-card {
+  border: 2px solid #000000 !important;
+}
+
+/* Gráfico Comparativo SVG */
+body.high-contrast #grafico line {
+  stroke: #000000 !important;
+  stroke-width: 1.5 !important;
+}
+body.high-contrast #grafico text {
+  fill: #000000 !important;
+  font-weight: 800 !important;
+}
+body.high-contrast .graf-bar {
+  stroke: #000000 !important;
+  stroke-width: 1.5 !important;
+}
+body.high-contrast .graf-group-active .graf-bg-rect {
+  stroke: #000000 !important;
+  stroke-width: 2.5 !important;
+  fill: #dcfce7 !important;
+}
+body.high-contrast .legend-item {
+  border: 1.5px solid #000000 !important;
+  color: #000000 !important;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+
+/* Dossiê Territorial */
+body.high-contrast .card-painel-detalhes {
+  border: 2px solid #000000 !important;
+}
+body.high-contrast .dossier-stat-card {
+  border: 2px solid #000000 !important;
+  color: #000000 !important;
+}
+body.high-contrast .dossier-stat-num {
+  color: #000000 !important;
+  font-weight: 900;
+}
+body.high-contrast .urgent-item-btn {
+  border: 2px solid #000000 !important;
+  color: #000000 !important;
+}
+body.high-contrast .btn-voltar-panorama,
+body.high-contrast .btn-dossier {
+  border: 2px solid #000000 !important;
+  font-weight: 800 !important;
+}
+
+/* Painéis de Notificações e Menu de Perfil */
+body.high-contrast .notif-panel,
+body.high-contrast .user-dropdown-menu {
+  border: 2px solid #000000 !important;
+  box-shadow: 0 0 0 2px #000000 !important;
+  background: #ffffff !important;
+}
+body.high-contrast .notif-item {
+  border: 2px solid #000000 !important;
+}
+body.high-contrast .user-menu-item {
+  color: #000000 !important;
+  font-weight: 700;
+}
+body.high-contrast .user-menu-item:hover,
+body.high-contrast .user-menu-item:focus-visible {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* Foco Acessível Visível */
+body.high-contrast *:focus-visible {
+  outline: 3px solid #000000 !important;
+  outline-offset: 2px !important;
+}
+
 
 /* Escala de texto */
 body.text-scale-large {
@@ -221,3 +422,454 @@ body.reduce-motion *::after {
   transition: none !important;
   animation: none !important;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   EQUO — TEMA ESCURO REAL (ChatGPT Modern Slate & Charcoal)
+   Paleta: #141414 (base), #1e1e1e (card), #282828 (superfície)
+   Bordas: #333333 / #383838
+   Tipografia: #f3f4f6 (texto alto contraste), #9ca3af (secundário)
+   Destaque: Verde EQUO (#10b981 / #059669 / #064e3b)
+   ═══════════════════════════════════════════════════════════════ */
+body.dark-theme {
+  --bg: #141414;
+  --ink: #f3f4f6;
+  --muted: #9ca3af;
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  background: #141414;
+  color: #f3f4f6;
+}
+
+body.dark-theme .sidebar {
+  background: linear-gradient(180deg, #091713 0%, #06110e 50%, #030a08 100%) !important;
+  border-right: 1px solid #1c2e26;
+}
+
+body.dark-theme .sidebar nav a {
+  color: #9ca3af;
+}
+
+body.dark-theme .sidebar nav a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3f4f6;
+}
+
+body.dark-theme .sidebar nav a[aria-current] {
+  background: #064e3b !important;
+  color: #6ee7b7 !important;
+  box-shadow: inset 3px 0 0 #10b981;
+}
+
+body.dark-theme .sidebar nav a[aria-current] svg {
+  color: #34d399 !important;
+}
+
+body.dark-theme .sidebar-art {
+  opacity: 0.75;
+}
+
+body.dark-theme .top {
+  background: #181818;
+  border-bottom: 1px solid #282828;
+}
+
+body.dark-theme .top-loc,
+body.dark-theme .breadcrumb {
+  color: #9ca3af;
+}
+
+body.dark-theme .search input {
+  background: #1f1f1f !important;
+  border: 1px solid #383838 !important;
+  color: #f3f4f6 !important;
+}
+
+body.dark-theme .search input::placeholder {
+  color: #6b7280;
+}
+
+body.dark-theme .search-icon {
+  color: #9ca3af !important;
+}
+
+body.dark-theme .icon-btn,
+body.dark-theme .loc-btn,
+body.dark-theme .user-profile-btn {
+  background: #1f1f1f !important;
+  border: 1px solid #383838 !important;
+  color: #e5e7eb !important;
+}
+
+body.dark-theme .icon-btn:hover,
+body.dark-theme .loc-btn:hover,
+body.dark-theme .user-profile-btn:hover {
+  background: #2a2a2a !important;
+  border-color: #4b5563 !important;
+  color: #ffffff !important;
+}
+
+body.dark-theme .user {
+  color: #f3f4f6 !important;
+}
+
+body.dark-theme .user small {
+  color: #9ca3af !important;
+}
+
+body.dark-theme .card {
+  background: #1e1e1e !important;
+  border: 1px solid #333333 !important;
+  color: #f3f4f6 !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4) !important;
+}
+
+body.dark-theme .card-header {
+  border-bottom-color: #2a2a2a;
+}
+
+body.dark-theme .card h2,
+body.dark-theme .card h3 {
+  color: #f3f4f6 !important;
+}
+
+body.dark-theme .card-subtitle {
+  color: #9ca3af !important;
+}
+
+body.dark-theme .hero {
+  background: linear-gradient(105deg, #111d17 0%, #172a20 48%, #0f1c15 100%) !important;
+  border: 1px solid #233a30 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+body.dark-theme .hero-bg-img {
+  opacity: 0.35 !important;
+  filter: saturate(0.8) brightness(0.85);
+}
+
+body.dark-theme .hero h1 {
+  color: #f9fafb !important;
+}
+
+body.dark-theme .hero p {
+  color: #d1d5db !important;
+}
+
+body.dark-theme .hero #data-hoje {
+  color: #6ee7b7 !important;
+}
+
+body.dark-theme .hero-msg {
+  background: rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(16, 185, 129, 0.28) !important;
+  color: #6ee7b7 !important;
+}
+
+body.dark-theme .aviso {
+  background: #1a2922 !important;
+  border: 1px solid #254a3a !important;
+  color: #d1fae5 !important;
+}
+
+body.dark-theme .aviso strong {
+  color: #6ee7b7 !important;
+}
+
+body.dark-theme .aviso.erro {
+  background: #301717 !important;
+  border-color: #592323 !important;
+  color: #fca5a5 !important;
+}
+
+body.dark-theme .kpi,
+body.dark-theme .kpi-card {
+  background: #1e1e1e !important;
+  border: 1px solid #333333 !important;
+  color: #f3f4f6 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.dark-theme .kpi-titulo,
+body.dark-theme .kpi-title {
+  color: #9ca3af !important;
+}
+
+body.dark-theme .num,
+body.dark-theme .kpi-num {
+  color: #f3f4f6 !important;
+}
+
+body.dark-theme .kpi-sub {
+  color: #9ca3af !important;
+}
+
+body.dark-theme .kpi-icon {
+  background: #262626 !important;
+  border: 1px solid #383838 !important;
+}
+
+/* Tabela no tema escuro */
+body.dark-theme .tab-scroll {
+  border-color: #333333;
+}
+
+body.dark-theme table.tab {
+  background: #1e1e1e !important;
+  color: #e5e7eb !important;
+}
+
+body.dark-theme table.tab th {
+  background: #181818 !important;
+  color: #9ca3af !important;
+  border-bottom: 1px solid #333333 !important;
+}
+
+body.dark-theme table.tab td {
+  background: transparent !important;
+  color: #e5e7eb !important;
+  border-bottom: 1px solid #282828 !important;
+}
+
+body.dark-theme table.tab tr:hover td {
+  background: #262626 !important;
+}
+
+body.dark-theme table.tab tr.tr-selected td {
+  background: #132e24 !important;
+  color: #ffffff !important;
+  border-top: 1px solid #10b981 !important;
+  border-bottom: 1px solid #10b981 !important;
+}
+
+body.dark-theme .tab-search input,
+body.dark-theme .tab-filters select {
+  background: #181818 !important;
+  border: 1px solid #383838 !important;
+  color: #f3f4f6 !important;
+}
+
+body.dark-theme .count-badge {
+  background: #262626 !important;
+  border-color: #404040 !important;
+  color: #d1d5db !important;
+}
+
+/* Controles de mapa e gráfico */
+body.dark-theme .zone-pill,
+body.dark-theme .layer-pill,
+body.dark-theme .graf-zone-pill,
+body.dark-theme .map-ctrl-btn {
+  background: #262626 !important;
+  border: 1px solid #3d3d3d !important;
+  color: #d1d5db !important;
+}
+
+body.dark-theme .zone-pill:hover,
+body.dark-theme .layer-pill:hover,
+body.dark-theme .graf-zone-pill:hover,
+body.dark-theme .map-ctrl-btn:hover {
+  background: #333333 !important;
+  color: #f3f4f6 !important;
+  border-color: #525252 !important;
+}
+
+body.dark-theme .zone-pill.active,
+body.dark-theme .layer-pill.active,
+body.dark-theme .graf-zone-pill.active {
+  background: #059669 !important;
+  border-color: #10b981 !important;
+  color: #ffffff !important;
+}
+
+body.dark-theme .map-legenda-card {
+  background: rgba(26, 26, 26, 0.95) !important;
+  border: 1px solid #383838 !important;
+  color: #f3f4f6 !important;
+}
+
+body.dark-theme .legend-item {
+  background: #262626 !important;
+  border: 1px solid #3d3d3d !important;
+  color: #d1d5db !important;
+}
+
+body.dark-theme .legend-item.dimmed {
+  opacity: 0.35 !important;
+}
+
+/* Gráfico comparativo SVG */
+body.dark-theme #grafico line {
+  stroke: #333333 !important;
+}
+
+body.dark-theme #grafico text {
+  fill: #9ca3af !important;
+}
+
+body.dark-theme .graf-group-active .graf-bg-rect {
+  fill: #064e3b !important;
+  fill-opacity: 0.35 !important;
+  stroke: #10b981 !important;
+  stroke-width: 1.5px !important;
+}
+
+/* Mapa Cartográfico SVG */
+body.dark-theme .mapa-wrap svg {
+  background: #141c24;
+  border-radius: 12px;
+}
+
+body.dark-theme .map-distrito {
+  stroke: #223242;
+  stroke-width: 1.2;
+}
+
+body.dark-theme .map-distrito:hover {
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+body.dark-theme .map-distrito.selected {
+  stroke: #34d399 !important;
+  stroke-width: 3.5 !important;
+}
+
+body.dark-theme #map-labels-layer text {
+  fill: #f3f4f6 !important;
+  stroke: #141c24 !important;
+  stroke-width: 3.5px !important;
+}
+
+body.dark-theme .map-pin circle:first-child {
+  stroke: #141c24 !important;
+}
+
+/* Dossiê e Painel de Detalhes */
+body.dark-theme .card-painel-detalhes {
+  background: #1e1e1e !important;
+  border: 1px solid #333333 !important;
+}
+
+body.dark-theme .dossier-stat-card {
+  background: #262626 !important;
+  border: 1px solid #383838 !important;
+  color: #f3f4f6 !important;
+}
+
+body.dark-theme .dossier-stat-num {
+  color: #f3f4f6 !important;
+}
+
+body.dark-theme .dossier-stat-label {
+  color: #9ca3af !important;
+}
+
+body.dark-theme .dossier-recommendation {
+  background: #13271f !important;
+  border: 1px solid #065f46 !important;
+  color: #d1fae5 !important;
+}
+
+body.dark-theme .dossier-recommendation h4 {
+  color: #6ee7b7 !important;
+}
+
+body.dark-theme .dossier-validation-section {
+  background: #262626 !important;
+  border: 1px solid #383838 !important;
+}
+
+body.dark-theme .dossier-validation-section .validation-note {
+  color: #9ca3af !important;
+}
+
+body.dark-theme .btn-voltar-panorama,
+body.dark-theme .btn-reset-selection {
+  background: #262626 !important;
+  border: 1px solid #3d3d3d !important;
+  color: #f3f4f6 !important;
+}
+
+body.dark-theme .urgent-item-btn {
+  background: #262626 !important;
+  border: 1px solid #383838 !important;
+  color: #f3f4f6 !important;
+}
+
+body.dark-theme .urgent-item-btn:hover {
+  background: #2c3d33 !important;
+  border-color: #059669 !important;
+}
+
+body.dark-theme .urgent-item-name {
+  color: #f3f4f6 !important;
+}
+
+body.dark-theme .urgent-item-desc {
+  color: #9ca3af !important;
+}
+
+/* Modais */
+body.dark-theme .modal-backdrop {
+  background: rgba(0, 0, 0, 0.75) !important;
+}
+
+body.dark-theme .modal-card {
+  background: #1e1e1e !important;
+  border: 1px solid #383838 !important;
+  color: #f3f4f6 !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6) !important;
+}
+
+body.dark-theme .modal-header {
+  border-bottom: 1px solid #2e2e2e !important;
+}
+
+body.dark-theme .modal-footer {
+  border-top: 1px solid #2e2e2e !important;
+  background: #181818 !important;
+}
+
+body.dark-theme .modal-close-btn {
+  color: #9ca3af !important;
+}
+
+body.dark-theme .modal-close-btn:hover {
+  color: #ffffff !important;
+  background: #333333 !important;
+}
+
+body.dark-theme .modal-table th {
+  background: #262626 !important;
+  color: #9ca3af !important;
+  border-bottom: 1px solid #383838 !important;
+}
+
+body.dark-theme .modal-table td {
+  color: #d1d5db !important;
+  border-bottom: 1px solid #2e2e2e !important;
+}
+
+/* Botões */
+body.dark-theme .btn-ghost {
+  background: #262626 !important;
+  border: 1px solid #3d3d3d !important;
+  color: #e5e7eb !important;
+}
+
+body.dark-theme .btn-ghost:hover {
+  background: #333333 !important;
+  color: #ffffff !important;
+}
+
+body.dark-theme .btn-primary {
+  background: #059669 !important;
+  color: #ffffff !important;
+  border: 1px solid #10b981 !important;
+}
+
+body.dark-theme .btn-primary:hover {
+  background: #10b981 !important;
+}
+

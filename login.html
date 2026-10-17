@@ -8,13 +8,44 @@
     content="EQUO — Acesso à plataforma de apoio à decisão para enfrentamento ao calor extremo e planejamento de arborização urbana em São Paulo.">
   <title>EQUO — Acesso à Plataforma de Gestão e Arborização Urbana (São Paulo)</title>
   <link rel="stylesheet" href="login.css">
+  <script>
+    (function() {
+      try {
+        if (localStorage.getItem("equo_theme") === "dark") {
+          document.documentElement.classList.add("dark-theme");
+          document.addEventListener("DOMContentLoaded", function() {
+            document.body.classList.add("dark-theme");
+          });
+        }
+      } catch(e) {}
+    })();
+  </script>
 </head>
 
 <body class="login-page">
 
+  <!-- Botão flutuante de alternância de tema no login -->
+  <button id="btn-toggle-theme" type="button" class="login-theme-btn" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro" style="position: fixed; top: 18px; right: 18px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.25); color: #ffffff; width: 38px; height: 38px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; z-index: 1000; transition: background 0.15s, transform 0.15s;">
+    <svg width="20" height="20" aria-hidden="true"><use href="#i-moon"/></svg>
+  </button>
+
   <!-- Sprite SVG — Ícones reutilizáveis -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="12" y1="1" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="12" y1="21" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="1" y1="12" x2="3" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="21" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
       <symbol id="i-mail" viewBox="0 0 24 24">
         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" fill="none"
           stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -78,11 +109,11 @@
         <div id="login-alert" class="login-alert" role="alert" hidden></div>
 
         <!-- Formulário -->
-        <form id="login-form" novalidate aria-label="Formulário de acesso institucional à plataforma EQUO">
+        <form id="login-form" novalidate aria-label="Formulário de acesso demonstrativo à plataforma EQUO">
 
           <!-- Campo E-mail -->
           <div class="form-group">
-            <label for="email" class="form-label">E-mail institucional</label>
+            <label for="email" class="form-label">E-mail de acesso</label>
             <div class="input-wrap">
               <svg class="input-icon-left" aria-hidden="true">
                 <use href="#i-mail" />
@@ -150,7 +181,7 @@
       <!-- Rodapé Discreto -->
       <footer class="login-footer-info">
         <span>EQUO © 2026 • Apoio à Decisão Municipal</span>
-        <span>Secretaria do Verde e do Meio Ambiente (SVMA)</span>
+        <span>Recorte Territorial: São Paulo, SP</span>
       </footer>
 
     </section>
@@ -192,14 +223,13 @@
           <svg width="20" height="20" aria-hidden="true" style="color:var(--sidebar-green);">
             <use href="#i-info" />
           </svg>
-          Acesso Institucional & Demonstração
+          Acesso ao Ambiente Demonstrativo
         </h2>
         <button type="button" id="btn-fechar-modal" class="modal-close-btn" aria-label="Fechar janela">&times;</button>
       </div>
       <div class="modal-body">
         <p class="modal-desc">
-          Este é um <strong>ambiente demonstrativo de homologação (MVP)</strong> do projeto EQUO, voltado à tomada de
-          decisão na Prefeitura de São Paulo.
+          Este é um <strong>ambiente demonstrativo de homologação (MVP)</strong> do projeto EQUO, desenvolvido como protótipo conceitual de apoio à tomada de decisão para o planejamento urbano em São Paulo.
         </p>
         <div class="modal-callout">
           <strong>Credenciais de Demonstração (MVP):</strong><br>
@@ -219,6 +249,7 @@
     </div>
   </div>
 
+  <script src="shared.js"></script>
   <script src="login.js"></script>
 </body>
 

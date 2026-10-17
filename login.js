@@ -249,4 +249,7 @@
     } catch (err) {}
     document.body.removeChild(ta);
   }
+
+  // O tema escuro é gerenciado de forma global e unificada por shared.js
 })();
+

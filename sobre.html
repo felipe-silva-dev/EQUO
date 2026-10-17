@@ -9,6 +9,18 @@
   <title>EQUO — Sobre o Projeto e Metodologia</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="components.css">
+  <script>
+    (function() {
+      try {
+        if (localStorage.getItem("equo_theme") === "dark") {
+          document.documentElement.classList.add("dark-theme");
+          document.addEventListener("DOMContentLoaded", function() {
+            document.body.classList.add("dark-theme");
+          });
+        }
+      } catch(e) {}
+    })();
+  </script>
 </head>
 
 <body>
@@ -16,6 +28,20 @@
   <!-- Sprite SVG — símbolos reutilizáveis -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="12" y1="1" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="12" y1="21" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="1" y1="12" x2="3" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="21" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
       <symbol id="i-home" viewBox="0 0 24 24">
         <path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor" />
       </symbol>
@@ -40,6 +66,10 @@
       </symbol>
       <symbol id="i-check" viewBox="0 0 24 24">
         <path d="M12 2l9 4v6c0 5-4 9-9 10-5-1-9-5-9-10V6zM8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="12" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
       </symbol>
     </defs>
   </svg>
@@ -79,26 +109,45 @@
         <input id="busca-doc" type="search" placeholder="Buscar nesta página…">
       </div>
       <div class="top-right">
-        <button class="loc-btn" type="button" aria-label="Localização: São Paulo, SP (Piloto Demonstrativo)">
+        <button class="loc-btn" type="button" aria-label="Recorte territorial: São Paulo, SP (Protótipo demonstrativo)">
           <svg class="ic" aria-hidden="true">
             <use href="#i-location" />
-          </svg>São Paulo, SP <span class="loc-tag">Piloto</span>
+          </svg>São Paulo, SP <span class="loc-tag">Protótipo</span>
         </button>
-        <button class="icon-btn icon-btn-bell" type="button" disabled aria-label="Notificações: 1 alerta não lido">
-          <svg class="ic" aria-hidden="true">
-            <use href="#i-bell" />
-          </svg>
-          <span class="bell-dot" aria-hidden="true"></span>
+
+        <!-- Alternância rápida de Tema Claro / Escuro -->
+        <button class="icon-btn" id="btn-toggle-theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+          <svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg>
         </button>
-        <div class="user-profile">
-          <div class="avatar" aria-hidden="true">
-            <svg viewBox="0 0 36 36" width="36" height="36">
-              <circle cx="18" cy="18" r="18" fill="#1b8a63" />
-              <circle cx="18" cy="14" r="6" fill="#e8f5f0" />
-              <path d="M8 30c0-5 4.5-8 10-8s10 3 10 8" fill="#e8f5f0" />
+
+        <!-- Sino de notificações funcional -->
+        <div class="notif-wrapper">
+          <button class="icon-btn icon-btn-bell" id="btn-notificacoes" type="button"
+            aria-label="Notificações: 3 alertas demonstrativos" aria-haspopup="dialog" aria-expanded="false">
+            <svg class="ic" aria-hidden="true">
+              <use href="#i-bell" />
             </svg>
-          </div>
-          <p class="user">Gestor Municipal<small>Secretaria do Verde e do Meio Ambiente (SVMA)</small></p>
+            <span class="bell-dot" id="bell-dot" aria-hidden="true"></span>
+            <span class="bell-count" id="bell-count" aria-hidden="true">3</span>
+          </button>
+          <div id="painel-notificacoes" class="notif-panel" role="dialog" aria-label="Notificações do protótipo" hidden></div>
+        </div>
+
+        <!-- Menu do perfil do usuário -->
+        <div class="user-profile-wrapper" id="user-menu-wrapper">
+          <button class="user-profile user-profile-btn" id="btn-user-profile" type="button"
+            aria-haspopup="menu" aria-expanded="false" aria-label="Abrir menu do perfil demonstrativo">
+            <div class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="36" height="36">
+                <circle cx="18" cy="18" r="18" fill="#1b8a63" />
+                <circle cx="18" cy="14" r="6" fill="#e8f5f0" />
+                <path d="M8 30c0-5 4.5-8 10-8s10 3 10 8" fill="#e8f5f0" />
+              </svg>
+            </div>
+            <p class="user"><span class="user-display-name">Gestor Demonstrativo</span><small>Painel Demonstrativo — MVP</small></p>
+            <svg class="ic ic-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <div id="user-dropdown-menu" class="user-dropdown-menu" role="menu" hidden></div>
         </div>
       </div>
     </header>
@@ -110,16 +159,16 @@
         <div class="page-hero-content">
           <span class="page-hero-tag">
             <svg class="ic ic-sm" aria-hidden="true"><use href="#i-info"/></svg>
-            Documentação Institucional & Metodologia
+            Documentação Conceitual & Metodologia
           </span>
           <h1 id="t-sobre-titulo" class="page-hero-title">Sobre a Plataforma EQUO</h1>
           <p class="page-hero-desc">
-            Inteligência de dados territoriais e inteligência artificial explicável para orientar a gestão pública municipal no combate às ilhas de calor extremo e na expansão estratégica da arborização urbana.
+            Protótipo demonstrativo de inteligência territorial voltado ao apoio à decisão técnica na priorização de áreas para arborização urbana e enfrentamento do calor urbano.
           </p>
         </div>
         <div class="page-hero-meta">
-          <span class="meta-chip">📍 Recorte: São Paulo (30 distritos)</span>
-          <span class="meta-chip">🏛️ Parceria: SVMA / PMSP</span>
+          <span class="meta-chip">📍 Recorte Demonstrativo: São Paulo (30 distritos)</span>
+          <span class="meta-chip">🎯 Foco: Calor Urbano & Arborização</span>
           <span class="meta-chip">🧪 Versão: MVP 1.2 Demonstrativo</span>
         </div>
       </section>
@@ -127,36 +176,39 @@
       <div class="doc-section-stack">
 
         <!-- Seção 1: O Desafio Urbano e Climático -->
-        <article class="card">
+        <article class="card doc-section-full">
           <div class="card-header">
             <div>
-              <h2>1. O Desafio Urbano e Climático em São Paulo</h2>
-              <p class="card-subtitle">Como as ilhas de calor e o déficit vegetal afetam a saúde e a qualidade de vida da população paulistana.</p>
+              <h2>1. O Desafio do Calor Urbano e da Adaptação Climática</h2>
+              <p class="card-subtitle">Como as ilhas de calor e o déficit vegetal afetam a saúde e a qualidade de vida nas cidades.</p>
             </div>
           </div>
           <p>
-            O município de São Paulo enfrenta desafios climáticos acelerados pelo adensamento urbano desenfreado, pela escassez de áreas verdes qualificadas e pela impermeabilização generalizada do solo. As ondas de calor extremo não atingem a cidade de forma homogênea: bairros densamente construídos e desprovidos de arborização viária registram temperaturas até <strong>6°C superiores</strong> às áreas vizinhas a parques.
+            Grandes centros urbanos enfrentam picos térmicos decorrentes do adensamento construtivo, da impermeabilização generalizada do solo e da carência de áreas verdes estruturadas. <strong>O foco atual é o calor urbano e o planejamento da arborização</strong> como ferramenta de adaptação microclimática prioritária.
+          </p>
+          <p>
+            Em São Paulo, utilizada como recorte de homologação deste protótipo, bairros desprovidos de arborização chegam a registrar temperaturas sensivelmente superiores a áreas adjacentes a parques e fragmentos florestais. <strong>A arborização é uma estratégia de adaptação e mitigação de efeitos locais do calor</strong> (oferecendo sombreamento e alívio por evapotranspiração), <strong>mas não resolve sozinha as mudanças climáticas</strong>, devendo integrar políticas intersetoriais de drenagem urbana sustentável, transporte limpo e proteção aos mananciais.
           </p>
           <div class="doc-grid-3">
             <div class="doc-pillar-card">
               <span class="pillar-icon" aria-hidden="true">🔥</span>
               <h3 class="pillar-title">Ilhas de Calor Urbano</h3>
               <p class="pillar-desc">
-                Concentração de asfalto, concreto e edificações que retêm radiação solar durante o dia e impedem o resfriamento noturno, aumentando o estresse térmico prolongado.
+                Concentração de asfalto e concreto que retêm radiação solar durante o dia e retardam o resfriamento noturno, prolongando o desconforto térmico.
               </p>
             </div>
             <div class="doc-pillar-card">
               <span class="pillar-icon" aria-hidden="true">🌳</span>
               <h3 class="pillar-title">Desigualdade Arbórea</h3>
               <p class="pillar-desc">
-                Disparidade gritante de cobertura de copas: distritos do vetor sudoeste superam 35% de arborização, enquanto distritos populosos das zonas Leste e Norte ficam abaixo de 15%.
+                Disparidade na distribuição de copas vegetais entre distritos centrais, vetores periféricos e áreas rurais de preservação de mananciais.
               </p>
             </div>
             <div class="doc-pillar-card">
               <span class="pillar-icon" aria-hidden="true">👥</span>
               <h3 class="pillar-title">Vulnerabilidade Social</h3>
               <p class="pillar-desc">
-                Populações de menor renda sofrem impactos mais severos à saúde, com sobrecarga nas Unidades Básicas de Saúde (UBS) decorrente de crises respiratórias e cardiovasculares.
+                Comunidades de menor renda sofrem impactos mais agudos, frequentemente convivendo com habitações menos ventiladas e menor acesso a refúgios climáticos verdes.
               </p>
             </div>
           </div>
@@ -166,74 +218,65 @@
         <article class="card">
           <div class="card-header">
             <div>
-              <h2>2. Objetivo da Plataforma e Apoio à Gestão Pública</h2>
-              <p class="card-subtitle">Apoio técnico à decisão para a Secretaria Municipal do Verde e do Meio Ambiente (SVMA).</p>
+              <h2>2. Escopo do EQUO e Apoio à Decisão Técnica</h2>
+              <p class="card-subtitle">Ferramenta conceitual de suporte ao planejamento espacial para equipes ambientais e urbanas.</p>
             </div>
           </div>
           <p>
-            O <strong>EQUO</strong> foi concebido como uma ferramenta de planejamento espacial e suporte decisório voltada a gestores municipais, engenheiros agrônomos, biólogos e analistas da Prefeitura de São Paulo. Seu papel central é:
+            O <strong>EQUO</strong> é concebido como uma ferramenta de apoio analítico à tomada de decisão para gestores públicos, engenheiros agrônomos, biólogos e analistas municipais. Seu papel central é:
           </p>
           <ul class="data-box-list" style="margin-top: 10px;">
-            <li><strong>Priorização baseada em evidências:</strong> Identificar com precisão cartográfica os territórios onde a ampliação de mudas e microflorestas trará o maior impacto de alívio térmico.</li>
-            <li><strong>Apoio ao Plano Municipal de Arborização Urbana (PMAU):</strong> Fornecer subsídios analíticos para o cumprimento de metas de plantio viário e adensamento arbóreo em calçadas.</li>
-            <li><strong>Otimização orçamentária:</strong> Direcionar recursos públicos para as áreas de maior urgência socioambiental, reduzindo desigualdades históricas de infraestrutura verde.</li>
-            <li><strong>Articulação intersetorial:</strong> Integrar dados ambientais com vigilância em saúde pública e planos de resiliência climática municipal (PlanCLIMA SP).</li>
+            <li><strong>Priorização territorial baseada em múltiplos critérios:</strong> Combinar fatores térmicos, déficit arbóreo e carência social para apontar onde novas mudas trarão maior retorno de bem-estar.</li>
+            <li><strong>Apoio ao planejamento de plantios viários:</strong> Subsidiar cronogramas de adensamento vegetal em calçadas e microflorestas urbanas em vazios públicos.</li>
+            <li><strong>Recorte inicial em São Paulo:</strong> São Paulo é o recorte demonstrativo inicial, e não o limite geográfico do problema. O desafio do calor extremo é compartilhado por metrópoles de todo o país.</li>
+            <li><strong>Expansão para outros municípios:</strong> A expansão para outros municípios depende da disponibilidade e da comparabilidade dos dados locais (cartografia vetorial, sensoriamento e cadastros socioterritoriais).</li>
           </ul>
         </article>
 
-        <!-- Seção 3: Recorte Territorial do MVP -->
+        <!-- Seção 3: Cobertura Territorial Multiescalar do MVP -->
         <article class="card">
           <div class="card-header">
             <div>
-              <h2>3. Recorte Territorial do MVP — São Paulo</h2>
-              <p class="card-subtitle">Cobertura piloto com 30 distritos distribuídos nas cinco macrozonas municipais.</p>
+              <h2>3. Cobertura Territorial Multiescalar do Protótipo (MVP)</h2>
+              <p class="card-subtitle">Estrutura geográfica em 3 níveis (42 territórios) cobrindo distritos, sub-regiões e áreas críticas de São Paulo.</p>
             </div>
           </div>
           <p>
-            Para garantir uma demonstração robusta e representativa da diversidade urbana paulistana, este protótipo (MVP) monitora <strong>30 distritos estratégicos</strong> em todas as regiões da capital:
+            Para viabilizar uma demonstração rica e representativa da diversidade da capital paulista sem ocultar vulnerabilidades em microescalas, este protótipo monitora <strong>42 territórios estruturados em três níveis geográficos</strong>:
           </p>
           <div class="doc-grid-3" style="margin-top: 14px;">
             <div class="doc-pillar-card">
-              <h3 class="pillar-title">Centro (6)</h3>
-              <p class="pillar-desc">Sé, República, Bela Vista, Bom Retiro, Consolação e Santa Cecília. Alta densidade construtiva e carência crítica de calçadas permeáveis.</p>
+              <span class="pillar-icon" aria-hidden="true">🏙️</span>
+              <h3 class="pillar-title">Nível 1 — Distritos (30)</h3>
+              <p class="pillar-desc">30 distritos administrativos oficiais (GeoSampa/PMSP) distribuídos pelas 5 macrozonas: Centro (6), Norte (6), Leste (7), Oeste (5) e Sul (6). Base cartográfica vetorial completa.</p>
             </div>
             <div class="doc-pillar-card">
-              <h3 class="pillar-title">Zona Leste (7)</h3>
-              <p class="pillar-desc">Itaquera, Cidade Tiradentes, São Mateus, Penha, Vila Prudente, Tatuapé e Mooca. Elevada população residente e carência de arborização contínua.</p>
+              <span class="pillar-icon" aria-hidden="true">🏘️</span>
+              <h3 class="pillar-title">Nível 2 — Bairros & Sub-regiões (6)</h3>
+              <p class="pillar-desc">Comunidades de grande densidade populacional e déficit verde: Heliópolis, Paraisópolis, Jardim Pantanal, Campos Elíseos, Morro Grande e Vila Itaquera Baixa.</p>
             </div>
             <div class="doc-pillar-card">
-              <h3 class="pillar-title">Zona Norte (6)</h3>
-              <p class="pillar-desc">Brasilândia, Tremembé, Cachoeirinha, Santana, Casa Verde e Tucuruvi. Contrastes entre encostas da Serra da Cantareira e fundos de vale adensados.</p>
-            </div>
-            <div class="doc-pillar-card">
-              <h3 class="pillar-title">Zona Sul (6)</h3>
-              <p class="pillar-desc">Capão Redondo, Grajaú, Campo Limpo, Santo Amaro, Jabaquara e Parelheiros. Grandes aglomerações urbanas e áreas de transição com mananciais.</p>
-            </div>
-            <div class="doc-pillar-card">
-              <h3 class="pillar-title">Zona Oeste (5)</h3>
-              <p class="pillar-desc">Pinheiros, Butantã, Lapa, Perdizes e Vila Leopoldina. Vetor com maior infraestrutura arbórea consolidada, servindo de parâmetro comparativo.</p>
-            </div>
-            <div class="doc-pillar-card" style="background:#f0fdf4; border-color:#86efac;">
-              <h3 class="pillar-title">Hidrografia Estruturante</h3>
-              <p class="pillar-desc">Rios Tietê e Pinheiros integrados à cartografia, juntamente com as Represas Billings e Guarapiranga no extremo sul.</p>
+              <span class="pillar-icon" aria-hidden="true">⚠️</span>
+              <h3 class="pillar-title">Nível 3 — Hotspots Críticos (6)</h3>
+              <p class="pillar-desc">Áreas com vulnerabilidades extremas concentradas: Várzea do Tietê / Pontilhão Aricanduva, Vale do Anhangabaú / 25 de Março, Córrego Zavuvus, Encosta Damasceno, Eixo Berrini e Baixada do Glicério.</p>
             </div>
           </div>
         </article>
 
         <!-- Seção 4: Metodologia de Cálculo e Indicadores -->
-        <article class="card">
+        <article class="card doc-section-full">
           <div class="card-header">
             <div>
               <h2>4. Metodologia de Cálculo e Transparência Algorítmica</h2>
-              <p class="card-subtitle">Fórmula determinística, pesos ponderados e rastreabilidade total sem caixas-pretas.</p>
+              <p class="card-subtitle">Fórmula determinística explicável, pesos experimentais e governança clara.</p>
             </div>
           </div>
           <p>
-            Diferentemente de soluções proprietárias opacas, o EQUO utiliza uma <strong>regra determinística ponderada</strong> auditável por qualquer técnico ou cidadão. A pontuação de prioridade varia de 0 a 100 pontos:
+            O EQUO adota uma <strong>regra determinística ponderada auditável</strong>. Diferentemente de modelos opacos, o gestor conhece exatamente quais fatores formam o score de 0 a 100 pontos:
           </p>
 
           <div class="formula-box">
-            <span class="formula-title">Fórmula de Priorização de Intervenção:</span>
+            <span class="formula-title">Fórmula Conceitual de Priorização de Intervenção:</span>
             <code class="formula-code">Score = (Risco de Calor × 0.40) + ((100 − Cobertura Arbórea) × 0.35) + (Vulnerabilidade Social × 0.25)</code>
           </div>
 
@@ -241,82 +284,111 @@
             <thead>
               <tr>
                 <th scope="col">Indicador Primário</th>
-                <th scope="col">Peso</th>
+                <th scope="col">Peso no Protótipo</th>
                 <th scope="col">Métrica / Origem Conceitual</th>
                 <th scope="col">Racional na Priorização</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Risco de Calor Extremo</strong></td>
+                <td><strong>Risco de Calor Urbano</strong></td>
                 <td><span class="weight-badge">40%</span></td>
-                <td>Temperatura de superfície terrestre (LST) e frequência de anomalias térmicas.</td>
-                <td>Regiões com picos de calor constante recebem maior peso para intervenções de arrefecimento.</td>
+                <td>Temperatura estimada de superfície e intensidade de anomalias térmicas.</td>
+                <td>Áreas com retenção de calor persistente recebem peso prioritário para ações de resfriamento.</td>
               </tr>
               <tr>
                 <td><strong>Déficit de Cobertura Arbórea</strong></td>
                 <td><span class="weight-badge">35%</span></td>
                 <td>Inverso do percentual de copas vegetais (100% − % de arborização do distrito).</td>
-                <td>Distritos desprovidos de árvores de porte sofrem maior déficit de sombreamento e evapotranspiração.</td>
+                <td>Distritos com poucas árvores sofrem carência aguda de sombra e retenção de umidade.</td>
               </tr>
               <tr>
                 <td><strong>Vulnerabilidade Socioeconômica</strong></td>
                 <td><span class="weight-badge">25%</span></td>
-                <td>Índice de vulnerabilidade social (IPVS), renda média e infraestrutura residencial.</td>
-                <td>Garante justiça ambiental, assegurando que o orçamento municipal priorize comunidades vulneráveis.</td>
+                <td>Indicador sintético de vulnerabilidade social e infraestrutura urbana.</td>
+                <td>Garante justiça socioambiental, evitando que investimentos fiquem restritos a bairros nobres.</td>
               </tr>
               <tr>
-                <td><strong>Morbidade Térmica (Saúde)</strong></td>
-                <td><em>Apoio</em></td>
-                <td>Taxa estimada de internações por agravamento cardiovascular e respiratório por calor.</td>
-                <td>Indicador contextual exibido no dossiê técnico para respaldar a deliberação dos especialistas.</td>
+                <td><strong>Morbidade por Calor (Saúde)</strong></td>
+                <td><em>Contextual</em></td>
+                <td>Atendimentos estimados de crises respiratórias e cardiovasculares por estresse térmico.</td>
+                <td>Indicador contextual exibido no dossiê técnico para qualificar a decisão técnica.</td>
+              </tr>
+              <tr>
+                <td><strong>Alagamentos & Drenagem Urbana</strong></td>
+                <td><em>Dimensão Independente</em></td>
+                <td>Susceptibilidade a inundações (0–100), impermeabilidade do solo (%), histórico CGE e bacia hidrográfica.</td>
+                <td>Dimensão ambiental complementar que orienta Soluções Baseadas na Natureza (SBN/SUDS), como jardins de chuva e pavimentos drenantes.</td>
               </tr>
             </tbody>
           </table>
 
+          <div class="modal-alert-box" style="margin-top: 14px; background: #fffbeb; border-color: #fde68a;">
+            <strong style="color: #92400e;">⚠️ Nota de Transparência sobre os Pesos Utilizados:</strong>
+            <p style="margin: 0; color: #92400e; font-size: 0.85rem; line-height: 1.5;">
+              Os pesos atribuídos (40%, 35% e 25%) são <strong>experimentais e conceituais</strong>, concebidos para demonstrar a navegabilidade e o comportamento do protótipo (MVP). Eles não constituem uma metodologia cientificamente homologada nem devem ser aplicados para contratações públicas sem prévia calibração técnica por comitês de especialistas municipais.
+            </p>
+          </div>
+
           <h3 style="font-size: 1rem; margin: 18px 0 8px; color: #0f172a;">Faixas de Classificação de Prioridade</h3>
           <ul class="data-box-list">
-            <li><strong>Muito Alta (Score ≥ 80):</strong> Requer intervenção imediata, corredor verde e microflorestas prioritárias.</li>
-            <li><strong>Alta (Score 65–79):</strong> Área crítica recomendada para adensamento de mudas em calçadas no próximo ciclo.</li>
-            <li><strong>Média (Score 50–64):</strong> Monitoramento preventivo e ações pontuais de manutenção fitossanitária.</li>
-            <li><strong>Baixa (Score &lt; 50):</strong> Boa resiliência térmica existente e cobertura arbórea consolidada.</li>
-            <li><strong>Sob levantamento:</strong> Território com coleta de dados de campo em andamento; não recebe score estimado para evitar decisões equivocadas.</li>
+            <li><strong>Muito Alta (Score ≥ 80):</strong> Território em situação crítica com recomendação de intervenção prioritária.</li>
+            <li><strong>Alta (Score 65–79):</strong> Zona prioritária para inclusão nos próximos ciclos de plantio viário.</li>
+            <li><strong>Média (Score 50–64):</strong> Ações preventivas e manutenção fitossanitária contínua.</li>
+            <li><strong>Baixa (Score &lt; 50):</strong> Boa estabilidade de copas existentes e menor estresse térmico relativo.</li>
+            <li><strong>Sob levantamento:</strong> Território com dados insuficientes ou em fase de apuração de campo; não recebe score arbitrário para evitar decisões equivocadas.</li>
           </ul>
         </article>
 
         <!-- Seção 5: Rastreabilidade dos Dados: Reais vs. Simulados -->
-        <article class="card">
+        <article class="card doc-section-full">
           <div class="card-header">
             <div>
               <h2>5. Rastreabilidade dos Dados: Reais vs. Simulados</h2>
-              <p class="card-subtitle">Transparência ética sobre o recorte do protótipo demonstrativo (MVP).</p>
+              <p class="card-subtitle">Transparência rigorosa sobre os dados utilizados no protótipo demonstrativo.</p>
             </div>
           </div>
           <p>
-            O compromisso ético do EQUO estabelece uma distinção rigorosa entre os dados cartográficos oficiais integrados e os dados microclimáticos utilizados nesta etapa de validação:
+            O compromisso ético do EQUO estabelece uma distinção explícita entre a malha geográfica oficial utilizada e as métricas microclimáticas simuladas nesta etapa:
           </p>
 
           <div class="data-comparison-grid">
             <div class="data-box-card data-box-real">
               <span class="data-badge-real">✓ Dados Oficiais Reais</span>
-              <h3>Base Cartográfica Municipal (GeoSampa / PMSP)</h3>
+              <h3>Malha Cartográfica Territorial</h3>
               <ul class="data-box-list">
-                <li>Limites e polígonos territoriais oficiais dos 30 distritos monitorados.</li>
-                <li>Divisão político-administrativa por Subprefeituras e Macrozonas.</li>
-                <li>Malha hidrográfica estruturante (Rios Tietê, Pinheiros e Represas Billings e Guarapiranga).</li>
-                <li>Toponímia e códigos geoespaciais padronizados pela Prefeitura de São Paulo.</li>
+                <li>Limites geográficos oficiais dos 30 distritos da cidade de São Paulo.</li>
+                <li>Divisão municipal em Macrozonas (Centro, Norte, Sul, Leste e Oeste).</li>
+                <li>Malha hidrográfica estruturante (Rios Tietê e Pinheiros, Represas Billings e Guarapiranga).</li>
+                <li>Toponímia oficial e coordenadas cartográficas dos distritos paulistanos.</li>
               </ul>
             </div>
 
             <div class="data-box-card data-box-sim">
               <span class="data-badge-sim">ℹ️ Dados Simulados (MVP)</span>
-              <h3>Indicadores Microclimáticos & Scores de Teste</h3>
+              <h3>Indicadores Microclimáticos & Scores</h3>
               <ul class="data-box-list">
-                <li>Valores numéricos de calor, cobertura vegetal e vulnerabilidade são estruturados para testar o protótipo.</li>
-                <li>Embora sigam faixas realistas da literatura paulistana, são dados de demonstração funcional.</li>
-                <li>Não substituem censos oficiais do IBGE, medições do INPE ou inventários arbóreos da SVMA.</li>
-                <li>Permitem validar o fluxo decisório do gestor antes da integração completa aos sensores IoT em ciclos futuros.</li>
+                <li>Valores numéricos de risco de calor, cobertura de copas, vulnerabilidade e saúde são dados fictícios estruturados para validar o protótipo.</li>
+                <li>Não correspondem a medições oficiais de sensores de campo nem a censos do IBGE.</li>
+                <li>O protótipo <strong>não está conectado em tempo real</strong> a sistemas ou redes de telemetria da Prefeitura de São Paulo.</li>
+                <li>Fontes externas e integrações diretas permanecem pendentes de validação e convênios formais.</li>
               </ul>
+            </div>
+          </div>
+
+          <!-- O que o usuário pode e não pode concluir -->
+          <div class="doc-grid-2" style="margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="profile-info-item" style="background: #f0fdf4; border-color: #86efac;">
+              <strong style="color: #166534; display: block; margin-bottom: 6px;">O que o usuário PODE concluir:</strong>
+              <p style="margin: 0; font-size: 0.83rem; color: #166534; line-height: 1.5;">
+                Compreender como a abordagem multicritério organiza a priorização espacial; avaliar a ergonomia do mapa e dos gráficos; e testar o fluxo de validação e despacho técnico por parte do gestor público.
+              </p>
+            </div>
+            <div class="profile-info-item" style="background: #fef2f2; border-color: #fca5a5;">
+              <strong style="color: #991b1b; display: block; margin-bottom: 6px;">O que o usuário NÃO PODE concluir:</strong>
+              <p style="margin: 0; font-size: 0.83rem; color: #991b1b; line-height: 1.5;">
+                Utilizar os valores numéricos como laudos técnicos oficiais; fundamentar ordens de compra de mudas ou decisões orçamentárias reais; ou presumir que o sistema está homologado pela administração municipal.
+              </p>
             </div>
           </div>
         </article>
@@ -326,21 +398,24 @@
           <div class="card-header">
             <div>
               <h2>6. Limitações do Modelo e Tratamento de Dados Incompletos</h2>
-              <p class="card-subtitle">Integridade científica e transparência diante de lacunas de informação.</p>
+              <p class="card-subtitle">Por que ausência de dados não significa ausência de risco.</p>
             </div>
           </div>
           <p>
-            Sistemas de apoio à decisão frequentemente falham ao ocultar dados faltantes ou criar valores médios artificiais que mascaram a realidade. O EQUO adota o princípio da <strong>honestidade de dados</strong>:
+            Sistemas de apoio à decisão frequentemente falham ao ocultar dados faltantes ou preenchê-los com médias artificiais que mascaram carências reais. O EQUO adota o princípio de que <strong>a falta de dados exige validação em campo, e nunca suposições cegas</strong>:
           </p>
           <div class="ai-role-box" style="border-left-color: #b88a00; background: #fffbeb;">
             <h4 style="color: #92400e;">
-              <span aria-hidden="true">⚠️</span> Caso de Estudo: Distrito de Parelheiros
+              <span aria-hidden="true">⚠️</span> Caso Demonstrativo: Distrito de Parelheiros
             </h4>
-            <p>
-              No distrito de Parelheiros, localizado no extremo sul paulistano com extensa área de proteção ambiental e transição de mananciais, o sensoriamento microclimático de alta resolução ainda está em fase de levantamento de campo.
+            <p style="color: #78350f;">
+              No distrito de Parelheiros, localizado no extremo sul paulistano com extensa área florestal e proteção a mananciais, o protótipo aplica a regra de <strong>dados incompletos</strong>.
             </p>
-            <p style="margin-top: 8px;">
-              Em vez de imputar valores fictícios ou atribuir uma nota arbitrária, o sistema sinaliza explicitamente o território como <strong>"Sob levantamento"</strong>, desabilita a emissão automática de score e orienta os técnicos municipais a realizarem vistoria presencial ou aguardarem a conclusão da coleta antes de programar intervenções orçamentárias.
+            <p style="margin-top: 8px; color: #78350f;">
+              Em vez de inventar medições térmicas ou imputar uma nota arbitrária, a aplicação sinaliza explicitamente o território como <strong>"Sob levantamento"</strong>, suspende a atribuição de score automático e orienta os técnicos municipais a realizarem vistoria presencial de campo.
+            </p>
+            <p style="margin-top: 8px; color: #78350f; font-size: 0.82rem;">
+              <em>Nota de transparência: esse comportamento reflete uma regra de salvaguarda implementada no código do protótipo, e não um sistema de monitoramento de campo já operado pelo município.</em>
             </p>
           </div>
         </article>
@@ -349,45 +424,26 @@
         <article class="card">
           <div class="card-header">
             <div>
-              <h2>7. O Papel da Inteligência Artificial: Consultivo e Humano no Centro</h2>
-              <p class="card-subtitle">IA assistiva explicável que nunca substitui a soberania dos técnicos municipais.</p>
+              <h2>7. O Papel da Inteligência Artificial: Consultivo e Explicável</h2>
+              <p class="card-subtitle">Diferença entre o cálculo do score e a síntese textual de apoio.</p>
             </div>
           </div>
           <p>
-            A inteligência artificial empregada no EQUO atua exclusivamente como uma camada <strong>consultiva e de suporte à síntese técnica</strong>, respeitando os seguintes princípios éticos:
+            É indispensável distinguir com precisão o cálculo do score da atuação da camada de inteligência artificial:
           </p>
-
-          <div class="doc-grid-3" style="margin-top: 14px;">
-            <div class="doc-pillar-card">
-              <span class="pillar-icon" aria-hidden="true">💡</span>
-              <h3 class="pillar-title">Recomendações Consultivas</h3>
-              <p class="pillar-desc">
-                A IA analisa a combinação dos índices e redige um parecer preliminar, sugerindo espécies adequadas ao bioma de Mata Atlântica e à largura das calçadas do distrito.
-              </p>
-            </div>
-            <div class="doc-pillar-card">
-              <span class="pillar-icon" aria-hidden="true">🔍</span>
-              <h3 class="pillar-title">Justificativa Transparente</h3>
-              <p class="pillar-desc">
-                Cada recomendação é acompanhada dos fatores de causa identificados, permitindo que o gestor entenda o racional por trás de cada sugestão.
-              </p>
-            </div>
-            <div class="doc-pillar-card">
-              <span class="pillar-icon" aria-hidden="true">✍️</span>
-              <h3 class="pillar-title">Validação Técnica Humana</h3>
-              <p class="pillar-desc">
-                O gestor possui autonomia total para aprovar, solicitar vistoria presencial ou ajustar as espécies sugeridas no módulo de validação do Dashboard.
-              </p>
-            </div>
-          </div>
+          <ul class="data-box-list" style="margin-top: 8px;">
+            <li><strong>O Score de Prioridade:</strong> Decorre estritamente da fórmula determinística ponderada (Risco 40%, Arborização 35%, Vulnerabilidade 25%), sendo plenamente reproduzível e transparente.</li>
+            <li><strong>A Síntese Textual (IA):</strong> No MVP atual, trata-se de um sistema especialista baseado em regras heurísticas e templates estruturados que traduzem os dados numéricos em explicações em linguagem natural, apontando fatores críticos e sugerindo diretrizes para o bioma de Mata Atlântica.</li>
+            <li><strong>Não é um modelo preditivo caixa-preta:</strong> O protótipo não emprega redes neurais opacas nem modelos preditivos autônomos. Uma explicação gerada por regras auxilia a enxergar padrões, mas não comprova a veracidade dos dados de entrada.</li>
+          </ul>
 
           <div class="ai-role-box" style="margin-top: 16px;">
             <h4>
               <svg class="ic" aria-hidden="true" style="color: #1b8a63;"><use href="#i-check"/></svg>
-              Diretriz Institucional de Governança
+              Diretriz Ética de Governança: Decisão Sempre Humana
             </h4>
             <p>
-              Nenhuma intervenção urbana, plantio em via pública ou remanejamento de verbas é executado sem a chancela, assinatura técnica e deliberação formal dos servidores e gestores da Secretaria Municipal do Verde e do Meio Ambiente (SVMA). O algoritmo auxilia a enxergar padrões; a decisão é sempre humana.
+              Nenhuma intervenção urbana, plantio em calçadas ou alteração orçamentária pode ser executada com base exclusiva em algoritmos. O EQUO atua estritamente como suporte à visualização e à reflexão; <strong>a decisão, a vistoria e a responsabilidade técnica permanecem integralmente com os gestores e especialistas humanos</strong>.
             </p>
           </div>
         </article>
@@ -396,22 +452,10 @@
     </main>
   </div><!-- /main -->
 
+  <script src="shared.js"></script>
   <script>
-    // Carregar preferências visuais salvas no navegador
+    // Busca na página de documentação
     (function() {
-      try {
-        if (localStorage.getItem("equo_high_contrast") === "true") {
-          document.body.classList.add("high-contrast");
-        }
-        if (localStorage.getItem("equo_reduce_motion") === "true") {
-          document.body.classList.add("reduce-motion");
-        }
-        var fs = localStorage.getItem("equo_font_size");
-        if (fs === "large") document.body.classList.add("text-scale-large");
-        else if (fs === "small") document.body.classList.add("text-scale-small");
-      } catch (e) {}
-
-      // Busca simples na página de documentação
       var inputBusca = document.getElementById("busca-doc");
       if (inputBusca) {
         inputBusca.addEventListener("input", function() {

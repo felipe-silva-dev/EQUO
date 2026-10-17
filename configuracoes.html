@@ -9,6 +9,18 @@
   <title>EQUO — Configurações da Plataforma</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="components.css">
+  <script>
+    (function() {
+      try {
+        if (localStorage.getItem("equo_theme") === "dark") {
+          document.documentElement.classList.add("dark-theme");
+          document.addEventListener("DOMContentLoaded", function() {
+            document.body.classList.add("dark-theme");
+          });
+        }
+      } catch(e) {}
+    })();
+  </script>
 </head>
 
 <body>
@@ -16,6 +28,20 @@
   <!-- Sprite SVG — símbolos reutilizáveis -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="12" y1="1" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="12" y1="21" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="1" y1="12" x2="3" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="21" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
       <symbol id="i-home" viewBox="0 0 24 24">
         <path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor" />
       </symbol>
@@ -40,6 +66,10 @@
       <symbol id="i-eye" viewBox="0 0 24 24">
         <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
         <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="12" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
       </symbol>
     </defs>
   </svg>
@@ -75,30 +105,49 @@
   <div class="main">
     <header class="top">
       <div class="search">
-        <label for="busca-conf" class="sr">Buscar nas configurações</label>
-        <input id="busca-conf" type="search" placeholder="Buscar nesta tela…" disabled value="Configurações do Sistema">
+        <label for="busca-conf" class="sr">Filtrar preferências</label>
+        <input id="busca-conf" type="search" placeholder="Filtrar preferências nesta tela…" aria-label="Filtrar preferências nesta tela">
       </div>
       <div class="top-right">
-        <button class="loc-btn" type="button" aria-label="Localização: São Paulo, SP (Piloto Demonstrativo)">
+        <button class="loc-btn" type="button" aria-label="Recorte territorial: São Paulo, SP (Protótipo demonstrativo)">
           <svg class="ic" aria-hidden="true">
             <use href="#i-location" />
-          </svg>São Paulo, SP <span class="loc-tag">Piloto</span>
+          </svg>São Paulo, SP <span class="loc-tag">Protótipo</span>
         </button>
-        <button class="icon-btn icon-btn-bell" type="button" disabled aria-label="Notificações: 1 alerta não lido">
-          <svg class="ic" aria-hidden="true">
-            <use href="#i-bell" />
-          </svg>
-          <span class="bell-dot" aria-hidden="true"></span>
+
+        <!-- Alternância rápida de Tema Claro / Escuro -->
+        <button class="icon-btn" id="btn-toggle-theme" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+          <svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg>
         </button>
-        <div class="user-profile">
-          <div class="avatar" aria-hidden="true">
-            <svg viewBox="0 0 36 36" width="36" height="36">
-              <circle cx="18" cy="18" r="18" fill="#1b8a63" />
-              <circle cx="18" cy="14" r="6" fill="#e8f5f0" />
-              <path d="M8 30c0-5 4.5-8 10-8s10 3 10 8" fill="#e8f5f0" />
+
+        <!-- Sino de notificações funcional -->
+        <div class="notif-wrapper">
+          <button class="icon-btn icon-btn-bell" id="btn-notificacoes" type="button"
+            aria-label="Notificações: 3 alertas demonstrativos" aria-haspopup="dialog" aria-expanded="false">
+            <svg class="ic" aria-hidden="true">
+              <use href="#i-bell" />
             </svg>
-          </div>
-          <p class="user">Gestor Municipal<small>Secretaria do Verde e do Meio Ambiente (SVMA)</small></p>
+            <span class="bell-dot" id="bell-dot" aria-hidden="true"></span>
+            <span class="bell-count" id="bell-count" aria-hidden="true">3</span>
+          </button>
+          <div id="painel-notificacoes" class="notif-panel" role="dialog" aria-label="Notificações do protótipo" hidden></div>
+        </div>
+
+        <!-- Menu do perfil do usuário -->
+        <div class="user-profile-wrapper" id="user-menu-wrapper">
+          <button class="user-profile user-profile-btn" id="btn-user-profile" type="button"
+            aria-haspopup="menu" aria-expanded="false" aria-label="Abrir menu do perfil demonstrativo">
+            <div class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="36" height="36">
+                <circle cx="18" cy="18" r="18" fill="#1b8a63" />
+                <circle cx="18" cy="14" r="6" fill="#e8f5f0" />
+                <path d="M8 30c0-5 4.5-8 10-8s10 3 10 8" fill="#e8f5f0" />
+              </svg>
+            </div>
+            <p class="user"><span class="user-display-name">Gestor Demonstrativo</span><small>Painel Demonstrativo — MVP</small></p>
+            <svg class="ic ic-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <div id="user-dropdown-menu" class="user-dropdown-menu" role="menu" hidden></div>
         </div>
       </div>
     </header>
@@ -118,9 +167,9 @@
           </p>
         </div>
         <div class="page-hero-meta">
-          <span class="meta-chip">⚙️ Ambiente: Piloto SVMA / PMSP</span>
+          <span class="meta-chip">⚙️ Ambiente: Protótipo Demonstrativo (MVP)</span>
           <span class="meta-chip">💾 Armazenamento: LocalStorage</span>
-          <span class="meta-chip">🌿 Status: Operacional</span>
+          <span class="meta-chip">🌿 Status: Demonstração Local Ativa</span>
         </div>
       </section>
 
@@ -134,6 +183,19 @@
               Preferências de Acessibilidade & Exibição
             </h2>
             <p class="settings-card-subtitle">Opções para adequar o contraste, animações e legibilidade visual da interface.</p>
+          </div>
+
+          <div class="settings-item-row">
+            <div class="settings-item-info">
+              <label for="chk-dark-theme" class="settings-item-title">Modo Escuro (Tema Grafite & Verde)</label>
+              <span class="settings-item-desc">Interface contemporânea com fundos suaves de grafite, contraste aperfeiçoado e preservação dos realces verdes EQUO.</span>
+            </div>
+            <div class="settings-ctrl">
+              <label class="toggle-switch">
+                <input type="checkbox" id="chk-dark-theme" aria-label="Ativar modo escuro">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
           </div>
 
           <div class="settings-item-row">
@@ -198,6 +260,7 @@
                 <option value="risco">Risco de Calor Urbano</option>
                 <option value="arb">Vegetação / Cobertura Arbórea</option>
                 <option value="vuln">Vulnerabilidade Socioeconômica</option>
+                <option value="alagamento">Alagamentos & Drenagem Urbana</option>
               </select>
             </div>
           </div>
@@ -215,13 +278,13 @@
 
           <div class="settings-item-row">
             <div class="settings-item-info">
-              <span class="settings-item-title">Status da Plataforma</span>
-              <span class="settings-item-desc">Instância piloto conectada ao ecossistema da Prefeitura de São Paulo.</span>
+              <span class="settings-item-title">Ambiente de Execução</span>
+              <span class="settings-item-desc">Ambiente demonstrativo do EQUO executado localmente para avaliação do protótipo (MVP).</span>
             </div>
             <div class="settings-ctrl">
               <span class="badge-status-active">
                 <span class="badge-status-dot" aria-hidden="true"></span>
-                Operacional (MVP 1.2)
+                Demonstração Local Ativa
               </span>
             </div>
           </div>
@@ -243,10 +306,10 @@
         <div class="modal-alert-box" style="margin: 0; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 18px 20px;">
           <h3 style="margin: 0 0 6px; font-size: 0.94rem; color: #334155; font-weight: 700; display: flex; align-items: center; gap: 8px;">
             <svg class="ic ic-sm" aria-hidden="true" style="color: #64748b;"><use href="#i-info"/></svg>
-            Roadmap Institucional & Ciclos Subsequentes
+            Roadmap Conceitual & Ciclos Subsequentes (Planejado)
           </h3>
           <p style="margin: 0; font-size: 0.84rem; color: #64748b; line-height: 1.5;">
-            Funcionalidades corporativas como gestão multi-usuário com controle de permissões por subprefeitura, autenticação federada (Gov.br / Prodam SP), sincronização direta com os sistemas SEI/SIGPMSP e emissão automatizada de laudos de intervenção estarão disponíveis nos ciclos 2 e 3 de expansão municipal.
+            Funcionalidades corporativas planejadas para ciclos futuros (sujeitas a estudo de viabilidade técnica): gestão multi-usuário com controle de permissões territoriais por subprefeitura, autenticação federada (Gov.br / Prodam SP) e análise de viabilidade de integração com sistemas municipais oficiais.
           </p>
         </div>
 
@@ -260,6 +323,7 @@
     <span class="toast-msg">Preferência salva com sucesso!</span>
   </div>
 
+  <script src="shared.js"></script>
   <script src="configuracoes.js" defer></script>
 </body>
 

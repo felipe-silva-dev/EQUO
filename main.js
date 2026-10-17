@@ -17,346 +17,461 @@
    ═══════════════════════════════════════════════════════════════ */
 var REGIOES = [
   {
-    "id": 4,
-    "nome": "Sé",
-    "nomeCurto": "Sé",
-    "zona": "Centro",
-    "zonaSigla": "Centro",
-    "risco": 68,
-    "arb": 18,
-    "vuln": 62,
-    "saude": 53
+    id: 4, nome: "Sé", nomeCurto: "Sé", zona: "Centro", zonaSigla: "Centro",
+    risco: 68, arb: 18, vuln: 62, saude: 53, alagamento: 78, impermeab: 88,
+    baciaHidrografica: "Bacia do Rio Tamanduateí",
+    alagamentoHistorico: "Pontos críticos na baixada do Tamanduateí, Parque Dom Pedro II e Av. do Estado. Drenagem sob pressão durante chuvas torrenciais.",
+    populacaoExposta: "Alta concentração de pedestres, comércios e terminais de ônibus",
+    drenagemStatus: "Insuficiente",
+    recomendacaoDrenagem: "Jardins de chuva em calçadões centrais, desobstrução de bocas de lobo e biovaletas na Av. do Estado.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 210.8, cy: 106.7
   },
   {
-    "id": 9,
-    "nome": "República",
-    "nomeCurto": "República",
-    "zona": "Centro",
-    "zonaSigla": "Centro",
-    "risco": 66,
-    "arb": 16,
-    "vuln": 60,
-    "saude": 52
+    id: 9, nome: "República", nomeCurto: "República", zona: "Centro", zonaSigla: "Centro",
+    risco: 66, arb: 16, vuln: 60, saude: 52, alagamento: 70, impermeab: 86,
+    baciaHidrografica: "Bacia do Córrego Anhangabaú / Tamanduateí",
+    alagamentoHistorico: "Acúmulo de águas pluviais no Vale do Anhangabaú e Praça da Bandeira em eventos extremos.",
+    populacaoExposta: "Intenso fluxo de transporte coletivo e comércio térreo",
+    drenagemStatus: "Insuficiente",
+    recomendacaoDrenagem: "Microrreservatórios de detenção em edifícios históricos e pavimentos permeáveis em passeios públicos.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 205.3, cy: 105.4
   },
   {
-    "id": 10,
-    "nome": "Bela Vista",
-    "nomeCurto": "Bela Vista",
-    "zona": "Centro",
-    "zonaSigla": "Centro",
-    "risco": 62,
-    "arb": 22,
-    "vuln": 50,
-    "saude": 45
+    id: 10, nome: "Bela Vista", nomeCurto: "Bela Vista", zona: "Centro", zonaSigla: "Centro",
+    risco: 62, arb: 22, vuln: 50, saude: 45, alagamento: 58, impermeab: 80,
+    baciaHidrografica: "Bacia do Córrego Saracura",
+    alagamentoHistorico: "Escoamento rápido pelas ladeiras do Bixiga em direção à Av. 9 de Julho e Av. 23 de Maio.",
+    populacaoExposta: "Moradores de áreas de grota e motoristas em corredores viários",
+    drenagemStatus: "Regular",
+    recomendacaoDrenagem: "Retenção na fonte por canteiros de infiltração nas encostas do Bixiga e arborização viária.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 203.2, cy: 113.6
   },
   {
-    "id": 11,
-    "nome": "Bom Retiro",
-    "nomeCurto": "Bom Retiro",
-    "zona": "Centro",
-    "zonaSigla": "Centro",
-    "risco": 64,
-    "arb": 15,
-    "vuln": 58,
-    "saude": 49
+    id: 11, nome: "Bom Retiro", nomeCurto: "Bom Retiro", zona: "Centro", zonaSigla: "Centro",
+    risco: 64, arb: 15, vuln: 58, saude: 49, alagamento: 82, impermeab: 84,
+    baciaHidrografica: "Várzea do Rio Tietê / Tamanduateí",
+    alagamentoHistorico: "Área de cota baixa historicamente suscetível a refluxo do Rio Tietê e estagnação nas ruas Prates e Silva Pinto.",
+    populacaoExposta: "Polo de confecção e armazéns comerciais vulneráveis a perdas materiais",
+    drenagemStatus: "Crítica",
+    recomendacaoDrenagem: "Revisão das comportas e bombas na calha do Tietê, implantação de valas drenantes e arborização de grande porte.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 207.5, cy: 97.5
   },
   {
-    "id": 12,
-    "nome": "Liberdade",
-    "nomeCurto": "Liberdade",
-    "zona": "Centro",
-    "zonaSigla": "Centro",
-    "risco": 63,
-    "arb": 19,
-    "vuln": 54,
-    "saude": 46
+    id: 12, nome: "Liberdade", nomeCurto: "Liberdade", zona: "Centro", zonaSigla: "Centro",
+    risco: 63, arb: 19, vuln: 54, saude: 46, alagamento: 72, impermeab: 85,
+    baciaHidrografica: "Bacia do Rio Tamanduateí / Glicério",
+    alagamentoHistorico: "Pontos críticos de inundação na Baixada do Glicério e Viaduto Mie Ken.",
+    populacaoExposta: "Comunidades vulneráveis em áreas de baixio de viadutos",
+    drenagemStatus: "Crítica",
+    recomendacaoDrenagem: "Bacias de infiltração sob elevados e expansão de faixas de solo permeável.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 209.8, cy: 118.2
   },
   {
-    "id": 13,
-    "nome": "Santa Cecília",
-    "nomeCurto": "Sta. Cecília",
-    "zona": "Centro",
-    "zonaSigla": "Centro",
-    "risco": 61,
-    "arb": 20,
-    "vuln": 48,
-    "saude": 42
+    id: 13, nome: "Santa Cecília", nomeCurto: "Sta. Cecília", zona: "Centro", zonaSigla: "Centro",
+    risco: 61, arb: 20, vuln: 48, saude: 42, alagamento: 65, impermeab: 83,
+    baciaHidrografica: "Bacia do Córrego Pacaembu / Tietê",
+    alagamentoHistorico: "Alagamentos viários na Av. São João e imediações do Minhocão.",
+    populacaoExposta: "População de pedestres e moradores em edificações antigas",
+    drenagemStatus: "Regular",
+    recomendacaoDrenagem: "Jardins de chuva e arborização para sombreamento sob e sobre o Elevado.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 200.2, cy: 98.7
   },
   {
-    "id": 1,
-    "nome": "Brasilândia",
-    "nomeCurto": "Brasilândia",
-    "zona": "Zona Norte",
-    "zonaSigla": "ZN",
-    "risco": 92,
-    "arb": 12,
-    "vuln": 85,
-    "saude": 78
+    id: 1, nome: "Brasilândia", nomeCurto: "Brasilândia", zona: "Zona Norte", zonaSigla: "ZN",
+    risco: 92, arb: 12, vuln: 85, saude: 78, alagamento: 74, impermeab: 76,
+    baciaHidrografica: "Bacia do Córrego Cabuçu de Baixo",
+    alagamentoHistorico: "Enxurradas rápidas nas vertentes íngremes e transbordamento em fundos de vale habitados.",
+    populacaoExposta: "Mais de 35.000 moradores em áreas de encostas e várzeas estreitas",
+    drenagemStatus: "Crítica",
+    recomendacaoDrenagem: "Plantio prioritário em encostas para estabilização hidrológica e microbacias de detenção nas grottas.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 183.6, cy: 55.7
   },
   {
-    "id": 14,
-    "nome": "Freguesia do Ó",
-    "nomeCurto": "Freguesia do Ó",
-    "zona": "Zona Norte",
-    "zonaSigla": "ZN",
-    "risco": 67,
-    "arb": 24,
-    "vuln": 61,
-    "saude": 51
+    id: 14, nome: "Freguesia do Ó", nomeCurto: "Freguesia do Ó", zona: "Zona Norte", zonaSigla: "ZN",
+    risco: 67, arb: 24, vuln: 61, saude: 51, alagamento: 66, impermeab: 73,
+    baciaHidrografica: "Bacia do Rio Tietê (Marginal Direita)",
+    alagamentoHistorico: "Pontos de retenção na Av. Otaviano Alves de Lima e Av. Inajar de Souza.",
+    populacaoExposta: "Moradores de áreas de várzea e usuários do transporte coletivo",
+    drenagemStatus: "Regular",
+    recomendacaoDrenagem: "Alargamento de leitos verdes no corredor da Inajar e ampliação do calçamento permeável.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 180, cy: 74.5
   },
   {
-    "id": 15,
-    "nome": "Cachoeirinha",
-    "nomeCurto": "Cachoeir.",
-    "zona": "Zona Norte",
-    "zonaSigla": "ZN",
-    "risco": 72,
-    "arb": 20,
-    "vuln": 68,
-    "saude": 60
+    id: 15, nome: "Cachoeirinha", nomeCurto: "Cachoeir.", zona: "Zona Norte", zonaSigla: "ZN",
+    risco: 72, arb: 20, vuln: 68, saude: 60, alagamento: 70, impermeab: 75,
+    baciaHidrografica: "Bacia do Córrego Cabuçu de Cima",
+    alagamentoHistorico: "Alagamento recorrente na Av. Parada Pinto e confluência de afluentes do Cabuçu.",
+    populacaoExposta: "Áreas comerciais da Parada Pinto e núcleos residenciais de fundo de vale",
+    drenagemStatus: "Insuficiente",
+    recomendacaoDrenagem: "Bacias de detenção comunitárias e renaturalização de taludes com espécies nativas.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 196.1, cy: 59.2
   },
   {
-    "id": 16,
-    "nome": "Santana",
-    "nomeCurto": "Santana",
-    "zona": "Zona Norte",
-    "zonaSigla": "ZN",
-    "risco": 55,
-    "arb": 34,
-    "vuln": 42,
-    "saude": 38
+    id: 16, nome: "Santana", nomeCurto: "Santana", zona: "Zona Norte", zonaSigla: "ZN",
+    risco: 55, arb: 34, vuln: 42, saude: 38, alagamento: 72, impermeab: 77,
+    baciaHidrografica: "Várzea do Rio Tietê / Córrego Carandiru",
+    alagamentoHistorico: "Alagamentos viários na Av. Cruzeiro do Sul e Av. Santos Dumont em cheias do Tietê.",
+    populacaoExposta: "Terminais intermodais e fluxo intenso de veículos",
+    drenagemStatus: "Insuficiente",
+    recomendacaoDrenagem: "Manutenção do piscinão do Carandiru e ampliação de faixas drenantes no Parque da Juventude.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 212.1, cy: 82.1
   },
   {
-    "id": 17,
-    "nome": "Tucuruvi",
-    "nomeCurto": "Tucuruvi",
-    "zona": "Zona Norte",
-    "zonaSigla": "ZN",
-    "risco": 53,
-    "arb": 36,
-    "vuln": 44,
-    "saude": 39
+    id: 17, nome: "Tucuruvi", nomeCurto: "Tucuruvi", zona: "Zona Norte", zonaSigla: "ZN",
+    risco: 53, arb: 36, vuln: 44, saude: 39, alagamento: 52, impermeab: 70,
+    baciaHidrografica: "Bacia do Córrego Tremembé / Tietê",
+    alagamentoHistorico: "Pontos pontuais na Av. Tucuruvi e proximidades da estação de metrô.",
+    populacaoExposta: "Usuários de transporte público e residências em áreas de baixio",
+    drenagemStatus: "Regular",
+    recomendacaoDrenagem: "Jardins de chuva em rotatórias e praças de transbordo.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 219.2, cy: 69.6
   },
   {
-    "id": 18,
-    "nome": "Tremembé",
-    "nomeCurto": "Tremembé",
-    "zona": "Zona Norte",
-    "zonaSigla": "ZN",
-    "risco": 40,
-    "arb": 65,
-    "vuln": 46,
-    "saude": 32
+    id: 18, nome: "Tremembé", nomeCurto: "Tremembé", zona: "Zona Norte", zonaSigla: "ZN",
+    risco: 40, arb: 65, vuln: 46, saude: 32, alagamento: 45, impermeab: 42,
+    baciaHidrografica: "Vertente da Serra da Cantareira",
+    alagamentoHistorico: "Escoamento rápido de montanha em direção aos distritos mais baixos.",
+    populacaoExposta: "Comunidades nas franjas do Parque Estadual da Cantareira",
+    drenagemStatus: "Adequada",
+    recomendacaoDrenagem: "Preservação da cobertura de mata atlântica para recarga de aquíferos e contenção hídrica natural.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 231.1, cy: 39.5
   },
   {
-    "id": 6,
-    "nome": "Itaquera",
-    "nomeCurto": "Itaquera",
-    "zona": "Zona Leste",
-    "zonaSigla": "ZL",
-    "risco": 65,
-    "arb": 28,
-    "vuln": 55,
-    "saude": 50
+    id: 6, nome: "Itaquera", nomeCurto: "Itaquera", zona: "Zona Leste", zonaSigla: "ZL",
+    risco: 65, arb: 28, vuln: 55, saude: 50, alagamento: 75, impermeab: 72,
+    baciaHidrografica: "Bacia do Rio Jacu-Pêssego / Aricanduva",
+    alagamentoHistorico: "Inundações na Radial Leste (trecho Itaquera) e entorno da Av. Jacu-Pêssego.",
+    populacaoExposta: "Eixo de mobilidade leste e vilas residenciais de várzea",
+    drenagemStatus: "Insuficiente",
+    recomendacaoDrenagem: "Parques lineares ao longo dos afluentes do Jacu e pavimentos permeáveis.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 294.1, cy: 99.8
   },
   {
-    "id": 2,
-    "nome": "Cidade Tiradentes",
-    "nomeCurto": "C. Tiradentes",
-    "zona": "Zona Leste",
-    "zonaSigla": "ZL",
-    "risco": 80,
-    "arb": 16,
-    "vuln": 74,
-    "saude": 68
+    id: 2, nome: "Cidade Tiradentes", nomeCurto: "C. Tiradentes", zona: "Zona Leste", zonaSigla: "ZL",
+    risco: 80, arb: 16, vuln: 74, saude: 68, alagamento: 55, impermeab: 68,
+    baciaHidrografica: "Bacia do Córrego Iguatemi / Aricanduva",
+    alagamentoHistorico: "Enxurradas torrenciais com acúmulo em fundos de vale residenciais e erosão de taludes.",
+    populacaoExposta: "Conjuntos habitacionais com drenagem superficial deficiente",
+    drenagemStatus: "Regular",
+    recomendacaoDrenagem: "Intervenção prioritária em microdrenagem integrada com reflorestamento de encostas.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 321.4, cy: 128.1
   },
   {
-    "id": 19,
-    "nome": "São Mateus",
-    "nomeCurto": "S. Mateus",
-    "zona": "Zona Leste",
-    "zonaSigla": "ZL",
-    "risco": 82,
-    "arb": 14,
-    "vuln": 76,
-    "saude": 70
+    id: 19, nome: "São Mateus", nomeCurto: "S. Mateus", zona: "Zona Leste", zonaSigla: "ZL",
+    risco: 82, arb: 14, vuln: 76, saude: 70, alagamento: 80, impermeab: 78,
+    baciaHidrografica: "Bacia do Rio Aricanduva",
+    alagamentoHistorico: "Extravasamento do Rio Aricanduva na altura da Av. Ragueb Chohfi. Histórico crítico CGE.",
+    populacaoExposta: "Milhares de moradores de bairros lindeiros e tráfego intermunicipal",
+    drenagemStatus: "Crítica",
+    recomendacaoDrenagem: "Implantação de bacia de detenção linear, ampliação de matas ciliares e jardins filtrantes.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 281.4, cy: 137.2
   },
   {
-    "id": 20,
-    "nome": "Guaianases",
-    "nomeCurto": "Guaianases",
-    "zona": "Zona Leste",
-    "zonaSigla": "ZL",
-    "risco": 76,
-    "arb": 19,
-    "vuln": 70,
-    "saude": 63
+    id: 20, nome: "Guaianases", nomeCurto: "Guaianases", zona: "Zona Leste", zonaSigla: "ZL",
+    risco: 76, arb: 19, vuln: 70, saude: 63, alagamento: 68, impermeab: 71,
+    baciaHidrografica: "Bacia do Córrego Guaratiba / Tietê",
+    alagamentoHistorico: "Inundação nas proximidades da estação CPTM e áreas centrais baixas.",
+    populacaoExposta: "Moradores em áreas adensadas sem calçamento permeável",
+    drenagemStatus: "Insuficiente",
+    recomendacaoDrenagem: "Valas de infiltração vegetal e bacias de contenção pluvial em áreas comunitárias.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 318.3, cy: 113.2
   },
   {
-    "id": 21,
-    "nome": "Penha",
-    "nomeCurto": "Penha",
-    "zona": "Zona Leste",
-    "zonaSigla": "ZL",
-    "risco": 58,
-    "arb": 30,
-    "vuln": 50,
-    "saude": 44
+    id: 21, nome: "Penha", nomeCurto: "Penha", zona: "Zona Leste", zonaSigla: "ZL",
+    risco: 58, arb: 30, vuln: 50, saude: 44, alagamento: 84, impermeab: 78,
+    baciaHidrografica: "Várzea do Rio Tietê / Aricanduva",
+    alagamentoHistorico: "Pontilhão do Aricanduva e Marginal Tietê com alagamentos intransitáveis em eventos de cheia.",
+    populacaoExposta: "Corredor estratégico metropolitano de transportes",
+    drenagemStatus: "Crítica",
+    recomendacaoDrenagem: "Parque linear alagável, reativação de áreas de amortecimento na foz do Aricanduva.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 261.8, cy: 93.9
   },
   {
-    "id": 22,
-    "nome": "Tatuapé",
-    "nomeCurto": "Tatuapé",
-    "zona": "Zona Leste",
-    "zonaSigla": "ZL",
-    "risco": 49,
-    "arb": 40,
-    "vuln": 32,
-    "saude": 27
+    id: 22, nome: "Tatuapé", nomeCurto: "Tatuapé", zona: "Zona Leste", zonaSigla: "ZL",
+    risco: 49, arb: 40, vuln: 32, saude: 27, alagamento: 68, impermeab: 81,
+    baciaHidrografica: "Bacia do Rio Tietê / Córrego Tatuapé",
+    alagamentoHistorico: "Alagamentos viários na Marginal Tietê e Av. Salim Farah Maluf.",
+    populacaoExposta: "Eixo comercial e de tráfego intenso",
+    drenagemStatus: "Regular",
+    recomendacaoDrenagem: "Jardins de chuva em canteiros largos da Salim Farah Maluf e arborização urbana.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 243.2, cy: 103.5
   },
   {
-    "id": 23,
-    "nome": "São Miguel Paulista",
-    "nomeCurto": "S. Miguel",
-    "zona": "Zona Leste",
-    "zonaSigla": "ZL",
-    "risco": 74,
-    "arb": 18,
-    "vuln": 69,
-    "saude": 62
+    id: 23, nome: "São Miguel Paulista", nomeCurto: "S. Miguel", zona: "Zona Leste", zonaSigla: "ZL",
+    risco: 74, arb: 18, vuln: 69, saude: 62, alagamento: 92, impermeab: 76,
+    baciaHidrografica: "Várzea do Rio Tietê / Jardim Pantanal",
+    alagamentoHistorico: "Histórico mais grave da cidade de inundações lentas e duradouras no Jardim Pantanal e Alagado.",
+    populacaoExposta: "Comunidades inteiras em cotas de várzea expostas a refluxo do Tietê",
+    drenagemStatus: "Crítica",
+    recomendacaoDrenagem: "Implantação de polders com bombas de sucção e restauração da vegetação alagável de várzea.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 300.2, cy: 82.3
   },
   {
-    "id": 5,
-    "nome": "Pinheiros",
-    "nomeCurto": "Pinheiros",
-    "zona": "Zona Oeste",
-    "zonaSigla": "ZO",
-    "risco": 42,
-    "arb": 56,
-    "vuln": 35,
-    "saude": 28
+    id: 5, nome: "Pinheiros", nomeCurto: "Pinheiros", zona: "Zona Oeste", zonaSigla: "ZO",
+    risco: 42, arb: 56, vuln: 35, saude: 28, alagamento: 62, impermeab: 78,
+    baciaHidrografica: "Bacia do Rio Pinheiros",
+    alagamentoHistorico: "Pontos de retenção na Marginal Pinheiros e Faria Lima em chuvas torrenciais.",
+    populacaoExposta: "Corredor corporativo e estações de trem/metrô",
+    drenagemStatus: "Regular",
+    recomendacaoDrenagem: "Jardins de chuva e incentivo à infiltração predial obrigatória.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 184.3, cy: 116.3
   },
   {
-    "id": 24,
-    "nome": "Butantã",
-    "nomeCurto": "Butantã",
-    "zona": "Zona Oeste",
-    "zonaSigla": "ZO",
-    "risco": 45,
-    "arb": 52,
-    "vuln": 38,
-    "saude": 30
+    id: 24, nome: "Butantã", nomeCurto: "Butantã", zona: "Zona Oeste", zonaSigla: "ZO",
+    risco: 45, arb: 52, vuln: 38, saude: 30, alagamento: 65, impermeab: 68,
+    baciaHidrografica: "Bacia do Córrego Pirajuçara / Pinheiros",
+    alagamentoHistorico: "Alagamento crônico na confluência do Pirajuçara com a Av. Eliseu de Almeida.",
+    populacaoExposta: "Linhas de ônibus, residências em fundo de vale e comércios da Eliseu de Almeida",
+    drenagemStatus: "Insuficiente",
+    recomendacaoDrenagem: "Piscinão do Pirajuçara com áreas verdes no entorno e calçadas drenantes.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 162.4, cy: 119.8
   },
   {
-    "id": 25,
-    "nome": "Lapa",
-    "nomeCurto": "Lapa",
-    "zona": "Zona Oeste",
-    "zonaSigla": "ZO",
-    "risco": 57,
-    "arb": 33,
-    "vuln": 46,
-    "saude": 40
+    id: 25, nome: "Lapa", nomeCurto: "Lapa", zona: "Zona Oeste", zonaSigla: "ZO",
+    risco: 57, arb: 33, vuln: 46, saude: 40, alagamento: 76, impermeab: 77,
+    baciaHidrografica: "Várzea do Rio Tietê / Bacia da Lapa de Baixo",
+    alagamentoHistorico: "Alagamentos críticos no túnel da Lapa e vias próximas à ferrovia.",
+    populacaoExposta: "Transeuntes, usuários de ônibus e ferrovia na Lapa de Baixo",
+    drenagemStatus: "Crítica",
+    recomendacaoDrenagem: "Modernização das galerias pluviais sob a via férrea e criação de praça alagável de detenção.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 173.3, cy: 95.2
   },
   {
-    "id": 26,
-    "nome": "Perdizes",
-    "nomeCurto": "Perdizes",
-    "zona": "Zona Oeste",
-    "zonaSigla": "ZO",
-    "risco": 50,
-    "arb": 42,
-    "vuln": 36,
-    "saude": 31
+    id: 26, nome: "Perdizes", nomeCurto: "Perdizes", zona: "Zona Oeste", zonaSigla: "ZO",
+    risco: 50, arb: 42, vuln: 36, saude: 31, alagamento: 60, impermeab: 76,
+    baciaHidrografica: "Bacia do Córrego Sumaré / Água Branca",
+    alagamentoHistorico: "Alagamentos rápidos na Av. Sumaré e Av. Pompeia em enxurradas intensas.",
+    populacaoExposta: "Corredores de trânsito e moradias em baixios",
+    drenagemStatus: "Regular",
+    recomendacaoDrenagem: "Jardins de chuva ao longo do canteiro da Av. Sumaré e parques de infiltração.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 186.5, cy: 102.4
   },
   {
-    "id": 27,
-    "nome": "Vila Leopoldina",
-    "nomeCurto": "V. Leopoldina",
-    "zona": "Zona Oeste",
-    "zonaSigla": "ZO",
-    "risco": 48,
-    "arb": 45,
-    "vuln": 39,
-    "saude": 33
+    id: 27, nome: "Vila Leopoldina", nomeCurto: "V. Leopoldina", zona: "Zona Oeste", zonaSigla: "ZO",
+    risco: 48, arb: 45, vuln: 39, saude: 33, alagamento: 75, impermeab: 82,
+    baciaHidrografica: "Confluência dos Rios Tietê e Pinheiros (CEAGESP)",
+    alagamentoHistorico: "Histórico de inundações na área da CEAGESP e Marginal Pinheiros com refluxo fluvial.",
+    populacaoExposta: "Maior entreposto de alimentos da América Latina e caminhoneiros",
+    drenagemStatus: "Insuficiente",
+    recomendacaoDrenagem: "Implantação de polders locais, pavimentos drenantes nas docas e cortinas verdes ripárias.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 162.7, cy: 98.3
   },
   {
-    "id": 3,
-    "nome": "Capão Redondo",
-    "nomeCurto": "Capão Red.",
-    "zona": "Zona Sul",
-    "zonaSigla": "ZS",
-    "risco": 73,
-    "arb": 21,
-    "vuln": 68,
-    "saude": 59
+    id: 3, nome: "Capão Redondo", nomeCurto: "Capão Red.", zona: "Zona Sul", zonaSigla: "ZS",
+    risco: 73, arb: 21, vuln: 68, saude: 59, alagamento: 74, impermeab: 75,
+    baciaHidrografica: "Bacia do Córrego Mooca / Represa Guarapiranga",
+    alagamentoHistorico: "Enxurradas em vias sem pavimentação adequada e retenção em núcleos do Valo Velho.",
+    populacaoExposta: "Comunidades populosas com infraestrutura de drenagem precária",
+    drenagemStatus: "Insuficiente",
+    recomendacaoDrenagem: "Pavimentação sustentável permeável em vielas e contenção vegetal de encostas.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 138.5, cy: 171.6
   },
   {
-    "id": 28,
-    "nome": "Jardim Ângela",
-    "nomeCurto": "Jd. Ângela",
-    "zona": "Zona Sul",
-    "zonaSigla": "ZS",
-    "risco": 85,
-    "arb": 15,
-    "vuln": 80,
-    "saude": 74
+    id: 28, nome: "Jardim Ângela", nomeCurto: "Jd. Ângela", zona: "Zona Sul", zonaSigla: "ZS",
+    risco: 85, arb: 15, vuln: 80, saude: 74, alagamento: 78, impermeab: 72,
+    baciaHidrografica: "Bacia Hidrográfica da Represa Guarapiranga",
+    alagamentoHistorico: "Erosão de margens e enchentes rápidas em afluentes da Represa Guarapiranga.",
+    populacaoExposta: "População de alta vulnerabilidade social em áreas de manancial",
+    drenagemStatus: "Crítica",
+    recomendacaoDrenagem: "Recuperação florestal das faixas de preservação permanente e descanalização de córregos.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 146.9, cy: 192.7
   },
   {
-    "id": 7,
-    "nome": "Grajaú",
-    "nomeCurto": "Grajaú",
-    "zona": "Zona Sul",
-    "zonaSigla": "ZS",
-    "risco": 58,
-    "arb": 32,
-    "vuln": 48,
-    "saude": 40
+    id: 7, nome: "Grajaú", nomeCurto: "Grajaú", zona: "Zona Sul", zonaSigla: "ZS",
+    risco: 58, arb: 32, vuln: 48, saude: 40, alagamento: 68, impermeab: 60,
+    baciaHidrografica: "Bacia Hidrográfica da Represa Billings",
+    alagamentoHistorico: "Ocupação irregular em margens de braços da Billings com refluxo nas cheias da represa.",
+    populacaoExposta: "Milhares de famílias residentes em áreas de cota alagável",
+    drenagemStatus: "Insuficiente",
+    recomendacaoDrenagem: "Cinturão verde de proteção aos mananciais e implantação de parques fluviais filtrantes.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 192.2, cy: 230
   },
   {
-    "id": 8,
-    "nome": "Parelheiros",
-    "nomeCurto": "Parelheiros",
-    "zona": "Extremo Sul",
-    "zonaSigla": "Ext. Sul",
-    "risco": 35,
-    "arb": 62,
-    "vuln": 40,
-    "saude": 25,
-    "dadosCompletos": false,
-    "fonte": "SVMA / Malha de Sensores Rurais em Expansão",
-    "dataRef": "Sob levantamento ativo",
-    "justificativa": "Área de proteção ambiental e mananciais. A ausência temporária de telemetria completa não deve ser interpretada como baixa vulnerabilidade."
+    id: 8, nome: "Parelheiros", nomeCurto: "Parelheiros", zona: "Extremo Sul", zonaSigla: "Ext. Sul",
+    risco: 35, arb: 62, vuln: 40, saude: 25, alagamento: 40, impermeab: 24,
+    baciaHidrografica: "APA Capivari-Monos / Mananciais Billings-Guarapiranga",
+    alagamentoHistorico: "Alagamentos naturais de várzea florestal. Baixa impermeabilização do solo.",
+    populacaoExposta: "Comunidades rurais e aldeias indígenas sob monitoramento",
+    drenagemStatus: "Adequada",
+    recomendacaoDrenagem: "Conservação estrita da floresta nativa para segurança hídrica da metrópole.",
+    dadosCompletos: false,
+    fonte: "Malha Cartográfica Oficial (GeoSampa) / Telemetria em Expansão",
+    dataRef: "Sob levantamento ativo",
+    justificativa: "Área de proteção aos mananciais. Telemetria térmica e de vazão em expansão metodológica.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 160.9, cy: 243
   },
   {
-    "id": 29,
-    "nome": "Santo Amaro",
-    "nomeCurto": "Santo Amaro",
-    "zona": "Zona Sul",
-    "zonaSigla": "ZS",
-    "risco": 52,
-    "arb": 38,
-    "vuln": 43,
-    "saude": 37
+    id: 29, nome: "Santo Amaro", nomeCurto: "Santo Amaro", zona: "Zona Sul", zonaSigla: "ZS",
+    risco: 52, arb: 38, vuln: 43, saude: 37, alagamento: 76, impermeab: 79,
+    baciaHidrografica: "Bacia do Rio Pinheiros / Córrego Zavuvus",
+    alagamentoHistorico: "Pontos críticos de inundação no Largo 13 de Maio e confluência do Zavuvus.",
+    populacaoExposta: "Polo de compras popular com mais de 200.000 transeuntes diários",
+    drenagemStatus: "Crítica",
+    recomendacaoDrenagem: "Ampliação de galerias pluviais no Largo 13 e jardins de chuva em praças históricas.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 177.5, cy: 157.3
   },
   {
-    "id": 30,
-    "nome": "Vila Mariana",
-    "nomeCurto": "Vila Mariana",
-    "zona": "Zona Sul",
-    "zonaSigla": "ZS",
-    "risco": 46,
-    "arb": 50,
-    "vuln": 33,
-    "saude": 29
+    id: 30, nome: "Vila Mariana", nomeCurto: "Vila Mariana", zona: "Zona Sul", zonaSigla: "ZS",
+    risco: 46, arb: 50, vuln: 33, saude: 29, alagamento: 50, impermeab: 74,
+    baciaHidrografica: "Bacia do Rio Ipiranga / Tamanduateí",
+    alagamentoHistorico: "Alagamentos isolados na Av. 23 de Maio (altura do Viaduto Santa Generosa).",
+    populacaoExposta: "Corredor viário de acesso ao aeroporto e universidades",
+    drenagemStatus: "Regular",
+    recomendacaoDrenagem: "Canteiros permeáveis e retenção nas encostas voltadas ao Parque Ibirapuera.",
+    tipo: "distrito", tipoRotulo: "Distrito Administrativo", cx: 208.3, cy: 126.5
+  },
+
+  // ════════ NÍVEL 2: BAIRROS OU SUB-REGIÕES ════════
+  {
+    id: 101, nome: "Heliópolis", nomeCurto: "Heliópolis", zona: "Zona Sul", zonaSigla: "ZS",
+    risco: 88, arb: 11, vuln: 89, saude: 82, alagamento: 76, impermeab: 89,
+    baciaHidrografica: "Bacia do Córrego dos Meninos / Tamanduateí",
+    alagamentoHistorico: "Sobrecarga crônica de galerias pluviais em vielas e confluências baixas da comunidade.",
+    populacaoExposta: "Mais de 28.000 moradores em áreas de alta vulnerabilidade",
+    drenagemStatus: "Crítica",
+    recomendacaoDrenagem: "Microbacias de detenção, pavimentação com blocos drenantes e desobstrução de canaletas.",
+    tipo: "sub-regiao", tipoRotulo: "Bairro / Sub-região", parentDistritoId: 29, parentDistrito: "Sacomã / Ipiranga",
+    cx: 228.0, cy: 146.0, fonte: "GeoSampa / Cadastro de Assentamentos Precários (SEHAB)", dataRef: "Julho/2025"
+  },
+  {
+    id: 102, nome: "Paraisópolis", nomeCurto: "Paraisópolis", zona: "Zona Oeste", zonaSigla: "ZO",
+    risco: 86, arb: 14, vuln: 87, saude: 80, alagamento: 78, impermeab: 86,
+    baciaHidrografica: "Bacia do Córrego Antonico",
+    alagamentoHistorico: "Enxurradas rápidas descendo encostas íngremes e represamento em fundos de vale com moradias precárias.",
+    populacaoExposta: "Aproximadamente 22.000 moradores em áreas de cota crítica",
+    drenagemStatus: "Crítica",
+    recomendacaoDrenagem: "Canalização sustentável do Córrego Antonico com degraus hidráulicos de dissipação e parque linear.",
+    tipo: "sub-regiao", tipoRotulo: "Bairro / Sub-região", parentDistritoId: 5, parentDistrito: "Vila Andrade / Morumbi",
+    cx: 168.0, cy: 145.0, fonte: "GeoSampa / SEHAB / Defesa Civil", dataRef: "Julho/2025"
+  },
+  {
+    id: 103, nome: "Jardim Pantanal", nomeCurto: "Jd. Pantanal", zona: "Zona Leste", zonaSigla: "ZL",
+    risco: 76, arb: 15, vuln: 91, saude: 84, alagamento: 96, impermeab: 72,
+    baciaHidrografica: "Várzea do Rio Tietê (Baixo Tietê)",
+    alagamentoHistorico: "Ponto de maior vulnerabilidade a inundações prolongadas em SP. Lençol freático aflorado e refluxo do rio.",
+    populacaoExposta: "Mais de 15.000 moradores e 3 unidades escolares de educação infantil",
+    drenagemStatus: "Crítica",
+    recomendacaoDrenagem: "Sistema de contenção com polders, estações automáticas de bombeamento e recuperação de áreas úmidas ripárias.",
+    tipo: "sub-regiao", tipoRotulo: "Bairro / Sub-região", parentDistritoId: 23, parentDistrito: "São Miguel Paulista",
+    cx: 302.0, cy: 75.0, fonte: "GeoSampa / CGE / SIURB SP", dataRef: "Julho/2025"
+  },
+  {
+    id: 104, nome: "Campos Elíseos", nomeCurto: "C. Elíseos", zona: "Centro", zonaSigla: "Centro",
+    risco: 70, arb: 14, vuln: 72, saude: 65, alagamento: 68, impermeab: 92,
+    baciaHidrografica: "Bacia do Rio Tamanduateí",
+    alagamentoHistorico: "Alagamento viário em cruzamentos da Av. Rio Branco e Alameda Nothmann.",
+    populacaoExposta: "Comunidades vulneráveis em moradias coletivas e pedestres",
+    drenagemStatus: "Insuficiente",
+    recomendacaoDrenagem: "Jardins de chuva nos leitos carroçáveis desativados e desobstrução de grelhas pluviais.",
+    tipo: "sub-regiao", tipoRotulo: "Bairro / Sub-região", parentDistritoId: 13, parentDistrito: "Santa Cecília",
+    cx: 201.0, cy: 101.0, fonte: "GeoSampa / Histórico CGE", dataRef: "Julho/2025"
+  },
+  {
+    id: 105, nome: "Morro Grande", nomeCurto: "Morro Grande", zona: "Zona Norte", zonaSigla: "ZN",
+    risco: 78, arb: 18, vuln: 75, saude: 68, alagamento: 62, impermeab: 78,
+    baciaHidrografica: "Bacia do Córrego da Freguesia",
+    alagamentoHistorico: "Escoamento violento de águas pluviais em declive com carreamento de resíduos para bueiros.",
+    populacaoExposta: "9.500 moradores em áreas de encostas",
+    drenagemStatus: "Regular",
+    recomendacaoDrenagem: "Valas de infiltração vegetal e reflorestamento de cabeceiras de drenagem com espécies nativas.",
+    tipo: "sub-regiao", tipoRotulo: "Bairro / Sub-região", parentDistritoId: 1, parentDistrito: "Brasilândia",
+    cx: 178.0, cy: 62.0, fonte: "GeoSampa / Defesa Civil", dataRef: "Julho/2025"
+  },
+  {
+    id: 106, nome: "Vila Itaquera Baixa", nomeCurto: "Itaquera Bx.", zona: "Zona Leste", zonaSigla: "ZL",
+    risco: 72, arb: 20, vuln: 66, saude: 58, alagamento: 78, impermeab: 82,
+    baciaHidrografica: "Bacia do Rio Jacu-Pêssego",
+    alagamentoHistorico: "Transbordamento de braços do córrego Jacu com bloqueio de vias secundárias.",
+    populacaoExposta: "8.200 moradores e acesso ao polo intermodal de Itaquera",
+    drenagemStatus: "Insuficiente",
+    recomendacaoDrenagem: "Biovaletas de retenção ao longo das calçadas e ampliação de bacias de detenção.",
+    tipo: "sub-regiao", tipoRotulo: "Bairro / Sub-região", parentDistritoId: 6, parentDistrito: "Itaquera",
+    cx: 290.0, cy: 106.0, fonte: "GeoSampa / CGE", dataRef: "Julho/2025"
+  },
+
+  // ════════ NÍVEL 3: ÁREAS CRÍTICAS OU HOTSPOTS ════════
+  {
+    id: 201, nome: "Várzea do Tietê / Pontilhão Aricanduva", nomeCurto: "Várzea Aricanduva", zona: "Zona Leste", zonaSigla: "ZL",
+    risco: 75, arb: 18, vuln: 68, saude: 60, alagamento: 95, impermeab: 91,
+    baciaHidrografica: "Confluência Aricanduva - Rio Tietê",
+    alagamentoHistorico: "Ponto crítico CGE número 1 da Zona Leste. Interdição total da pista expressa em cheias médias e fortes.",
+    populacaoExposta: "Corredor metropolitano por onde circulam mais de 120.000 veículos e linhas de ônibus diárias",
+    drenagemStatus: "Crítica",
+    recomendacaoDrenagem: "Parque linear alagável, leito de inundação controlado e proteção de margens com mata ciliar densa.",
+    tipo: "area-critica", tipoRotulo: "Área Crítica / Hotspot", parentDistritoId: 21, parentDistrito: "Penha / Tatuapé",
+    cx: 258.0, cy: 91.0, fonte: "CGE São Paulo / CET / DAEE", dataRef: "Julho/2025"
+  },
+  {
+    id: 202, nome: "Hotspot Vale do Anhangabaú / 25 de Março", nomeCurto: "Anhangabaú / 25 Março", zona: "Centro", zonaSigla: "Centro",
+    risco: 90, arb: 8, vuln: 64, saude: 70, alagamento: 86, impermeab: 96,
+    baciaHidrografica: "Galeria Subterrânea do Córrego Anhangabaú",
+    alagamentoHistorico: "Gargalo hidrológico central somado a calor extremo (+4,8°C de anomalia térmica).",
+    populacaoExposta: "Mais de 150.000 pedestres em horário comercial e centenas de estabelecimentos térreos",
+    drenagemStatus: "Insuficiente",
+    recomendacaoDrenagem: "Tetos verdes, microrreservatórios prediais de amortecimento e jardins de chuva arborizados.",
+    tipo: "area-critica", tipoRotulo: "Área Crítica / Hotspot", parentDistritoId: 4, parentDistrito: "Sé / República",
+    cx: 211.0, cy: 105.0, fonte: "CGE / FAU-USP Ilhas de Calor / SIURB", dataRef: "Julho/2025"
+  },
+  {
+    id: 203, nome: "Trecho Crítico Córrego Zavuvus", nomeCurto: "Trecho Zavuvus", zona: "Zona Sul", zonaSigla: "ZS",
+    risco: 68, arb: 22, vuln: 65, saude: 58, alagamento: 90, impermeab: 87,
+    baciaHidrografica: "Bacia do Córrego Zavuvus (Jurubatuba)",
+    alagamentoHistorico: "Transbordamento frequente com veículos submersos na Av. Interlagos e Av. Yervant Kissajikian.",
+    populacaoExposta: "Moradores de habitações ribeirinhas e tráfego de ligação sul",
+    drenagemStatus: "Crítica",
+    recomendacaoDrenagem: "Piscinão do Zavuvus integrado a parque urbano permeável e reflorestamento de mata ciliar.",
+    tipo: "area-critica", tipoRotulo: "Área Crítica / Hotspot", parentDistritoId: 29, parentDistrito: "Santo Amaro / Cidade Ademar",
+    cx: 175.0, cy: 165.0, fonte: "CGE / Defesa Civil SP", dataRef: "Julho/2025"
+  },
+  {
+    id: 204, nome: "Encosta Jardim Damasceno", nomeCurto: "Enc. Damasceno", zona: "Zona Norte", zonaSigla: "ZN",
+    risco: 88, arb: 10, vuln: 86, saude: 80, alagamento: 65, impermeab: 74,
+    baciaHidrografica: "Sub-bacia Cabuçu de Cima",
+    alagamentoHistorico: "Risco geológico de deslizamento deflagrado por enxurradas superficiais não canalizadas.",
+    populacaoExposta: "7.800 moradores em áreas de encosta monitoradas pela Defesa Civil",
+    drenagemStatus: "Crítica",
+    recomendacaoDrenagem: "Bioengenharia de contenção, biomantas vegetadas e reflorestamento de encostas.",
+    tipo: "area-critica", tipoRotulo: "Área Crítica / Hotspot", parentDistritoId: 1, parentDistrito: "Brasilândia",
+    cx: 173.0, cy: 54.0, fonte: "IPT / Defesa Civil / GeoSampa", dataRef: "Julho/2025"
+  },
+  {
+    id: 205, nome: "Eixo Berrini / Chucri Zaidan", nomeCurto: "Eixo Berrini", zona: "Zona Oeste", zonaSigla: "ZO",
+    risco: 76, arb: 22, vuln: 32, saude: 34, alagamento: 72, impermeab: 93,
+    baciaHidrografica: "Bacia do Rio Pinheiros / Córrego Água Espraiada",
+    alagamentoHistorico: "Efeito canhão urbano térmico e pontos de retenção de água em passagens subterrâneas.",
+    populacaoExposta: "Corredor corporativo e linhas de ônibus e trem metropolitano",
+    drenagemStatus: "Regular",
+    recomendacaoDrenagem: "Calçadas verdes com leitos de infiltração profunda e incentivo a fachadas e coberturas verdes.",
+    tipo: "area-critica", tipoRotulo: "Área Crítica / Hotspot", parentDistritoId: 5, parentDistrito: "Pinheiros / Itaim Bibi",
+    cx: 187.0, cy: 122.0, fonte: "GeoSampa / Dados Meteorológicos IAG-USP", dataRef: "Julho/2025"
+  },
+  {
+    id: 206, nome: "Ponto Crítico Baixada do Glicério", nomeCurto: "Baixada Glicério", zona: "Centro", zonaSigla: "Centro",
+    risco: 78, arb: 12, vuln: 84, saude: 75, alagamento: 88, impermeab: 90,
+    baciaHidrografica: "Bacia do Rio Tamanduateí",
+    alagamentoHistorico: "Ponto de cota mais baixa do centro histórico com alagamentos rápidos e acúmulo de lama sob viadutos.",
+    populacaoExposta: "População em extrema vulnerabilidade social e habitações precárias",
+    drenagemStatus: "Crítica",
+    recomendacaoDrenagem: "Estação elevatória de drenagem, bacias de infiltração nos baixios e sombreamento arbóreo perimetral.",
+    tipo: "area-critica", tipoRotulo: "Área Crítica / Hotspot", parentDistritoId: 12, parentDistrito: "Liberdade / Sé",
+    cx: 211.5, cy: 114.0, fonte: "CGE / Defesa Civil / SMADS", dataRef: "Julho/2025"
   }
 ];
 
-// Garantir metadados e integridade em todos os distritos
+
+// Garantir metadados e integridade em todos os territórios (3 níveis)
 REGIOES.forEach(function(r) {
   if (r.dadosCompletos === undefined) r.dadosCompletos = true;
-  if (!r.fonte) r.fonte = "GeoSampa / SVMA (2025)";
+  if (!r.tipo) r.tipo = "distrito";
+  if (!r.tipoRotulo) {
+    if (r.tipo === "sub-regiao") r.tipoRotulo = "Bairro / Sub-região";
+    else if (r.tipo === "area-critica") r.tipoRotulo = "Área Crítica / Hotspot";
+    else r.tipoRotulo = "Distrito Administrativo";
+  }
+  if (!r.fonte) r.fonte = "Base Cartográfica Oficial (GeoSampa) / CGE SP / Indicadores Simulados";
   if (!r.dataRef) r.dataRef = "Julho/2025";
+  if (r.alagamento === undefined) r.alagamento = 50;
+  if (r.impermeab === undefined) r.impermeab = 75;
 });
 
 /**
@@ -395,6 +510,31 @@ var CORES = {
   "Baixa":            { hex: "#2e7d32", cls: "b-baixa",         light: "#daf3e2" },
   "Sob levantamento": { hex: "#64748b", cls: "b-insuficiente", light: "#f1f5f9" }
 };
+
+var CORES_ALAGAMENTO = {
+  "Muito alta":       { hex: "#1e3a8a", cls: "b-alag-critica",  light: "#e0f2fe" },
+  "Alta":             { hex: "#0284c7", cls: "b-alag-alta",     light: "#f0f9ff" },
+  "Média":            { hex: "#38bdf8", cls: "b-alag-media",    light: "#f0fdf4" },
+  "Baixa":            { hex: "#7dd3fc", cls: "b-alag-baixa",    light: "#f8fafc" },
+  "Sob levantamento": { hex: "#64748b", cls: "b-insuficiente", light: "#f1f5f9" }
+};
+
+function nivelAlagamento(score, r) {
+  if (r && r.dadosCompletos === false) return "Sob levantamento";
+  if (score === null || score === undefined) return "Sob levantamento";
+  if (score >= 80) return "Muito alta";
+  if (score >= 65) return "Alta";
+  if (score >= 45) return "Média";
+  return "Baixa";
+}
+
+function corAlagamento(val, r) {
+  if (r && r.dadosCompletos === false) return "#64748b";
+  if (val >= 80) return "#1e3a8a"; // Muito alto / Crítico
+  if (val >= 65) return "#0284c7"; // Alto
+  if (val >= 45) return "#38bdf8"; // Médio
+  return "#7dd3fc"; // Baixo
+}
 
 function nivelPrioridade(p, r) {
   if (r && r.dadosCompletos === false) return "Sob levantamento";
@@ -438,31 +578,33 @@ function renderKPIs() {
   var sec = document.getElementById("kpis");
   if (!sec) return;
 
-  var altaPrioridade = dados.filter(function(d) { return d.prioridade >= 65; }).length;
-  var altaVuln = dados.filter(function(d) { return d.vuln >= 60; }).length;
+  var totalTerritorios = dados.length;
+  var altaPrioridade = dados.filter(function(d) { return d.prioridade !== null && d.prioridade >= 65; }).length;
+  var altaVuln = dados.filter(function(d) { return d.vuln !== null && d.vuln >= 60; }).length;
+  var mediaArb = Math.round(dados.reduce(function(acc, d) { return acc + (d.arb || 0); }, 0) / totalTerritorios);
 
   var kpis = [
     {
       icone: "🌡️", iconeBg: "#fde1e1",
-      titulo: "Distritos em alta prioridade (SP)",
+      titulo: "Territórios em alta prioridade (SP)",
       valor: String(altaPrioridade), unidade: "",
-      sub: "de 30 distritos monitorados (" + dados.length + " simulados)",
+      sub: "de 42 territórios monitorados (30 distritos e 12 áreas críticas)",
       tendencia: "↑ 20%", isAlerta: true,
-      tendLabel: "em relação ao período anterior"
+      tendLabel: "em relação ao período anterior (simulado)"
     },
     {
       icone: "🌳", iconeBg: "#d9f1df",
       titulo: "Cobertura arbórea média (SP)",
-      valor: "22", unidade: "%",
-      sub: "nas áreas urbanas simuladas",
+      valor: String(mediaArb), unidade: "%",
+      sub: "nas áreas urbanas simuladas do piloto",
       tendencia: "↑ 5%", isAlerta: false,
       tendLabel: "em relação ao último levantamento"
     },
     {
       icone: "👥", iconeBg: "#fde7d0",
-      titulo: "Distritos com alta vulnerabilidade",
+      titulo: "Territórios com alta vulnerabilidade",
       valor: String(altaVuln), unidade: "",
-      sub: "distritos críticos de calor e renda (simulado)",
+      sub: "territórios críticos em vulnerabilidade social (simulado)",
       tendencia: "↑ 33%", isAlerta: true,
       tendLabel: "em relação ao período anterior"
     },
@@ -470,7 +612,7 @@ function renderKPIs() {
       icone: "💚", iconeBg: "#d9f1df",
       titulo: "Indicadores de saúde (SP)",
       valor: "312", unidade: "",
-      sub: "atendimentos relacionados ao calor (fictício)",
+      sub: "atendimentos simulados por estresse térmico (protótipo)",
       tendencia: "↑ 102,5%", isAlerta: true,
       tendLabel: "em relação a 2022 (referência)"
     },
@@ -568,12 +710,18 @@ function obterCorDistrito(reg) {
   if (estado.camadaAtiva === "risco") return corRisco(reg.risco, reg);
   if (estado.camadaAtiva === "arb")   return corArb(reg.arb, reg);
   if (estado.camadaAtiva === "vuln")  return corVuln(reg.vuln, reg);
+  if (estado.camadaAtiva === "alagamento") return corAlagamento(reg.alagamento, reg);
   var nivel = nivelPrioridade(reg.prioridade, reg);
   return (CORES[nivel] || CORES["Baixa"]).hex;
 }
 
-function filtrarEOrdenarDados() {
+function filtrarEOrdenarDados(incluirTodosNiveis) {
   var lista = dados.slice();
+
+  // Para tabela e gráfico comparativo, exibimos distritos administrativos
+  if (!incluirTodosNiveis) {
+    lista = lista.filter(function(r) { return r.tipo === "distrito"; });
+  }
 
   // Filtro de macrozona
   if (estado.zonaAtiva && estado.zonaAtiva !== "todas") {
@@ -598,6 +746,8 @@ function filtrarEOrdenarDados() {
     lista = lista.filter(function(r) {
       return r.nome.toLowerCase().indexOf(t) !== -1 ||
              r.zona.toLowerCase().indexOf(t) !== -1 ||
+             (r.parentDistrito && r.parentDistrito.toLowerCase().indexOf(t) !== -1) ||
+             (r.baciaHidrografica && r.baciaHidrografica.toLowerCase().indexOf(t) !== -1) ||
              r.zonaSigla.toLowerCase().indexOf(t) !== -1;
     });
   }
@@ -629,6 +779,78 @@ function filtrarEOrdenarDados() {
       break;
     case "vuln-desc":
       lista.sort(function(a, b) { return b.vuln - a.vuln; });
+      break;
+    case "alagamento-desc":
+      lista.sort(function(a, b) {
+        var vA = (a.alagamento !== undefined && a.alagamento !== null) ? a.alagamento : -1;
+        var vB = (b.alagamento !== undefined && b.alagamento !== null) ? b.alagamento : -1;
+        return vB - vA;
+      });
+      break;
+    default:
+      lista.sort(function(a, b) {
+        if (a.prioridade === null) return 1;
+        if (b.prioridade === null) return -1;
+        return b.prioridade - a.prioridade;
+      });
+  }
+
+  return lista;
+}
+
+function filtrarTerritoriosExplorador() {
+  var lista = dados.slice();
+
+  // Filtro de nível geográfico
+  if (estado.filtroNivelTerritorial && estado.filtroNivelTerritorial !== "todos") {
+    lista = lista.filter(function(r) { return r.tipo === estado.filtroNivelTerritorial; });
+  }
+
+  // Filtro de macrozona
+  if (estado.zonaAtiva && estado.zonaAtiva !== "todas") {
+    lista = lista.filter(function(r) {
+      if (estado.zonaAtiva === "Zona Sul") {
+        return r.zona === "Zona Sul" || r.zona === "Extremo Sul";
+      }
+      return r.zona === estado.zonaAtiva;
+    });
+  }
+
+  // Busca textual interna do explorador
+  var q = (estado.buscaExplorador || estado.termoBusca || "").toLowerCase().trim();
+  if (q) {
+    lista = lista.filter(function(r) {
+      return r.nome.toLowerCase().indexOf(q) !== -1 ||
+             r.zona.toLowerCase().indexOf(q) !== -1 ||
+             (r.parentDistrito && r.parentDistrito.toLowerCase().indexOf(q) !== -1) ||
+             (r.baciaHidrografica && r.baciaHidrografica.toLowerCase().indexOf(q) !== -1) ||
+             r.tipoRotulo.toLowerCase().indexOf(q) !== -1;
+    });
+  }
+
+  // Ordenação
+  switch (estado.ordemExplorador) {
+    case "prio-desc":
+      lista.sort(function(a, b) {
+        if (a.prioridade === null) return 1;
+        if (b.prioridade === null) return -1;
+        return b.prioridade - a.prioridade;
+      });
+      break;
+    case "alagamento-desc":
+      lista.sort(function(a, b) { return (b.alagamento || 0) - (a.alagamento || 0); });
+      break;
+    case "risco-desc":
+      lista.sort(function(a, b) { return b.risco - a.risco; });
+      break;
+    case "arb-asc":
+      lista.sort(function(a, b) { return a.arb - b.arb; });
+      break;
+    case "vuln-desc":
+      lista.sort(function(a, b) { return b.vuln - a.vuln; });
+      break;
+    case "nome-asc":
+      lista.sort(function(a, b) { return a.nome.localeCompare(b.nome, "pt-BR"); });
       break;
     default:
       lista.sort(function(a, b) {
@@ -681,7 +903,9 @@ function esconderTooltip() {
 
 function destacarDistrito(id, doMap) {
   var poly = document.getElementById("map-poly-" + id);
-  var pin  = document.getElementById("map-pin-" + id);
+  var pin  = document.getElementById("map-pin-" + id) ||
+             document.getElementById("map-sub-" + id) ||
+             document.getElementById("map-crit-" + id);
   if (poly) poly.classList.add("active");
   if (pin)  pin.classList.add("active");
 
@@ -695,14 +919,16 @@ function destacarDistrito(id, doMap) {
 function limparDestaque(id) {
   if (id) {
     var poly = document.getElementById("map-poly-" + id);
-    var pin  = document.getElementById("map-pin-" + id);
+    var pin  = document.getElementById("map-pin-" + id) ||
+               document.getElementById("map-sub-" + id) ||
+               document.getElementById("map-crit-" + id);
     if (poly && id !== estado.distritoSelecionadoId) poly.classList.remove("active");
     if (pin && id !== estado.distritoSelecionadoId)  pin.classList.remove("active");
     var tr = document.querySelector('#tabela tr[data-id="' + id + '"]');
     if (tr) tr.classList.remove("tr-highlight");
   } else {
     document.querySelectorAll(".map-distrito, .map-pin").forEach(function(el) {
-      var elId = parseInt(el.id.replace(/^map-(poly|pin)-/, ""), 10);
+      var elId = parseInt(el.id.replace(/^map-(poly|pin|sub|crit)-/, ""), 10);
       if (elId !== estado.distritoSelecionadoId) el.classList.remove("active");
     });
     document.querySelectorAll("#tabela tr").forEach(function(row) {
@@ -725,16 +951,22 @@ function desmarcarDistrito() {
     g.classList.remove("graf-group-active");
   });
 
+  var svg = document.getElementById("mapa");
+  if (svg) {
+    var vb = ZONE_VIEWBOXES[estado.zonaAtiva] || "0 0 460 320";
+    svg.setAttribute("viewBox", vb);
+  }
+
   esconderTooltip();
   renderPainelDetalhes();
 }
 
-function selecionarDistrito(id, rolarTabela) {
+function selecionarDistrito(id, rolarTabela, centralizarMapa) {
   estado.distritoSelecionadoId = id;
 
   // Atualiza classes no mapa
   document.querySelectorAll(".map-distrito, .map-pin").forEach(function(el) {
-    var elId = parseInt(el.id.replace(/^map-(poly|pin)-/, ""), 10);
+    var elId = parseInt(el.id.replace(/^map-(poly|pin|sub|crit)-/, ""), 10);
     if (elId === id) {
       el.classList.add("selected", "active");
     } else {
@@ -764,6 +996,17 @@ function selecionarDistrito(id, rolarTabela) {
   });
 
   var reg = dados.find(function(d) { return d.id === id; });
+
+  // Centraliza a visualização no mapa quando solicitado a partir da listagem
+  if (centralizarMapa && reg && reg.cx && reg.cy) {
+    var svg = document.getElementById("mapa");
+    if (svg) {
+      var boxW = 200, boxH = 140;
+      var minX = Math.max(0, Math.min(460 - boxW, reg.cx - boxW / 2));
+      var minY = Math.max(0, Math.min(320 - boxH, reg.cy - boxH / 2));
+      svg.setAttribute("viewBox", minX.toFixed(1) + " " + minY.toFixed(1) + " " + boxW + " " + boxH);
+    }
+  }
 
   // Sincroniza o gráfico: se o distrito selecionado não fizer parte do filtro atual do gráfico, ajusta para exibi-lo
   if (reg) {
@@ -858,6 +1101,14 @@ function renderLegendaMapa() {
       '<li><span class="dot" style="background:#ea580c"></span>Alta (55–69)</li>' +
       '<li><span class="dot" style="background:#f59e0b"></span>Média (40–54)</li>' +
       '<li><span class="dot" style="background:#10b981"></span>Baixa (&lt;40)</li>' +
+      '<li><span class="dot" style="background:#64748b"></span>Sob levantamento</li>';
+  } else if (estado.camadaAtiva === "alagamento") {
+    if (tit) tit.textContent = "Susceptibilidade a alagamento & cheias";
+    leg.innerHTML =
+      '<li><span class="dot" style="background:#1e3a8a"></span>Crítica (≥80)</li>' +
+      '<li><span class="dot" style="background:#0284c7"></span>Alta (65–79)</li>' +
+      '<li><span class="dot" style="background:#38bdf8"></span>Média (45–64)</li>' +
+      '<li><span class="dot" style="background:#7dd3fc"></span>Baixa (&lt;45)</li>' +
       '<li><span class="dot" style="background:#64748b"></span>Sob levantamento</li>';
   } else {
     if (tit) tit.textContent = "Nível de prioridade";
@@ -1065,6 +1316,90 @@ function renderMapa() {
   });
   svg.appendChild(gPins);
 
+  /* 4b. Camada de Sub-regiões e Bairros (Nível 2) */
+  var gSub = svgEl("g", { id: "map-subregioes-layer" });
+  dados.filter(function(r) { return r.tipo === "sub-regiao"; }).forEach(function(sub) {
+    var isAtivoNaBusca = idsFiltrados[sub.id] !== false;
+    var isSel = (estado.distritoSelecionadoId === sub.id);
+    var cor = obterCorDistrito(sub);
+
+    var g = svgEl("g", {
+      class: "map-pin-subregiao map-pin" + (isSel ? " selected active" : "") + (isAtivoNaBusca ? "" : " dimmed"),
+      id: "map-sub-" + sub.id,
+      transform: "translate(" + sub.cx + "," + sub.cy + ")",
+      tabindex: "0",
+      role: "button",
+      "aria-label": "Bairro / Sub-região: " + sub.nome + " (" + sub.zona + ")"
+    });
+
+    var cHalo = svgEl("circle", { cx: "0", cy: "0", r: isSel ? "6.0" : "4.8", fill: cor, "fill-opacity": "0.35" });
+    var cDot = svgEl("circle", { cx: "0", cy: "0", r: "2.8", fill: cor, stroke: "#ffffff", "stroke-width": "1.2" });
+    g.appendChild(cHalo);
+    g.appendChild(cDot);
+
+    g.addEventListener("mouseenter", function() { destacarDistrito(sub.id, true); });
+    g.addEventListener("mouseleave", function() { limparDestaque(sub.id); });
+    g.addEventListener("click", function(e) {
+      e.stopPropagation();
+      selecionarDistrito(sub.id, false);
+    });
+    g.addEventListener("keydown", function(e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        selecionarDistrito(sub.id, false);
+      }
+    });
+
+    gSub.appendChild(g);
+  });
+  svg.appendChild(gSub);
+
+  /* 4c. Camada de Áreas Críticas e Hotspots (Nível 3) */
+  var gCrit = svgEl("g", { id: "map-areascriticas-layer" });
+  dados.filter(function(r) { return r.tipo === "area-critica"; }).forEach(function(crit) {
+    var isAtivoNaBusca = idsFiltrados[crit.id] !== false;
+    var isSel = (estado.distritoSelecionadoId === crit.id);
+    var isAlagamento = crit.alagamento >= 75;
+    var cor = isAlagamento ? "#0284c7" : "#ef4444";
+
+    var g = svgEl("g", {
+      class: "map-pin-areacritica map-pin" + (isSel ? " selected active" : "") + (isAtivoNaBusca ? "" : " dimmed"),
+      id: "map-crit-" + crit.id,
+      transform: "translate(" + crit.cx + "," + crit.cy + ")",
+      tabindex: "0",
+      role: "button",
+      "aria-label": "Área Crítica / Hotspot: " + crit.nome
+    });
+
+    var diamond = svgEl("polygon", {
+      points: "0,-4.8 4.8,0 0,4.8 -4.8,0",
+      fill: cor,
+      stroke: "#ffffff",
+      "stroke-width": "1.3",
+      filter: "drop-shadow(0 1px 3px rgba(0,0,0,0.45))"
+    });
+    var centerPoint = svgEl("circle", { cx: "0", cy: "0", r: "1.3", fill: "#ffffff" });
+
+    g.appendChild(diamond);
+    g.appendChild(centerPoint);
+
+    g.addEventListener("mouseenter", function() { destacarDistrito(crit.id, true); });
+    g.addEventListener("mouseleave", function() { limparDestaque(crit.id); });
+    g.addEventListener("click", function(e) {
+      e.stopPropagation();
+      selecionarDistrito(crit.id, false);
+    });
+    g.addEventListener("keydown", function(e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        selecionarDistrito(crit.id, false);
+      }
+    });
+
+    gCrit.appendChild(g);
+  });
+  svg.appendChild(gCrit);
+
   /* 5. Rótulos Cartográficos Sutis (Halo Text) */
   var gLabels = svgEl("g", { id: "map-labels-layer", "pointer-events": "none" });
   if (estado.zonaAtiva === "todas") {
@@ -1149,7 +1484,7 @@ function mostrarGraficoTooltip(e, reg, ind, valExibido) {
     : ('Status: <strong style="color:#fbbf24;">Sob levantamento técnico</strong>');
 
   var avisoIncompleto = (reg.dadosCompletos === false)
-    ? '<div style="font-size:0.68rem;color:#fcd34d;margin-top:3px;border-top:1px dashed rgba(255,255,255,0.2);padding-top:2px;">⚠️ Telemetria em expansão (SVMA)</div>'
+    ? '<div style="font-size:0.68rem;color:#fcd34d;margin-top:3px;border-top:1px dashed rgba(255,255,255,0.2);padding-top:2px;">⚠️ Telemetria em expansão (coleta simulada)</div>'
     : '';
 
   tooltip.innerHTML =
@@ -1194,14 +1529,15 @@ function renderGrafico() {
     return estado.seriesVisiveis[ind.chave] !== false;
   });
 
-  // Filtro de distritos por zona do gráfico (suporta todos os 30 distritos)
+  // Filtro de distritos por zona do gráfico (focado nos 30 distritos administrativos oficiais)
+  var distritosBase = dados.filter(function(d) { return d.tipo === "distrito"; });
   var lista = [];
   if (estado.graficoZona === "top") {
-    lista = dados.slice().sort(function(a, b) { return (b.prioridade || 0) - (a.prioridade || 0); }).slice(0, 8);
+    lista = distritosBase.slice().sort(function(a, b) { return (b.prioridade || 0) - (a.prioridade || 0); }).slice(0, 8);
   } else if (estado.graficoZona === "todas") {
-    lista = dados.slice().sort(function(a, b) { return (b.prioridade || 0) - (a.prioridade || 0); });
+    lista = distritosBase.slice().sort(function(a, b) { return (b.prioridade || 0) - (a.prioridade || 0); });
   } else {
-    lista = dados.filter(function(d) {
+    lista = distritosBase.filter(function(d) {
       if (estado.graficoZona === "Zona Sul") {
         return d.zona === "Zona Sul" || d.zona === "Extremo Sul";
       }
@@ -1419,7 +1755,7 @@ function renderTabela() {
   var lista = filtrarEOrdenarDados();
 
   if (lista.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--muted)">' +
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--muted)">' +
       'Nenhum distrito encontrado para os critérios de busca selecionados.</td></tr>';
   } else {
     tbody.innerHTML = lista.map(function(r, idx) {
@@ -1435,6 +1771,12 @@ function renderTabela() {
         ? r.risco
         : '<span style="color:#64748b;">—</span>';
 
+      var alagNivel = nivelAlagamento(r.alagamento, r);
+      var alagCls   = (CORES_ALAGAMENTO[alagNivel] || CORES_ALAGAMENTO["Baixa"]).cls;
+      var alagValHtml = r.dadosCompletos !== false
+        ? '<span class="mini-chip-flood" title="Susceptibilidade: ' + alagNivel + ' (' + (r.impermeab || 75) + '% impermeável)">' + (r.alagamento || '—') + '</span>'
+        : '<span style="color:#64748b;">—</span>';
+
       return '<tr data-id="' + r.id + '" class="' + (isSel ? 'tr-selected' : '') + '" tabindex="0" role="button" aria-label="Distrito ' + esc(r.nome) + ', prioridade ' + nivel + '">' +
         '<td class="cell-num">' + (idx + 1) + '</td>' +
         '<td class="cell-regiao">' +
@@ -1445,6 +1787,7 @@ function renderTabela() {
         '<td class="cell-val">' + calorHtml + '</td>' +
         '<td class="cell-val">' + r.arb + '%</td>' +
         '<td class="cell-val">' + r.vuln + '</td>' +
+        '<td class="cell-val">' + alagValHtml + '</td>' +
         '<td class="cell-prio"><span class="badge ' + cls + '">' + nivel + '</span></td>' +
         '<td class="col-acoes">' +
           '<button class="btn-icon" type="button" aria-label="Inspecionar ' + esc(r.nome) + ' no mapa e dossiê">' +
@@ -1460,7 +1803,7 @@ function renderTabela() {
     var id = parseInt(row.getAttribute("data-id"), 10);
     row.addEventListener("mouseenter", function() { destacarDistrito(id, false); });
     row.addEventListener("mouseleave", function() { limparDestaque(id); });
-    row.addEventListener("click", function() { selecionarDistrito(id, false); });
+    row.addEventListener("click", function() { selecionarDistrito(id, false, true); });
     row.addEventListener("keydown", function(e) {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
@@ -1472,7 +1815,7 @@ function renderTabela() {
     if (btn) {
       btn.addEventListener("click", function(e) {
         e.stopPropagation();
-        selecionarDistrito(id, false);
+        selecionarDistrito(id, false, true);
       });
     }
   });
@@ -1501,24 +1844,88 @@ function renderPainelDetalhes() {
   var reg = selId ? dados.find(function(d) { return d.id === selId; }) : null;
 
   if (!reg) {
-    // ════════ MODO VISÃO GERAL (NENHUM DISTRITO SELECIONADO) ════════
+    // ════════ MODO VISÃO GERAL: EXPLORADOR TERRITORIAL COMPLETO ════════
     if (btnReset) btnReset.hidden = true;
 
     var nAltos = dados.filter(function(d) { return d.prioridade !== null && d.prioridade >= 65; }).length;
     var nCriticosArb = dados.filter(function(d) { return d.arb < 20; }).length;
-    var top5 = dados.filter(function(d) { return d.prioridade !== null; }).slice(0, 5);
+    var nCriticosAlag = dados.filter(function(d) { return d.alagamento !== null && d.alagamento >= 75; }).length;
+
+    var totalTodos = dados.length;
+    var totalDistritos = dados.filter(function(d) { return d.tipo === "distrito"; }).length;
+    var totalSubregioes = dados.filter(function(d) { return d.tipo === "sub-regiao"; }).length;
+    var totalAreasCriticas = dados.filter(function(d) { return d.tipo === "area-critica"; }).length;
+
+    // Obtém lista filtrada e ordenada do explorador
+    var listaExplorador = filtrarTerritoriosExplorador();
+    var totalResultados = listaExplorador.length;
+
+    var paginaAtual = estado.paginaExplorador || 1;
+    var itensPorPag = estado.itensPorPagina || 6;
+    var totalPaginas = Math.ceil(totalResultados / itensPorPag) || 1;
+    if (paginaAtual > totalPaginas) paginaAtual = totalPaginas;
+    if (paginaAtual < 1) paginaAtual = 1;
+    estado.paginaExplorador = paginaAtual;
+
+    var offset = (paginaAtual - 1) * itensPorPag;
+    var itensExibidos = listaExplorador.slice(offset, offset + itensPorPag);
+
+    var listaHtml = "";
+    if (totalResultados === 0) {
+      listaHtml =
+        '<div class="notif-empty-state" role="status" style="padding:24px 12px;background:rgba(0,0,0,0.02);border-radius:8px;border:1px dashed #cbd5e1;text-align:center;">' +
+          '<span style="font-size:1.6rem;display:block;margin-bottom:6px;" aria-hidden="true">🔍</span>' +
+          '<strong style="font-size:0.85rem;display:block;margin-bottom:4px;">Nenhum território encontrado</strong>' +
+          '<p style="font-size:0.75rem;color:var(--muted);margin:0 0 10px;">Nenhum resultado corresponde aos filtros ou ao termo de busca pesquisado.</p>' +
+          '<button type="button" id="btn-reset-explorador" class="btn btn-xs btn-ghost">Limpar filtros do explorador</button>' +
+        '</div>';
+    } else {
+      listaHtml = itensExibidos.map(function(d, idx) {
+        var rank = offset + idx + 1;
+        var nivel = nivelPrioridade(d.prioridade, d);
+        var cls = (CORES[nivel] || CORES["Baixa"]).cls;
+        var isAlagCritico = (d.alagamento && d.alagamento >= 75);
+
+        var badgeTipoCls = "badge-nivel-distrito";
+        if (d.tipo === "sub-regiao") badgeTipoCls = "badge-nivel-subregiao";
+        else if (d.tipo === "area-critica") badgeTipoCls = "badge-nivel-areacritica";
+
+        var parentInfo = d.parentDistrito ? ' <small style="color:var(--muted);font-weight:normal;">em ' + esc(d.parentDistrito) + '</small>' : '';
+        var scoreTxt = d.prioridade !== null ? d.prioridade + ' pts' : 'Sob levantamento';
+
+        return '<button class="territorio-card-btn" type="button" data-id="' + d.id + '" title="Inspecionar ' + esc(d.nome) + ' no mapa e dossiê">' +
+          '<div class="territorio-card-top">' +
+            '<div class="territorio-card-title-wrap">' +
+              '<span class="territorio-rank">#' + rank + '</span>' +
+              '<strong class="territorio-card-title">' + esc(d.nome) + parentInfo + '</strong>' +
+            '</div>' +
+            '<span class="territorio-level-badge ' + badgeTipoCls + '">' + esc(d.tipoRotulo) + '</span>' +
+          '</div>' +
+          '<div class="territorio-card-meta">' +
+            '<div class="territorio-mini-chips">' +
+              '<span>' + esc(d.zonaSigla || d.zona) + '</span>' +
+              '<span>• 🌡️ ' + d.risco + '</span>' +
+              '<span>• 🌳 ' + d.arb + '%</span>' +
+              '<span>• 👥 ' + d.vuln + '</span>' +
+              '<span class="' + (isAlagCritico ? 'mini-chip-flood' : '') + '">💧 ' + (d.alagamento || '—') + '</span>' +
+            '</div>' +
+            '<span class="badge ' + cls + '" style="font-size:0.68rem;padding:2px 6px;">' + scoreTxt + '</span>' +
+          '</div>' +
+        '</button>';
+      }).join("");
+    }
 
     painel.innerHTML =
       '<div class="dossier-overview-head">' +
-        '<div class="dossier-tag">Visão Territorial SP</div>' +
+        '<div class="dossier-tag">Visão Territorial Multiescalar</div>' +
         '<h3 class="dossier-title">Panorama Territorial de São Paulo</h3>' +
-        '<p class="dossier-subtitle">Selecione qualquer distrito no mapa ou na lista abaixo para inspecionar os indicadores microclimáticos, rastreabilidade e recomendação técnica da IA.</p>' +
+        '<p class="dossier-subtitle">Explore os ' + totalTodos + ' territórios monitorados (distritos, sub-regiões e áreas críticas) cruzando calor urbano, déficit arbóreo e susceptibilidade a alagamentos.</p>' +
       '</div>' +
 
       '<div class="dossier-stats-grid">' +
         '<div class="dossier-stat-card">' +
-          '<span class="dossier-stat-num">30</span>' +
-          '<span class="dossier-stat-lbl">Distritos monitorados</span>' +
+          '<span class="dossier-stat-num">' + totalTodos + '</span>' +
+          '<span class="dossier-stat-lbl">Territórios monitorados</span>' +
         '</div>' +
         '<div class="dossier-stat-card urgent">' +
           '<span class="dossier-stat-num">' + nAltos + '</span>' +
@@ -1529,48 +1936,141 @@ function renderPainelDetalhes() {
           '<span class="dossier-stat-lbl">Déficit arbóreo severo (&lt;20%)</span>' +
         '</div>' +
         '<div class="dossier-stat-card info">' +
-          '<span class="dossier-stat-num">1</span>' +
-          '<span class="dossier-stat-lbl">Sob levantamento técnico</span>' +
+          '<span class="dossier-stat-num">' + nCriticosAlag + '</span>' +
+          '<span class="dossier-stat-lbl">Alta susceptib. alagamento</span>' +
         '</div>' +
       '</div>' +
 
-      '<div class="dossier-urgent-list">' +
-        '<h4 class="dossier-section-title">Distritos com Maior Urgência de Intervenção</h4>' +
-        '<div class="urgent-items">' +
-          top5.map(function(d, idx) {
-            var n = nivelPrioridade(d.prioridade, d);
-            var cls = (CORES[n] || CORES["Baixa"]).cls;
-            return '<button class="urgent-item-btn" type="button" data-id="' + d.id + '" title="Inspecionar ' + esc(d.nome) + ' no mapa">' +
-              '<span class="urgent-rank">#' + (idx + 1) + '</span>' +
-              '<div class="urgent-info">' +
-                '<strong>' + esc(d.nome) + '</strong>' +
-                '<span class="urgent-sub">' + esc(d.zona) + ' • Risco calor ' + d.risco + ' • ' + d.arb + '% copas</span>' +
-              '</div>' +
-              '<span class="badge ' + cls + '">' + d.prioridade + ' pts</span>' +
-            '</button>';
-          }).join("") +
+      '<div class="explorador-container">' +
+        '<div class="explorador-header">' +
+          '<h4 class="dossier-section-title" style="margin:0;">Explorador Territorial de Prioridades</h4>' +
+          '<span class="count-chip" id="explorador-count-chip">' + totalResultados + ' de ' + totalTodos + ' territórios</span>' +
         '</div>' +
+
+        '<div class="explorador-pills-bar" role="tablist" aria-label="Filtrar por nível geográfico">' +
+          '<button class="explorador-pill ' + (estado.filtroNivelTerritorial === 'todos' ? 'active' : '') + '" data-nivel="todos" type="button">Todos (' + totalTodos + ')</button>' +
+          '<button class="explorador-pill ' + (estado.filtroNivelTerritorial === 'distrito' ? 'active' : '') + '" data-nivel="distrito" type="button">Distritos (' + totalDistritos + ')</button>' +
+          '<button class="explorador-pill ' + (estado.filtroNivelTerritorial === 'sub-regiao' ? 'active' : '') + '" data-nivel="sub-regiao" type="button">Bairros (' + totalSubregioes + ')</button>' +
+          '<button class="explorador-pill ' + (estado.filtroNivelTerritorial === 'area-critica' ? 'active' : '') + '" data-nivel="area-critica" type="button">Áreas Críticas (' + totalAreasCriticas + ')</button>' +
+        '</div>' +
+
+        '<div class="explorador-toolbar">' +
+          '<div class="explorador-search-box">' +
+            '<svg class="ic ic-sm" aria-hidden="true"><use href="#i-search"/></svg>' +
+            '<input type="search" id="explorador-busca" placeholder="Filtrar território por nome, bacia..." value="' + esc(estado.buscaExplorador || '') + '" aria-label="Buscar território no explorador lateral">' +
+          '</div>' +
+          '<select id="explorador-ordem" class="explorador-select" aria-label="Ordenar explorador territorial">' +
+            '<option value="prio-desc" ' + (estado.ordemExplorador === 'prio-desc' ? 'selected' : '') + '>Maior prioridade</option>' +
+            '<option value="alagamento-desc" ' + (estado.ordemExplorador === 'alagamento-desc' ? 'selected' : '') + '>Risco alagamento</option>' +
+            '<option value="risco-desc" ' + (estado.ordemExplorador === 'risco-desc' ? 'selected' : '') + '>Risco de calor</option>' +
+            '<option value="arb-asc" ' + (estado.ordemExplorador === 'arb-asc' ? 'selected' : '') + '>Menor arborização</option>' +
+            '<option value="vuln-desc" ' + (estado.ordemExplorador === 'vuln-desc' ? 'selected' : '') + '>Vulnerab. social</option>' +
+            '<option value="nome-asc" ' + (estado.ordemExplorador === 'nome-asc' ? 'selected' : '') + '>Nome (A–Z)</option>' +
+          '</select>' +
+        '</div>' +
+
+        '<div class="explorador-list" role="feed" aria-label="Lista de territórios">' +
+          listaHtml +
+        '</div>' +
+
+        (totalResultados > 0 ? (
+          '<div class="explorador-pagination" id="explorador-paginacao">' +
+            '<span id="exp-page-info">Página ' + paginaAtual + ' de ' + totalPaginas + ' (' + (offset + 1) + '–' + Math.min(offset + itensPorPag, totalResultados) + ' de ' + totalResultados + ')</span>' +
+            '<div style="display:flex;gap:4px;">' +
+              '<button type="button" class="explorador-page-btn" id="btn-exp-prev" ' + (paginaAtual <= 1 ? 'disabled' : '') + '>Anterior</button>' +
+              '<button type="button" class="explorador-page-btn" id="btn-exp-next" ' + (paginaAtual >= totalPaginas ? 'disabled' : '') + '>Próxima</button>' +
+            '</div>' +
+          '</div>'
+        ) : '') +
       '</div>' +
 
       '<div class="dossier-transp-footer">' +
-        '<small><strong>✦ Governança Algorítmica:</strong> O EQUO calcula prioridades através de fórmula determinística ponderada local (Risco 40%, Déficit arbóreo 35%, Vulnerabilidade 25%). Não utiliza predições climáticas não comprovadas. A decisão de intervenção cabe exclusivamente à equipe técnica gestora.</small>' +
+        '<small><strong>✦ Governança Algorítmica & Rastreabilidade:</strong> Análise multiescalar (distritos GeoSampa, bairros e áreas críticas CGE/Defesa Civil). A prioridade ponderada correlaciona ilha de calor (40%), carência arbórea (35%) e vulnerabilidade social (25%). A dimensão de alagamento é apresentada de forma independente para subsidiar intervenções de drenagem sustentável e infraestrutura verde.</small>' +
       '</div>';
 
-    // Wiring dos itens urgentes da visão geral
-    painel.querySelectorAll(".urgent-item-btn").forEach(function(b) {
+    // Wiring dos controles do explorador
+    painel.querySelectorAll(".explorador-pill").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        estado.filtroNivelTerritorial = btn.getAttribute("data-nivel") || "todos";
+        estado.paginaExplorador = 1;
+        renderPainelDetalhes();
+      });
+    });
+
+    var inputBuscaExp = painel.querySelector("#explorador-busca");
+    if (inputBuscaExp) {
+      inputBuscaExp.addEventListener("input", function() {
+        estado.buscaExplorador = this.value;
+        estado.paginaExplorador = 1;
+        renderPainelDetalhes();
+        var reFocus = painel.querySelector("#explorador-busca");
+        if (reFocus) {
+          reFocus.focus();
+          reFocus.setSelectionRange(reFocus.value.length, reFocus.value.length);
+        }
+      });
+    }
+
+    var selectOrdemExp = painel.querySelector("#explorador-ordem");
+    if (selectOrdemExp) {
+      selectOrdemExp.addEventListener("change", function() {
+        estado.ordemExplorador = this.value;
+        estado.paginaExplorador = 1;
+        renderPainelDetalhes();
+      });
+    }
+
+    var btnPrev = painel.querySelector("#btn-exp-prev");
+    if (btnPrev) {
+      btnPrev.addEventListener("click", function() {
+        if (estado.paginaExplorador > 1) {
+          estado.paginaExplorador--;
+          renderPainelDetalhes();
+        }
+      });
+    }
+
+    var btnNext = painel.querySelector("#btn-exp-next");
+    if (btnNext) {
+      btnNext.addEventListener("click", function() {
+        estado.paginaExplorador++;
+        renderPainelDetalhes();
+      });
+    }
+
+    var btnResetExp = painel.querySelector("#btn-reset-explorador");
+    if (btnResetExp) {
+      btnResetExp.addEventListener("click", function() {
+        estado.buscaExplorador = "";
+        estado.filtroNivelTerritorial = "todos";
+        estado.paginaExplorador = 1;
+        renderPainelDetalhes();
+      });
+    }
+
+    painel.querySelectorAll(".territorio-card-btn").forEach(function(b) {
       b.addEventListener("click", function() {
         var id = parseInt(b.getAttribute("data-id"), 10);
-        selecionarDistrito(id, false);
+        selecionarDistrito(id, true, true);
       });
     });
 
   } else {
-    // ════════ MODO DISTRITO SELECIONADO ════════
+    // ════════ MODO TERRITÓRIO SELECIONADO: DOSSIÊ COMPLETO ════════
     if (btnReset) btnReset.hidden = false;
 
     var nivel = nivelPrioridade(reg.prioridade, reg);
     var corObj = CORES[nivel] || CORES["Baixa"];
     var statusValidacao = estado.validacoes && estado.validacoes[reg.id];
+
+    var alagNivel = nivelAlagamento(reg.alagamento, reg);
+    var corAlagObj = CORES_ALAGAMENTO[alagNivel] || CORES_ALAGAMENTO["Baixa"];
+
+    var badgeTipoCls = "badge-nivel-distrito";
+    if (reg.tipo === "sub-regiao") badgeTipoCls = "badge-nivel-subregiao";
+    else if (reg.tipo === "area-critica") badgeTipoCls = "badge-nivel-areacritica";
+
+    var parentInfo = reg.parentDistrito ? ' • Distrito Administrativo: ' + esc(reg.parentDistrito) : '';
 
     var alertaDadosHtml = "";
     if (reg.dadosCompletos === false) {
@@ -1579,10 +2079,10 @@ function renderPainelDetalhes() {
           '<div class="alert-icon" aria-hidden="true">⚠️</div>' +
           '<div class="alert-body">' +
             '<strong>Aviso de Integridade dos Dados: Levantamento em Andamento</strong>' +
-            '<p>Este distrito (' + esc(reg.nome) + ') compreende extensas áreas de conservação aos mananciais e preservação florestal. ' +
-            'A malha de microestações térmicas da SVMA está em expansão. ' +
+            '<p>Este território (' + esc(reg.nome) + ') compreende áreas de proteção aos mananciais e preservação florestal em São Paulo. ' +
+            'A malha de microestações térmicas e de medição de vazão está em fase de modelagem e calibração de campo. ' +
             '<strong>A ausência temporária de telemetria completa NÃO equivale a baixa prioridade nem descarta a vulnerabilidade do território.</strong> ' +
-            'A emissão de score definitivo e síntese conclusiva de IA foi suspensa em favor da cautela técnica até a consolidação da série temporal.</p>' +
+            'A emissão de score definitivo e síntese consultiva foi suspensa em favor da cautela técnica até a consolidação da amostragem.</p>' +
           '</div>' +
         '</div>';
     }
@@ -1593,7 +2093,7 @@ function renderPainelDetalhes() {
 
     var aiText = "";
     if (reg.dadosCompletos === false) {
-      aiText = "Síntese automática suspensa por integridade de amostragem. Recomenda-se vistoria de campo da DPA/SVMA para validação presencial das condições de sombreamento nos núcleos habitacionais.";
+      aiText = "Síntese automática suspensa por integridade de amostragem. Recomenda-se vistoria presencial de campo da equipe técnica para validação das condições de sombreamento nos núcleos habitacionais.";
     } else if (reg.prioridade >= 80) {
       aiText = "Alta vulnerabilidade e severa ilha de calor urbana. Recomendada priorização máxima para plantio de espécies nativas de grande porte (ex.: Ipê-amarelo, Quaresmeira e Jacarandá) em passeios públicos e implantação de microrreservas de sombreamento.";
     } else if (reg.prioridade >= 65) {
@@ -1610,13 +2110,13 @@ function renderPainelDetalhes() {
         validacaoFeedbackHtml =
           '<div class="dossier-status-feedback aprovado visible">' +
             '<strong>✓ Parecer: Intervenção Aprovada</strong> às ' + esc(statusValidacao.hora) + '. ' +
-            'Distrito incluído no cronograma do Plano Municipal de Arborização Urbana (PMAU/SVMA).' +
+            'Território sinalizado com parecer favorável para inclusão em cronogramas de infraestrutura verde e arborização.' +
           '</div>';
       } else if (statusValidacao.tipo === "rejeitado") {
         validacaoFeedbackHtml =
           '<div class="dossier-status-feedback rejeitado visible">' +
             '<strong>✗ Parecer: Intervenção Suspensa / Reavaliação</strong> às ' + esc(statusValidacao.hora) + '. ' +
-            'Encaminhado para nova vistoria técnica de engenharia ambiental.' +
+            'Encaminhado para nova vistoria técnica presencial de engenharia ambiental e drenagem.' +
           '</div>';
       } else if (statusValidacao.tipo === "justificado") {
         validacaoFeedbackHtml =
@@ -1640,11 +2140,12 @@ function renderPainelDetalhes() {
       '<div class="dossier-selected-head">' +
         '<div class="dossier-head-meta">' +
           '<div class="dossier-head-badges">' +
+            '<span class="territorio-level-badge ' + badgeTipoCls + '">' + esc(reg.tipoRotulo) + '</span>' +
             '<span class="badge ' + corObj.cls + '">' + nivel + '</span>' +
             '<span class="badge-distrito-zona">' + esc(reg.zona) + '</span>' +
           '</div>' +
-          '<h3 class="dossier-selected-title">' + esc(reg.nome) + '</h3>' +
-          '<p class="dossier-selected-sub">Distrito de São Paulo • ID Territorial #' + reg.id + '</p>' +
+          '<h3 class="dossier-selected-title" id="detalhe-nome">' + esc(reg.nome) + '</h3>' +
+          '<p class="dossier-selected-sub">' + esc(reg.tipoRotulo) + parentInfo + ' • ID Territorial #' + reg.id + '</p>' +
         '</div>' +
         '<div class="dossier-score-box">' +
           '<span class="dossier-score-val" style="color:' + corObj.hex + '">' + scoreLabel + '</span>' +
@@ -1653,104 +2154,130 @@ function renderPainelDetalhes() {
       '</div>' +
 
       '<div class="dossier-traceability">' +
-        '<span><strong>Base e Rastreabilidade:</strong> ' + esc(reg.fonte || 'GeoSampa / SVMA (2025)') + ' • Ref: ' + esc(reg.dataRef || 'Julho/2025') + '</span>' +
+        '<span><strong>Base e Rastreabilidade:</strong> ' + esc(reg.fonte || 'Base Cartográfica Oficial (GeoSampa) / Indicadores Simulados') + ' • Ref: ' + esc(reg.dataRef || 'Julho/2025') + '</span>' +
       '</div>' +
 
       alertaDadosHtml +
 
-      '<div class="dossier-indicators-grid">' +
+      // 4 Indicadores principais em grid
+      '<div class="dossier-indicators-grid" style="grid-template-columns:repeat(4,1fr);">' +
         '<div class="dossier-ind-card">' +
           '<span class="ind-card-lbl">Risco de Calor</span>' +
           '<strong class="ind-card-val" style="color:#d32f2f;">' + (reg.dadosCompletos !== false ? reg.risco + '<small>/100</small>' : 'Em medição') + '</strong>' +
-          '<span class="ind-card-sub">Exposição a ondas térmicas</span>' +
+          '<span class="ind-card-sub">Exposição térmica</span>' +
         '</div>' +
         '<div class="dossier-ind-card">' +
           '<span class="ind-card-lbl">Cobertura Arbórea</span>' +
-          '<strong class="ind-card-val" style="color:#2e7d32;">' + reg.arb + '%</strong>' +
-          '<span class="ind-card-sub">Déficit de copas: ' + (100 - reg.arb) + '%</span>' +
+          '<strong class="ind-card-val" style="color:#15803d;">' + (reg.dadosCompletos !== false ? reg.arb + '<small>%</small>' : 'Em medição') + '</strong>' +
+          '<span class="ind-card-sub">Déficit: ' + (100 - reg.arb) + '%</span>' +
         '</div>' +
         '<div class="dossier-ind-card">' +
-          '<span class="ind-card-lbl">Vulnerabilidade Social</span>' +
-          '<strong class="ind-card-val" style="color:#e65100;">' + reg.vuln + '<small>/100</small>' + '</strong>' +
-          '<span class="ind-card-sub">Sensibilidade socioeconômica</span>' +
+          '<span class="ind-card-lbl">Vulnerabilidade</span>' +
+          '<strong class="ind-card-val" style="color:#e65100;">' + (reg.dadosCompletos !== false ? reg.vuln + '<small>/100</small>' : 'Em medição') + '</strong>' +
+          '<span class="ind-card-sub">Socioeconômica</span>' +
         '</div>' +
         '<div class="dossier-ind-card">' +
-          '<span class="ind-card-lbl">Atendimentos de Saúde</span>' +
-          '<strong class="ind-card-val" style="color:#0284c7;">' + reg.saude + '</strong>' +
-          '<span class="ind-card-sub">Demandas associadas ao calor</span>' +
+          '<span class="ind-card-lbl">Alagamentos</span>' +
+          '<strong class="ind-card-val" id="val-alagamento" style="color:' + corAlagObj.hex + ';">' + (reg.dadosCompletos !== false ? reg.alagamento + '<small>/100</small>' : 'Em medição') + '</strong>' +
+          '<span class="ind-card-sub">' + alagNivel + '</span>' +
         '</div>' +
       '</div>' +
 
-      (reg.dadosCompletos !== false ?
-        ('<div class="dossier-criteria-box">' +
-          '<div class="criteria-box-title"><strong>✦ Decomposição do Score Ponderado (Transparência):</strong></div>' +
-          '<div class="criteria-row"><span>Risco Térmico (' + reg.risco + ' × 40%)</span><strong>' + (reg.risco * 0.40).toFixed(1) + ' pts</strong></div>' +
-          '<div class="criteria-row"><span>Déficit Arbóreo (' + (100 - reg.arb) + '% × 35%)</span><strong>' + ((100 - reg.arb) * 0.35).toFixed(1) + ' pts</strong></div>' +
-          '<div class="criteria-row"><span>Vulnerabilidade Social (' + reg.vuln + ' × 25%)</span><strong>' + (reg.vuln * 0.25).toFixed(1) + ' pts</strong></div>' +
-          '<div class="criteria-row criteria-total"><span>Pontuação Total Calculada:</span><strong style="color:' + corObj.hex + '">' + reg.prioridade + ' pts (' + nivel + ')</strong></div>' +
-        '</div>') : '') +
-
-      '<div class="dossier-ai-box">' +
-        '<div class="ai-box-head">' +
-          '<span class="ai-sparkle" aria-hidden="true">✦</span>' +
-          '<strong>Interpretação Assistiva da IA (Sem modelo de caixa-preta)</strong>' +
+      // ══ DIMENSÃO DE ALAGAMENTOS E DRENAGEM URBANA (NOVO) ══
+      '<div class="dossier-card-section flood-section">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+          '<h4 class="flood-tag" style="margin:0;font-size:0.82rem;font-weight:700;">💧 Dimensão de Alagamentos & Drenagem Urbana</h4>' +
+          '<span class="badge ' + corAlagObj.cls + '">' + alagNivel + ' (' + (reg.alagamento || 50) + '/100)</span>' +
         '</div>' +
-        '<p class="ai-box-text">' + esc(aiText) + '</p>' +
+        '<div class="flood-details-grid">' +
+          '<div class="flood-detail-item">' +
+            '<strong>Impermeabilização do Solo:</strong> ' + (reg.impermeab ? reg.impermeab + '%' : 'Estimativa 75%') +
+          '</div>' +
+          '<div class="flood-detail-item">' +
+            '<strong>Condição de Drenagem:</strong> ' + esc(reg.drenagemStatus || 'Em avaliação') +
+          '</div>' +
+          '<div class="flood-detail-item full">' +
+            '<strong>Bacia Hidrográfica:</strong> ' + esc(reg.baciaHidrografica || 'Bacia Hidrográfica de São Paulo') +
+          '</div>' +
+          '<div class="flood-detail-item full">' +
+            '<strong>Histórico de Ocorrências (CGE / Defesa Civil):</strong> ' + esc(reg.alagamentoHistorico || 'Sem pontos crônicos de transbordamento concentrados.') +
+          '</div>' +
+          '<div class="flood-detail-item full">' +
+            '<strong>População / Equipamentos Expostos:</strong> ' + esc(reg.populacaoExposta || 'Áreas residenciais e viárias sob monitoramento.') +
+          '</div>' +
+        '</div>' +
+        '<div class="flood-rec-box">' +
+          '<strong>✦ Diretriz de Drenagem Sustentável & Infraestrutura Verde:</strong>' +
+          '<p>' + esc(reg.recomendacaoDrenagem || 'Implantação de canteiros pluviais infiltrantes, desobstrução preventiva de galerias e pavimentos drenantes em passeios.') + '</p>' +
+        '</div>' +
       '</div>' +
 
+      // ══ DIMENSÃO DE CALOR URBANO E ARBORIZAÇÃO ══
+      '<div class="dossier-recommendation" style="margin-top:10px;">' +
+        '<h4>🌿 Diretriz Consultiva da IA — Arborização & Calor</h4>' +
+        '<p>' + aiText + '</p>' +
+        '<p class="rec-especies"><strong>Espécies prioritárias recomendadas:</strong> ' +
+          (reg.arb < 20 ? 'Ipê-amarelo, Quaresmeira, Jacarandá-mimoso e Sibipiruna (porte arbóreo alto para atenuação térmica máxima).' : 'Pau-ferro, Pitangueira, Manacá-da-serra e Uvaia (porte médio/alto para adensamento verde e biodiversidade urbana).') +
+        '</p>' +
+      '</div>' +
+
+      validacaoFeedbackHtml +
+
+      // ══ SEÇÃO DE VALIDAÇÃO TÉCNICA HUMANA OBRIGATÓRIA ══
       '<div class="dossier-validation-section">' +
-        '<h4 class="dossier-section-title">Validação Técnica Humana (Decisão do Gestor)</h4>' +
-        '<p class="validation-note">A IA do EQUO é estritamente consultiva. Nenhuma intervenção urbana é executada sem o despacho explícito da autoridade técnica.</p>' +
-        '<div class="dossier-validation-actions">' +
-          '<button class="btn-dossier btn-dossier-approve" id="btn-validar-aprovar" type="button">✓ Aprovar Intervenção</button>' +
-          '<button class="btn-dossier btn-dossier-reject" id="btn-validar-rejeitar" type="button">✗ Suspender</button>' +
-          '<button class="btn-dossier btn-dossier-justify" id="btn-validar-despacho" type="button">📝 Despacho Técnico</button>' +
+        '<h4>Validação Técnica Humana Obrigatória</h4>' +
+        '<p class="validation-note">As pontuações geradas pelo EQUO são estritamente consultivas. Registre sua validação para registrar a conformidade do planejamento municipal.</p>' +
+        '<div class="validation-actions">' +
+          '<button class="btn-val btn-aprovar" id="btn-val-aprovar" type="button">' +
+            '<span class="btn-val-icon" aria-hidden="true">✓</span> Aprovar Intervenção' +
+          '</button>' +
+          '<button class="btn-val btn-rejeitar" id="btn-val-rejeitar" type="button">' +
+            '<span class="btn-val-icon" aria-hidden="true">✗</span> Suspender / Reavaliar' +
+          '</button>' +
+          '<button class="btn-val btn-justificar" id="btn-val-justificar" type="button">' +
+            '<span class="btn-val-icon" aria-hidden="true">📝</span> Registrar Parecer' +
+          '</button>' +
         '</div>' +
-        validacaoFeedbackHtml +
       '</div>';
 
-    // Wiring do botão de retorno ao panorama
-    var btnVoltar = document.getElementById("btn-voltar-panorama");
+    // Wiring dos botões do dossiê
+    var btnVoltar = painel.querySelector("#btn-voltar-panorama");
     if (btnVoltar) {
       btnVoltar.addEventListener("click", function() {
         desmarcarDistrito();
       });
     }
 
-    // Wiring dos botões de validação
-    var btnAp = document.getElementById("btn-validar-aprovar");
-    var btnRe = document.getElementById("btn-validar-rejeitar");
-    var btnDe = document.getElementById("btn-validar-despacho");
-
-    if (btnAp) {
-      btnAp.addEventListener("click", function() {
-        var hora = (new Date()).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-        if (!estado.validacoes) estado.validacoes = {};
-        estado.validacoes[reg.id] = { tipo: "aprovado", hora: hora };
-        renderPainelDetalhes();
+    var btnAprovar = painel.querySelector("#btn-val-aprovar");
+    if (btnAprovar) {
+      btnAprovar.addEventListener("click", function() {
+        registrarValidacao("aprovado", null, reg);
       });
     }
 
-    if (btnRe) {
-      btnRe.addEventListener("click", function() {
-        var hora = (new Date()).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-        if (!estado.validacoes) estado.validacoes = {};
-        estado.validacoes[reg.id] = { tipo: "rejeitado", hora: hora };
-        renderPainelDetalhes();
+    var btnRejeitar = painel.querySelector("#btn-val-rejeitar");
+    if (btnRejeitar) {
+      btnRejeitar.addEventListener("click", function() {
+        registrarValidacao("rejeitado", null, reg);
       });
     }
 
-    if (btnDe) {
-      btnDe.addEventListener("click", function() {
+    var btnJustificar = painel.querySelector("#btn-val-justificar");
+    if (btnJustificar) {
+      btnJustificar.addEventListener("click", function() {
         var modalNome = document.getElementById("modal-just-distrito");
         if (modalNome) modalNome.textContent = reg.nome + " (" + reg.zona + ")";
-        abrirModal("modal-justificativa");
+        var modal = document.getElementById("modal-justificativa");
+        if (modal) {
+          modal.hidden = false;
+          modal.classList.add("visible");
+          var txt = document.getElementById("txt-justificativa");
+          if (txt) { txt.value = ""; txt.focus(); }
+        }
       });
     }
   }
 }
-
-// Compatibilidade com chamadas legadas de renderIA
 function renderIA() {
   renderPainelDetalhes();
 }
@@ -1984,7 +2511,7 @@ function initControles() {
         document.body.classList.add("text-scale-small");
       }
       var defLayer = localStorage.getItem("equo_default_layer");
-      if (defLayer && ["prioridade", "risco", "arb", "vuln"].indexOf(defLayer) !== -1) {
+      if (defLayer && ["prioridade", "risco", "arb", "vuln", "alagamento"].indexOf(defLayer) !== -1) {
         estado.camadaAtiva = defLayer;
       }
     } catch (ePref) {
