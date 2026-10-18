@@ -75,22 +75,69 @@
   // Executa imediatamente para evitar qualquer piscamento visual (FOUC)
   aplicarPreferenciasSalvas();
 
-  /* ══ 2. GESTÃO DO NOME DE EXIBIÇÃO DO GESTOR ════════════════ */
-  var DEFAULT_USER_NAME = "Gestor Demonstrativo";
-
+  /* ══ 2. GESTÃO DO NOME DE EXIBIÇÃO E SAUDAÇÃO (MVP) ════════ */
   function getNomeUsuario() {
     try {
       var n = localStorage.getItem("equo_user_name");
       if (n && n.trim().length >= 2) return n.trim();
     } catch (e) {}
-    return DEFAULT_USER_NAME;
+    return "";
+  }
+
+  function getCargoUsuario() {
+    try {
+      var c = localStorage.getItem("equo_user_role");
+      if (c && c.trim().length >= 2) return c.trim();
+    } catch (e) {}
+    return "";
+  }
+
+  function getSaudacao() {
+    var nome = getNomeUsuario();
+    if (nome) {
+      return "Olá, " + nome + "!";
+    }
+    return "Olá! Bem-vindo ao EQUO.";
   }
 
   function sincronizarNomeUsuario() {
     var nome = getNomeUsuario();
-    document.querySelectorAll(".user-display-name").forEach(function(el) {
-      el.textContent = nome;
+    var saudacao = getSaudacao();
+    var cargo = getCargoUsuario();
+
+    // 1. Atualiza saudação principal (ex.: h1#t-ola no Dashboard ou .user-greeting)
+    var elOla = document.getElementById("t-ola");
+    if (elOla) {
+      elOla.textContent = saudacao;
+    }
+    document.querySelectorAll(".user-greeting").forEach(function(el) {
+      el.textContent = saudacao;
     });
+
+    // 2. Atualiza elementos com nome de exibição no cabeçalho e perfil
+    document.querySelectorAll(".user-display-name").forEach(function(el) {
+      el.textContent = nome || "Acesso Demonstrativo";
+    });
+
+    // 3. Atualiza rótulo de cargo/função apenas quando houver informação
+    document.querySelectorAll(".user-role-label").forEach(function(el) {
+      if (cargo) {
+        el.textContent = cargo;
+        el.style.display = "";
+      } else {
+        el.textContent = "Painel Demonstrativo — MVP";
+      }
+    });
+
+    var profileRoleTag = document.querySelector(".profile-role-tag");
+    if (profileRoleTag) {
+      if (cargo) {
+        profileRoleTag.innerHTML = '<svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"/></svg> ' + cargo;
+        profileRoleTag.style.display = "inline-flex";
+      } else {
+        profileRoleTag.style.display = "none";
+      }
+    }
   }
 
   /* ══ 3. SISTEMA DE NOTIFICAÇÕES DEMONSTRATIVAS (MVP) ════════ */
@@ -318,7 +365,7 @@
           '</svg>' +
         '</div>' +
         '<div class="user-menu-info">' +
-          '<strong class="user-display-name">' + nome + '</strong>' +
+          '<strong class="user-display-name">' + (nome || 'Acesso Demonstrativo') + '</strong>' +
           '<small>Perfil Demonstrativo • MVP</small>' +
         '</div>' +
       '</div>' +
@@ -467,6 +514,69 @@
     sincronizarNomeUsuario();
     renderNotificacoes();
     aplicarPreferenciasSalvas();
+    initVLibrasResiliente();
+  }
+
+  /* ══ 4. INICIALIZAÇÃO RESILIENTE DO VLIBRAS (ACESSIBILIDADE EM LIBRAS) ═ */
+  function initVLibrasResiliente() {
+    var widgetContainer = document.getElementById("vlibras-widget");
+    if (!widgetContainer) return;
+
+    // Vincula atalho do footer para abrir o VLibras
+    var linkFooterVlibras = document.getElementById("link-footer-vlibras");
+    if (linkFooterVlibras) {
+      linkFooterVlibras.addEventListener("click", function(e) {
+        e.preventDefault();
+        var btnVw = document.querySelector("[vw-access-button]");
+        if (btnVw) {
+          btnVw.click();
+        }
+      });
+    }
+
+    // Se já carregado anteriormente
+    if (window.VLibras && typeof window.VLibras.Widget === "function") {
+      try {
+        new window.VLibras.Widget("https://vlibras.gov.br/app");
+      } catch (e) {
+        console.warn("[EQUO] Erro ao instanciar VLibras:", e);
+      }
+      return;
+    }
+
+    // Injeção dinâmica e assíncrona com tratamento de falha de rede/timeout
+    try {
+      var script = document.createElement("script");
+      script.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+      script.async = true;
+      script.defer = true;
+
+      var timeoutId = setTimeout(function() {
+        if (!window.VLibras) {
+          console.info("[EQUO] VLibras em espera ou rede externa offline. Acessibilidade nativa WCAG 2.1 AA ativa.");
+        }
+      }, 3500);
+
+      script.onload = function() {
+        clearTimeout(timeoutId);
+        try {
+          if (window.VLibras && typeof window.VLibras.Widget === "function") {
+            new window.VLibras.Widget("https://vlibras.gov.br/app");
+          }
+        } catch (err) {
+          console.warn("[EQUO] Inicialização do VLibras interceptada com segurança:", err);
+        }
+      };
+
+      script.onerror = function() {
+        clearTimeout(timeoutId);
+        console.info("[EQUO] Script externo VLibras não carregado (modo offline). A plataforma segue com 100% de suporte nativo.");
+      };
+
+      document.head.appendChild(script);
+    } catch (err) {
+      console.warn("[EQUO] Falha ao tentar carregar VLibras:", err);
+    }
   }
 
   function setTema(novoTema) {
@@ -493,7 +603,7 @@
     if (e.key === "equo_theme" || e.key === "equo_high_contrast" || e.key === "equo_reduce_motion" || e.key === "equo_font_size") {
       aplicarPreferenciasSalvas();
     }
-    if (e.key === "equo_user_name") {
+    if (e.key === "equo_user_name" || e.key === "equo_user_role") {
       sincronizarNomeUsuario();
     }
     if (e.key === "equo_notificacoes_lidas") {
@@ -512,11 +622,28 @@
     getNomeUsuario: getNomeUsuario,
     setNomeUsuario: function(novoNome) {
       try {
-        localStorage.setItem("equo_user_name", novoNome.trim());
+        if (novoNome && novoNome.trim()) {
+          localStorage.setItem("equo_user_name", novoNome.trim());
+        } else {
+          localStorage.removeItem("equo_user_name");
+        }
       } catch (e) {}
       sincronizarNomeUsuario();
       renderMenuUsuario();
     },
+    getCargoUsuario: getCargoUsuario,
+    setCargoUsuario: function(novoCargo) {
+      try {
+        if (novoCargo && novoCargo.trim()) {
+          localStorage.setItem("equo_user_role", novoCargo.trim());
+        } else {
+          localStorage.removeItem("equo_user_role");
+        }
+      } catch (e) {}
+      sincronizarNomeUsuario();
+    },
+    getSaudacao: getSaudacao,
+    sincronizarNomeUsuario: sincronizarNomeUsuario,
     marcarComoLida: marcarComoLida,
     marcarTodasComoLidas: marcarTodasComoLidas,
     restaurarNotificacoes: restaurarNotificacoes,

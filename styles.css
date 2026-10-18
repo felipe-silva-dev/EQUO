@@ -157,11 +157,44 @@ body {
 }
 
 @media (max-width: 768px) {
-  body { flex-direction: column; }
+  body {
+    flex-direction: column;
+    overflow-x: hidden;
+  }
   .sidebar { width: 100%; height: auto; position: static; }
   .sidebar-art { display: none; }
-  .main { padding: 0 14px 24px; }
-  .top { flex-wrap: wrap; }
+  .main {
+    padding: 0 12px 24px;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+  .top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .search {
+    width: 100%;
+  }
+  .top-right {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+  }
+  .user-profile-btn .user {
+    display: none;
+  }
+  /* Previne auto-zoom indesejado no iOS Safari ao focar formulários em mobile */
+  input[type="text"],
+  input[type="search"],
+  input[type="email"],
+  input[type="password"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

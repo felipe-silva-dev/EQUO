@@ -144,7 +144,7 @@
                 <path d="M8 30c0-5 4.5-8 10-8s10 3 10 8" fill="#e8f5f0" />
               </svg>
             </div>
-            <p class="user"><span class="user-display-name">Gestor Demonstrativo</span><small>Painel Demonstrativo — MVP</small></p>
+            <p class="user"><span class="user-display-name">Acesso Demonstrativo</span><small class="user-role-label">Painel Demonstrativo — MVP</small></p>
             <svg class="ic ic-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           </button>
           <div id="user-dropdown-menu" class="user-dropdown-menu" role="menu" hidden></div>
@@ -264,7 +264,7 @@
         </article>
 
         <!-- Seção 4: Metodologia de Cálculo e Indicadores -->
-        <article class="card doc-section-full">
+        <article class="card doc-section-full" id="metodologia">
           <div class="card-header">
             <div>
               <h2>4. Metodologia de Cálculo e Transparência Algorítmica</h2>
@@ -341,7 +341,7 @@
         </article>
 
         <!-- Seção 5: Rastreabilidade dos Dados: Reais vs. Simulados -->
-        <article class="card doc-section-full">
+        <article class="card doc-section-full" id="fontes">
           <div class="card-header">
             <div>
               <h2>5. Rastreabilidade dos Dados: Reais vs. Simulados</h2>
@@ -448,11 +448,359 @@
           </div>
         </article>
 
+        <!-- Seção 8: Vozes do Território — Participação Comunitária Cidadã -->
+        <article class="card" id="vozes-cidada">
+          <div class="card-header" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                <h2>8. Vozes do Território — Participação Comunitária Cidadã</h2>
+                <span class="vozes-tag-demo" style="background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;font-size:.70rem;font-weight:700;padding:2px 8px;border-radius:99px;text-transform:uppercase;">Acesso Público Aberto</span>
+              </div>
+              <p class="card-subtitle">Como moradores, coletivos de bairro e pesquisadores colaboram com dados de microclima e drenagem sem necessidade de login.</p>
+            </div>
+            <button class="btn btn-sm btn-vozes-novo" id="btn-abrir-contribuicao-publica" type="button" aria-haspopup="dialog" aria-controls="modal-contribuicao-publica">
+              <span aria-hidden="true">📍</span>
+              <span>+ Enviar contribuição cidadã</span>
+            </button>
+          </div>
+          <p>
+            O EQUO parte do entendimento de que os indicadores estatísticos e cartográficos ganham robustez real quando cruzados com o conhecimento empírico de quem transita e reside diariamente nos bairros. Qualquer cidadão pode registrar observações de campo sobre:
+          </p>
+          <ul class="data-box-list" style="margin-top: 8px;">
+            <li><strong>Calor extremo e falta de sombra:</strong> Ruas, pontos de ônibus e corredores de pedestres sem cobertura vegetal.</li>
+            <li><strong>Alagamentos e drenagem insuficiente:</strong> Trechos viários críticos, bueiros entupidos ou canais assoreados com acúmulo de água.</li>
+            <li><strong>Potencial para arborização:</strong> Canteiros centrais amplos, praças necessitando de manejo ou passeios públicos com espaço adequado.</li>
+            <li><strong>Percepção comunitária:</strong> Impactos sentidos na saúde de crianças e idosos durante eventos de calor intenso.</li>
+          </ul>
+
+          <div class="modal-alert-box" style="margin-top: 14px; background: #f0fdf4; border-color: #86efac;">
+            <strong style="color: #166534; display: block; margin-bottom: 4px;">Transparência do Acesso Aberto Cidadão:</strong>
+            <p style="margin: 0; color: #166534; font-size: 0.83rem; line-height: 1.5;">
+              Não é exigido login, cadastro de senha nem informe de dados pessoais sensíveis (CPF ou endereço privado). O relato é armazenado localmente no navegador (LocalStorage) e exibido para simulação do potencial da ciência cidadã na tomada de decisão pública.
+            </p>
+          </div>
+        </article>
+
       </div>
     </main>
+
+    <!-- Footer Global Institucional -->
+    <footer class="app-footer" role="contentinfo" aria-label="Rodapé institucional da plataforma EQUO">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <!-- Coluna 1: Identidade e Proposta -->
+          <div class="footer-col footer-col-brand">
+            <div class="footer-brand-title">
+              <svg class="ic ic-sm footer-logo-icon" aria-hidden="true"><use href="#i-location"/></svg>
+              <span>EQUO</span>
+              <span class="footer-version-tag" title="Versão atual do MVP">v0.9.0-mvp</span>
+            </div>
+            <p class="footer-brand-desc">
+              Plataforma de inteligência territorial e suporte à tomada de decisão para mitigação de ilhas de calor, ampliação da arborização e justiça climática na cidade de São Paulo.
+            </p>
+            <div class="footer-status-pill" role="status">
+              <span class="status-indicator-dot" aria-hidden="true"></span>
+              <span>Ambiente Experimental &bull; MVP Demonstrativo</span>
+            </div>
+          </div>
+
+          <!-- Coluna 2: Navegação & Metodologia -->
+          <div class="footer-col">
+            <h4 class="footer-col-title">Navegação &amp; Fontes</h4>
+            <ul class="footer-links-list">
+              <li><a href="index.html" class="footer-link">Dashboard Territorial</a></li>
+              <li><a href="sobre.html" class="footer-link">Sobre o Projeto &amp; Governança</a></li>
+              <li><a href="sobre.html#metodologia" class="footer-link">Metodologia Multicritério</a></li>
+              <li><a href="sobre.html#fontes" class="footer-link">Bases Oficiais (GeoSampa / CGE / CEM)</a></li>
+              <li><a href="configuracoes.html" class="footer-link">Configurações da Plataforma</a></li>
+            </ul>
+          </div>
+
+          <!-- Coluna 3: Acessibilidade & Suporte -->
+          <div class="footer-col">
+            <h4 class="footer-col-title">Acessibilidade &amp; Contato</h4>
+            <ul class="footer-links-list">
+              <li><a href="configuracoes.html" class="footer-link">Preferências de Acessibilidade</a></li>
+              <li><a href="#vlibras-widget" class="footer-link" id="link-footer-vlibras" title="Abrir tradução em Libras pelo VLibras">Tradução em Libras (VLibras)</a></li>
+              <li>
+                <span class="footer-keyboard-hint">Atalhos: <kbd>Alt</kbd>+<kbd>T</kbd> (Tema) &bull; <kbd>Esc</kbd> (Fechar)</span>
+              </li>
+              <li class="footer-contact-item">
+                <span class="footer-contact-label">Contato institucional &amp; suporte:</span>
+                <a href="mailto:contato@equo.org.br?subject=Contato%20EQUO%20S%C3%A3o%20Paulo" class="footer-contact-link" title="Enviar e-mail para a equipe do projeto">
+                  <svg class="ic ic-xs" aria-hidden="true" style="width:14px;height:14px;"><use href="#i-info"/></svg>
+                  contato@equo.org.br
+                </a>
+                <span class="footer-contact-note">(Endereço configurável &mdash; preencher antes da publicação oficial)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Linha Inferior: Aviso de Caráter Demonstrativo e Isenção de Responsabilidade -->
+        <div class="footer-bottom-bar">
+          <div class="footer-disclaimer">
+            <strong>Aviso Legal &amp; Metodológico:</strong> O EQUO é um protótipo experimental de validação funcional. As análises combinam dados cartográficos municipais abertos com modelagens demonstrativas e relatos comunitários para suporte à reflexão técnica. <em>Não substitui laudos técnicos oficiais, medições in loco nem determinações da Defesa Civil ou órgãos reguladores.</em> Decisões de campo devem ser sempre humanas.
+          </div>
+          <div class="footer-copy">
+            &copy; 2025&ndash;2026 EQUO SP &bull; Plataforma Aberta de Equidade Urbana &bull; Versão 0.9.0-mvp
+          </div>
+        </div>
+      </div>
+    </footer>
   </div><!-- /main -->
 
+  <!-- Modal: Envio Aberto de Contribuição Comunitária Cidadã (Sem necessidade de login) -->
+  <div id="modal-contribuicao-publica" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-public-title" hidden>
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <h2 id="modal-public-title" class="modal-title">
+          <svg class="ic" aria-hidden="true" style="color:#1b8a63;"><use href="#i-location"/></svg>
+          Enviar Relato Comunitário Cidadão
+        </h2>
+        <button class="modal-close-btn" id="btn-fechar-modal-public" type="button" aria-label="Fechar janela">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          Compartilhe sua percepção sobre microclima, falta de sombra, alagamentos ou áreas verdes no seu bairro em São Paulo. Seu relato auxilia a evidenciar demandas locais.
+        </p>
+
+        <div class="modal-alert-box" style="margin: 0 0 16px; background: #f0fdf4; border-color: #86efac;">
+          <strong style="color: #166534; display: block; margin-bottom: 4px;">Aviso de Acesso Aberto Cidadão (MVP):</strong>
+          <p style="margin: 0; color: #166534; font-size: 0.82rem; line-height: 1.45;">
+            Os dados enviados são armazenados localmente no seu navegador para simulação e teste da plataforma. Não são repassados à Prefeitura nem alteram indicadores oficiais de risco.
+          </p>
+        </div>
+
+        <form id="form-contribuicao-publica" novalidate>
+          <div class="form-grid-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+            <div class="form-group">
+              <label for="pub-territorio" class="form-label">Distrito / Território: <span style="color:#dc2626;" title="Obrigatório">*</span></label>
+              <select id="pub-territorio" class="form-select" required aria-required="true" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.84rem;">
+                <option value="">Selecione um distrito de São Paulo...</option>
+                <option value="1|Brasilândia|Norte">Brasilândia (Zona Norte)</option>
+                <option value="2|Grajaú|Sul">Grajaú (Zona Sul)</option>
+                <option value="3|Jardim Ângela|Sul">Jardim Ângela (Zona Sul)</option>
+                <option value="4|Itaquera|Leste">Itaquera (Zona Leste)</option>
+                <option value="5|Lajeado|Leste">Lajeado (Zona Leste)</option>
+                <option value="6|Sapopemba|Leste">Sapopemba (Zona Leste)</option>
+                <option value="7|Capão Redondo|Sul">Capão Redondo (Zona Sul)</option>
+                <option value="8|Cidade Tiradentes|Leste">Cidade Tiradentes (Zona Leste)</option>
+                <option value="9|Perus|Norte">Perus (Zona Norte)</option>
+                <option value="10|Parelheiros|Sul">Parelheiros (Zona Sul)</option>
+                <option value="11|São Mateus|Leste">São Mateus (Zona Leste)</option>
+                <option value="12|Guaianases|Leste">Guaianases (Zona Leste)</option>
+                <option value="13|Tremembé|Norte">Tremembé (Zona Norte)</option>
+                <option value="14|Vila Curuçá|Leste">Vila Curuçá (Zona Leste)</option>
+                <option value="15|Itaim Paulista|Leste">Itaim Paulista (Zona Leste)</option>
+                <option value="16|Campo Limpo|Sul">Campo Limpo (Zona Sul)</option>
+                <option value="17|Pirituba|Norte">Pirituba (Zona Norte)</option>
+                <option value="18|Freguesia do Ó|Norte">Freguesia do Ó (Zona Norte)</option>
+                <option value="19|Jabaquara|Sul">Jabaquara (Zona Sul)</option>
+                <option value="20|Jaraguá|Norte">Jaraguá (Zona Norte)</option>
+                <option value="21|Ermelino Matarazzo|Leste">Ermelino Matarazzo (Zona Leste)</option>
+                <option value="22|Penha|Leste">Penha (Zona Leste)</option>
+                <option value="23|Mooca|Leste">Mooca (Zona Leste)</option>
+                <option value="24|Santana|Norte">Santana (Zona Norte)</option>
+                <option value="25|Vila Mariana|Sul">Vila Mariana (Zona Sul)</option>
+                <option value="26|Santo Amaro|Sul">Santo Amaro (Zona Sul)</option>
+                <option value="27|Lapa|Oeste">Lapa (Zona Oeste)</option>
+                <option value="28|Butantã|Oeste">Butantã (Zona Oeste)</option>
+                <option value="29|Pinheiros|Oeste">Pinheiros (Zona Oeste)</option>
+                <option value="30|Sé|Centro">Sé (Centro)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="pub-categoria" class="form-label">Categoria do problema: <span style="color:#dc2626;" title="Obrigatório">*</span></label>
+              <select id="pub-categoria" class="form-select" required aria-required="true" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.84rem;">
+                <option value="">Selecione a categoria...</option>
+                <option value="calor">Calor &amp; Sombra (Falta crítica de árvores / calçadas quentes)</option>
+                <option value="alagamento">Alagamento Frequente (Enxurrada / invasão de vias)</option>
+                <option value="drenagem">Drenagem Urbana (Bueiros entupidos / canais assoreados)</option>
+                <option value="arvores">Áreas Verdes (Canteiro ou praça degradada / espaço para plantio)</option>
+                <option value="outro">Outro impacto socioambiental</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:14px;">
+            <label for="pub-ponto" class="form-label">Ponto de referência ou localização aproximada:</label>
+            <input type="text" id="pub-ponto" class="form-input" placeholder="Ex.: Próximo ao ponto de ônibus da Av. principal, cruzamento com Rua Y" maxlength="120" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.84rem;">
+            <small style="display:block;margin-top:3px;color:#64748b;font-size:0.75rem;">Por privacidade, não informe o número da sua residência nem dados privados.</small>
+          </div>
+
+          <div class="form-group" style="margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <label for="pub-descricao" class="form-label">Descrição detalhada do relato: <span style="color:#dc2626;" title="Obrigatório">*</span></label>
+              <span id="pub-char-count" style="font-size:0.75rem;color:#64748b;">0 / 600</span>
+            </div>
+            <textarea id="pub-descricao" class="form-textarea" rows="4" minlength="15" maxlength="600" required aria-required="true" placeholder="Descreva a situação observada no local (mínimo de 15 caracteres)..." style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.84rem;font-family:inherit;"></textarea>
+          </div>
+
+          <div class="form-group" style="margin-bottom:16px;">
+            <label for="pub-autor" class="form-label">Identificação opcional (pseudônimo ou papel local):</label>
+            <input type="text" id="pub-autor" class="form-input" placeholder="Ex.: Morador(a) do bairro, Estudante, Agente Comunitário(a)" maxlength="70" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.84rem;">
+            <small style="display:block;margin-top:3px;color:#64748b;font-size:0.75rem;">Não informe CPF, RG nem e-mail pessoal.</small>
+          </div>
+
+          <div id="pub-form-feedback" class="form-feedback-msg" role="alert" hidden style="margin-bottom:14px;padding:8px 12px;border-radius:8px;font-size:0.82rem;"></div>
+
+          <div class="modal-footer" style="display:flex;justify-content:flex-end;gap:10px;">
+            <button class="btn btn-ghost" id="btn-cancelar-modal-public" type="button">Cancelar</button>
+            <button class="btn btn-primary" id="btn-salvar-modal-public" type="submit">Registrar relato cidadão</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Widget Acessível VLibras (Tradução para Libras - Solução Pública Aberta) -->
+  <div vw class="enabled" aria-label="Acessibilidade em Libras" id="vlibras-widget">
+    <div vw-access-button class="active" title="Abrir tradutor de Libras"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+
   <script src="shared.js"></script>
+  <script>
+    // Gerenciamento do Modal de Contribuição Pública Aberta em sobre.html
+    (function() {
+      var btnAbrir = document.getElementById("btn-abrir-contribuicao-publica");
+      var modal = document.getElementById("modal-contribuicao-publica");
+      var btnFechar = document.getElementById("btn-fechar-modal-public");
+      var btnCancelar = document.getElementById("btn-cancelar-modal-public");
+      var form = document.getElementById("form-contribuicao-publica");
+      var feedback = document.getElementById("pub-form-feedback");
+      var txtDesc = document.getElementById("pub-descricao");
+      var charCounter = document.getElementById("pub-char-count");
+
+      function abrirModal() {
+        if (!modal) return;
+        modal.hidden = false;
+        modal.classList.add("visible");
+        var first = modal.querySelector("#pub-territorio");
+        if (first) first.focus();
+      }
+
+      function fecharModal() {
+        if (!modal) return;
+        modal.hidden = true;
+        modal.classList.remove("visible");
+        if (btnAbrir) btnAbrir.focus();
+      }
+
+      if (btnAbrir) btnAbrir.addEventListener("click", abrirModal);
+      if (btnFechar) btnFechar.addEventListener("click", fecharModal);
+      if (btnCancelar) btnCancelar.addEventListener("click", fecharModal);
+
+      if (modal) {
+        modal.addEventListener("click", function(e) {
+          if (e.target === modal) fecharModal();
+        });
+        document.addEventListener("keydown", function(e) {
+          if (e.key === "Escape" && !modal.hidden) fecharModal();
+        });
+      }
+
+      if (txtDesc && charCounter) {
+        txtDesc.addEventListener("input", function() {
+          charCounter.textContent = this.value.length + " / 600";
+        });
+      }
+
+      // Se URL tiver #vozes-cidada, faz scroll suave até a seção
+      if (window.location.hash === "#vozes-cidada") {
+        var secVozes = document.getElementById("vozes-cidada");
+        if (secVozes) secVozes.scrollIntoView({ behavior: "smooth" });
+      }
+
+      if (form) {
+        form.addEventListener("submit", function(e) {
+          e.preventDefault();
+          var valTerritorio = document.getElementById("pub-territorio").value;
+          var valCat = document.getElementById("pub-categoria").value;
+          var valPonto = document.getElementById("pub-ponto").value.trim();
+          var valDesc = txtDesc ? txtDesc.value.trim() : "";
+          var valAutor = document.getElementById("pub-autor").value.trim();
+
+          if (!valTerritorio) {
+            mostrarMsg("Por favor, selecione um distrito de São Paulo.", "error");
+            return;
+          }
+          if (!valCat) {
+            mostrarMsg("Por favor, selecione a categoria do problema.", "error");
+            return;
+          }
+          if (!valDesc || valDesc.length < 15) {
+            mostrarMsg("A descrição deve conter no mínimo 15 caracteres.", "error");
+            return;
+          }
+
+          var partes = valTerritorio.split("|");
+          var distId = parseInt(partes[0], 10);
+          var distNome = partes[1] || "Distrito SP";
+          var distZona = partes[2] || "São Paulo";
+
+          var catRotulos = {
+            calor: "Calor & Sombra",
+            alagamento: "Alagamento",
+            drenagem: "Drenagem Urbana",
+            arvores: "Áreas Verdes",
+            outro: "Outro"
+          };
+
+          var novaContrib = {
+            id: "contrib-" + Date.now(),
+            distritoId: distId,
+            distritoNome: distNome,
+            distritoZona: distZona,
+            categoria: valCat,
+            categoriaRotulo: catRotulos[valCat] || "Relato",
+            ponto: valPonto || "Localização indicada em " + distNome,
+            descricao: valDesc,
+            frequencia: "recorrente",
+            frequenciaRotulo: "Recorrente",
+            autor: valAutor || "Morador(a) / Cidadão(ã)",
+            imagemData: null,
+            dataHora: new Date().toLocaleDateString("pt-BR") + " às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }),
+            isDemo: false
+          };
+
+          try {
+            var raw = localStorage.getItem("equo_vozes_contribs");
+            var lista = raw ? JSON.parse(raw) : [];
+            if (!Array.isArray(lista)) lista = [];
+            lista.unshift(novaContrib);
+            localStorage.setItem("equo_vozes_contribs", JSON.stringify(lista));
+          } catch(err) {
+            console.error("Erro ao salvar relato público:", err);
+          }
+
+          mostrarMsg("✓ Relato comunitário registrado com sucesso no seu navegador! Ele também estará visível no mural do Dashboard.", "success");
+          form.reset();
+          if (charCounter) charCounter.textContent = "0 / 600";
+          setTimeout(fecharModal, 2200);
+        });
+      }
+
+      function mostrarMsg(msg, tipo) {
+        if (!feedback) return;
+        feedback.hidden = false;
+        feedback.textContent = msg;
+        if (tipo === "error") {
+          feedback.style.background = "#fef2f2";
+          feedback.style.border = "1px solid #fecaca";
+          feedback.style.color = "#991b1b";
+        } else {
+          feedback.style.background = "#f0fdf4";
+          feedback.style.border = "1px solid #86efac";
+          feedback.style.color = "#166534";
+        }
+      }
+    })();
+  </script>
   <script>
     // Busca na página de documentação
     (function() {

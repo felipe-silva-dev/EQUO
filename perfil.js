@@ -27,10 +27,13 @@
     }, 2800);
   }
 
+  var inputCargo = document.getElementById("input-perfil-cargo");
+
   function carregarNomeAtual() {
-    if (!inputNome) return;
-    var nomeAtual = window.EquoShared ? window.EquoShared.getNomeUsuario() : (localStorage.getItem("equo_user_name") || "Gestor Demonstrativo");
-    inputNome.value = nomeAtual;
+    var nomeAtual = window.EquoShared ? window.EquoShared.getNomeUsuario() : (localStorage.getItem("equo_user_name") || "");
+    var cargoAtual = window.EquoShared ? window.EquoShared.getCargoUsuario() : (localStorage.getItem("equo_user_role") || "");
+    if (inputNome) inputNome.value = nomeAtual;
+    if (inputCargo) inputCargo.value = cargoAtual;
     limparErro();
   }
 
@@ -54,20 +57,22 @@
   if (form) {
     form.addEventListener("submit", function(e) {
       e.preventDefault();
-      var val = inputNome.value.trim();
+      var val = inputNome ? inputNome.value.trim() : "";
+      var valCargo = inputCargo ? inputCargo.value.trim() : "";
 
-      if (!val) {
-        mostrarErro("O nome de exibição não pode ficar vazio.");
+      // Nome é opcional; porém, se preenchido, deve ter entre 2 e 40 caracteres
+      if (val && val.length < 2) {
+        mostrarErro("O nome de exibição deve conter pelo menos 2 caracteres se informado.");
         return;
       }
 
-      if (val.length < 2) {
-        mostrarErro("O nome deve conter pelo menos 2 caracteres.");
-        return;
-      }
-
-      if (val.length > 40) {
+      if (val && val.length > 40) {
         mostrarErro("O nome deve conter no máximo 40 caracteres.");
+        return;
+      }
+
+      if (valCargo && valCargo.length > 50) {
+        mostrarErro("A profissão ou função deve conter no máximo 50 caracteres.");
         return;
       }
 
@@ -75,16 +80,36 @@
 
       if (window.EquoShared) {
         window.EquoShared.setNomeUsuario(val);
+        window.EquoShared.setCargoUsuario(valCargo);
       } else {
-        localStorage.setItem("equo_user_name", val);
+        if (val) {
+          localStorage.setItem("equo_user_name", val);
+        } else {
+          localStorage.removeItem("equo_user_name");
+        }
+        if (valCargo) {
+          localStorage.setItem("equo_user_role", valCargo);
+        } else {
+          localStorage.removeItem("equo_user_role");
+        }
       }
 
-      mostrarToast("Nome de exibição atualizado com sucesso!");
+      if (val) {
+        mostrarToast("Perfil atualizado! Saudação personalizada: Olá, " + val + "!");
+      } else {
+        mostrarToast("Perfil atualizado! Saudação padrão: Olá! Bem-vindo ao EQUO.");
+      }
     });
   }
 
   if (inputNome) {
     inputNome.addEventListener("input", function() {
+      limparErro();
+    });
+  }
+
+  if (inputCargo) {
+    inputCargo.addEventListener("input", function() {
       limparErro();
     });
   }
@@ -98,14 +123,15 @@
 
   if (btnRestaurar) {
     btnRestaurar.addEventListener("click", function() {
-      var padrao = "Gestor Demonstrativo";
       if (window.EquoShared) {
-        window.EquoShared.setNomeUsuario(padrao);
+        window.EquoShared.setNomeUsuario("");
+        window.EquoShared.setCargoUsuario("");
       } else {
-        localStorage.setItem("equo_user_name", padrao);
+        localStorage.removeItem("equo_user_name");
+        localStorage.removeItem("equo_user_role");
       }
       carregarNomeAtual();
-      mostrarToast("Nome restaurado para o padrão demonstrativo.");
+      mostrarToast("Identificação restaurada para a saudação padrão.");
     });
   }
 

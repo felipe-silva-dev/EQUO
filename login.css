@@ -755,6 +755,15 @@ body.login-page {
     width: 100%;
     justify-content: center;
   }
+
+  .input-field {
+    font-size: 16px !important;
+    min-height: 44px;
+  }
+
+  .btn-login {
+    min-height: 44px;
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -844,5 +853,102 @@ body.dark-theme.login-page .btn-secondary {
 body.dark-theme.login-page .btn-secondary:hover {
   background: #333333 !important;
   color: #ffffff !important;
+}
+
+/* ── Acesso Público Cidadão Aberto no Login ─────────────────── */
+.login-public-section {
+  margin-top: 14px;
+}
+
+.login-public-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.76rem;
+  margin-bottom: 10px;
+}
+
+.login-public-divider::before,
+.login-public-divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.login-public-divider span {
+  padding: 0 10px;
+}
+
+.login-public-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.login-public-link {
+  flex: 1;
+  min-width: 140px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #334155;
+  font-size: 0.77rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all .15s ease;
+  text-align: center;
+}
+
+.login-public-link:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.login-public-link.highlight {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.login-public-link.highlight:hover {
+  background: #d1fae5;
+  border-color: #6ee7b7;
+}
+
+body.dark-theme.login-page .login-public-divider::before,
+body.dark-theme.login-page .login-public-divider::after {
+  border-bottom-color: #383838;
+}
+
+body.dark-theme.login-page .login-public-divider span {
+  color: #9ca3af;
+}
+
+body.dark-theme.login-page .login-public-link {
+  background: #262626;
+  border-color: #404040;
+  color: #e5e7eb;
+}
+
+body.dark-theme.login-page .login-public-link:hover {
+  background: #333333;
+  color: #ffffff;
+}
+
+body.dark-theme.login-page .login-public-link.highlight {
+  background: #172a20;
+  border-color: #065f46;
+  color: #a7f3d0;
+}
+
+body.dark-theme.login-page .login-public-link.highlight:hover {
+  background: #1e3a2b;
 }
 

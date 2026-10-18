@@ -176,7 +176,7 @@
                 <path d="M8 30c0-5 4.5-8 10-8s10 3 10 8" fill="#e8f5f0" />
               </svg>
             </div>
-            <p class="user"><span class="user-display-name">Gestor Demonstrativo</span><small>Painel Demonstrativo — MVP</small></p>
+            <p class="user"><span class="user-display-name">Acesso Demonstrativo</span><small class="user-role-label">Painel Demonstrativo — MVP</small></p>
             <svg class="ic ic-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           </button>
           <div id="user-dropdown-menu" class="user-dropdown-menu" role="menu" hidden></div>
@@ -190,7 +190,7 @@
       <section class="hero" aria-labelledby="t-ola">
         <img src="img/hero_sp.jpg" alt="Panorama urbano de São Paulo com cobertura arbórea" class="hero-bg-img">
         <p id="data-hoje"></p>
-        <h1 id="t-ola">Olá, Gestor!</h1>
+        <h1 id="t-ola" class="user-greeting">Olá! Bem-vindo ao EQUO.</h1>
         <p>Ambiente demonstrativo para suporte à decisão na priorização de arborização urbana e mitigação de ilhas de calor em São Paulo.</p>
         <p class="hero-msg"><span class="hero-msg-icon" aria-hidden="true">🌿</span> Decisões mais informadas para
           cidades mais resilientes.</p>
@@ -291,8 +291,8 @@
           </div>
 
           <div class="map-footer-notes">
-            <span class="nota-fonte"><strong>Base territorial:</strong> Contornos oficiais dos distritos (GeoSampa / PMSP). Hidrografia: Rios Tietê, Pinheiros e Represas Billings e Guarapiranga.</span>
-            <span class="nota-disclaimer">Dados microclimáticos e pontuações simulados para validação do protótipo (MVP).</span>
+            <span class="nota-fonte"><strong>Base territorial oficial:</strong> Malha completa dos 96 distritos do Município de São Paulo (GeoSampa / PMSP). Hidrografia: Rios Tietê e Pinheiros, Represas Billings e Guarapiranga. Áreas externas representam municípios vizinhos da RMSP.</span>
+            <span class="nota-disclaimer"><strong>Cobertura do MVP:</strong> 30 distritos monitorados (29 com modelagem simulada de calor/vegetação + 1 sob levantamento de mananciais) e 66 distritos contextuais sem levantamento nesta etapa. Dados simulados para validação do protótipo.</span>
           </div>
         </div>
 
@@ -354,36 +354,274 @@
           <p class="nota">*Valores demonstrativos estruturados para o MVP no Município de São Paulo. Não representam medições oficiais definitivas.</p>
         </section>
 
-        <!-- Gráfico Comparativo por Distrito -->
-        <section class="card" aria-labelledby="t-graf" id="card-grafico">
-          <div class="card-header">
-            <div>
-              <h2 id="t-graf">Comparativo de indicadores essenciais</h2>
-              <p class="card-subtitle">Exposição ao calor, cobertura arbórea e vulnerabilidade social por distrito.</p>
+        <!-- Painel Comunitário: Vozes do Território -->
+        <section class="card card-vozes-territorio" id="card-vozes" aria-labelledby="t-vozes">
+          <div class="card-header card-header-vozes">
+            <div class="vozes-title-wrap">
+              <div class="vozes-title-main">
+                <h2 id="t-vozes">Vozes do Território <span class="count-badge" id="count-vozes-badge" aria-live="polite">6</span></h2>
+                <span class="vozes-tag-demo" title="Espaço colaborativo comunitário em validação funcional">Contribuições Comunitárias</span>
+              </div>
+              <p class="card-subtitle">Relatos comunitários de campo sobre ilhas de calor, alagamentos, drenagem e arborização em São Paulo.</p>
+            </div>
+            <button class="btn btn-sm btn-vozes-novo" id="btn-abrir-contribuicao" type="button" aria-haspopup="dialog" aria-controls="modal-contribuicao">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#i-pin"/></svg>
+              <span>+ Enviar contribuição</span>
+            </button>
+          </div>
+
+          <!-- Filtros por categoria temática -->
+          <div class="vozes-filter-bar" role="tablist" aria-label="Filtrar relatos comunitários por categoria">
+            <button class="vozes-pill active" data-vcat="todas" type="button" role="tab" aria-selected="true">Todas (<span id="cont-vcat-todas">6</span>)</button>
+            <button class="vozes-pill" data-vcat="calor" type="button" role="tab" aria-selected="false">Calor &amp; Sombra (<span id="cont-vcat-calor">2</span>)</button>
+            <button class="vozes-pill" data-vcat="alagamento" type="button" role="tab" aria-selected="false">Alagamentos (<span id="cont-vcat-alagamento">1</span>)</button>
+            <button class="vozes-pill" data-vcat="drenagem" type="button" role="tab" aria-selected="false">Drenagem Urbana (<span id="cont-vcat-drenagem">2</span>)</button>
+            <button class="vozes-pill" data-vcat="arvores" type="button" role="tab" aria-selected="false">Áreas Verdes (<span id="cont-vcat-arvores">1</span>)</button>
+          </div>
+
+          <!-- Banner de Transparência e Caráter Demonstrativo -->
+          <div class="vozes-transparencia-banner" role="note">
+            <svg class="ic ic-sm" aria-hidden="true" style="color:#1b8a63; flex-shrink:0;"><use href="#i-info"/></svg>
+            <div class="vozes-transp-texto">
+              <strong>Transparência &amp; Uso de Dados:</strong> Os relatos abaixo são demonstrativos e apoiam vistorias técnicas. Contribuições comunitárias complementam indicadores oficiais, mas <em>não alteram automaticamente</em> os scores algorítmicos nem substituem medições oficiais.
             </div>
           </div>
-          <div class="graf-zone-bar" role="tablist" aria-label="Filtrar gráfico por região">
-            <button class="graf-zone-pill active" data-gzona="top" type="button" role="tab" aria-selected="true">Top Prioritários (8)</button>
-            <button class="graf-zone-pill" data-gzona="Centro" type="button" role="tab" aria-selected="false">Centro (6)</button>
-            <button class="graf-zone-pill" data-gzona="Zona Norte" type="button" role="tab" aria-selected="false">Norte (6)</button>
-            <button class="graf-zone-pill" data-gzona="Zona Leste" type="button" role="tab" aria-selected="false">Leste (7)</button>
-            <button class="graf-zone-pill" data-gzona="Zona Oeste" type="button" role="tab" aria-selected="false">Oeste (5)</button>
-            <button class="graf-zone-pill" data-gzona="Zona Sul" type="button" role="tab" aria-selected="false">Sul (6)</button>
-            <button class="graf-zone-pill" data-gzona="todas" type="button" role="tab" aria-selected="false">Todos (30)</button>
+
+          <!-- Lista rolável de relatos comunitários -->
+          <div class="vozes-lista-wrap" id="vozes-lista" role="feed" aria-busy="false" aria-label="Lista de relatos comunitários">
+            <!-- Renderizado dinamicamente via renderVozesTerritorio() -->
           </div>
-          <div class="graf-legend-wrap">
-            <span class="graf-legend-title">Séries ativas:</span>
-            <ul class="legend legend-interactive" id="legenda-graf" aria-label="Filtro de séries do gráfico"></ul>
+
+          <!-- Roadmap: Observatório Cidadão do EQUO -->
+          <div class="observatorio-callout">
+            <div class="obs-header">
+              <svg class="ic ic-sm" aria-hidden="true" style="color:#1b8a63;"><use href="#i-ai"/></svg>
+              <strong>Observatório Cidadão do EQUO (Roadmap)</strong>
+            </div>
+            <p class="obs-desc">
+              Na versão futura com infraestrutura de nuvem e moderação cidadã, cada contribuição receberá um protocolo de rastreamento com fluxo de triagem: 
+              <span class="obs-flow"><code>Recebido</code> &rarr; <code>Aguardando análise</code> &rarr; <code>Em análise técnica</code> &rarr; <code>Verificado em campo</code> &rarr; <code>Incorporado ao plano</code></span>.
+              Neste MVP experimental, os registros submetidos ficam salvos na sessão local do seu navegador.
+            </p>
           </div>
-          <div class="grafico-wrap">
-            <svg id="grafico" viewBox="0 0 460 215" role="img" aria-label="Gráfico de barras comparando indicadores simulados por distrito paulistano"></svg>
-            <div id="grafico-tooltip" class="graf-tooltip" role="tooltip" aria-hidden="true"></div>
-          </div>
-          <p class="nota">Clique nas barras para sincronizar diretamente com o mapa e com o dossiê lateral.</p>
         </section>
 
-      </div>
+      </div><!-- /.grid-analises -->
+
+      <!-- Seção: Laboratório de Sensibilidade & Priorização Territorial (Experimental) -->
+      <section class="card secao-laboratorio" id="secao-laboratorio" aria-labelledby="t-lab-priorizacao">
+        <div class="lab-header">
+          <div class="lab-title-group">
+            <div class="lab-title-row">
+              <svg class="ic ic-sm" aria-hidden="true" style="color: #0284c7; width: 22px; height: 22px;"><use href="#i-chart"/></svg>
+              <h2 id="t-lab-priorizacao" class="lab-title">Laboratório de Sensibilidade &amp; Priorização Territorial</h2>
+              <span class="lab-badge" role="status">
+                <svg class="ic ic-xs" aria-hidden="true" style="width: 12px; height: 12px;"><use href="#i-check"/></svg>
+                Simulação Multicritério Alternativa (Experimental)
+              </span>
+            </div>
+            <p class="lab-subtitle">
+              Explore hipóteses metodológicas alternativas para alocação de recursos e plantio arbóreo. Compare como diferentes pesos analíticos alteram o ranking de urgência dos distritos de São Paulo.
+            </p>
+          </div>
+        </div>
+
+        <!-- Seletor de Cenários de Priorização -->
+        <div class="lab-cenarios-nav" role="tablist" aria-label="Cenários de priorização territorial">
+          <button type="button" class="btn-cenario-lab active" data-cenario="padrao" role="tab" aria-selected="true" id="tab-cenario-padrao">
+            <span class="cenario-btn-title">
+              <svg class="ic ic-xs" aria-hidden="true" style="width: 14px; height: 14px;"><use href="#i-check"/></svg>
+              Padrão Multicritério
+            </span>
+            <span class="cenario-btn-pesos">40% Calor &bull; 35% Sombra &bull; 25% Social</span>
+          </button>
+
+          <button type="button" class="btn-cenario-lab" data-cenario="calor" role="tab" aria-selected="false" id="tab-cenario-calor">
+            <span class="cenario-btn-title">
+              <svg class="ic ic-xs" aria-hidden="true" style="width: 14px; height: 14px;"><use href="#i-sun"/></svg>
+              Foco Calor Extremo
+            </span>
+            <span class="cenario-btn-pesos">60% Calor &bull; 20% Sombra &bull; 20% Social</span>
+          </button>
+
+          <button type="button" class="btn-cenario-lab" data-cenario="arborizacao" role="tab" aria-selected="false" id="tab-cenario-arborizacao">
+            <span class="cenario-btn-title">
+              <svg class="ic ic-xs" aria-hidden="true" style="width: 14px; height: 14px;"><use href="#i-location"/></svg>
+              Foco Arborização (PMAU)
+            </span>
+            <span class="cenario-btn-pesos">20% Calor &bull; 60% Sombra &bull; 20% Social</span>
+          </button>
+
+          <button type="button" class="btn-cenario-lab" data-cenario="social" role="tab" aria-selected="false" id="tab-cenario-social">
+            <span class="cenario-btn-title">
+              <svg class="ic ic-xs" aria-hidden="true" style="width: 14px; height: 14px;"><use href="#i-user"/></svg>
+              Justiça Climática (IPVS)
+            </span>
+            <span class="cenario-btn-pesos">25% Calor &bull; 25% Sombra &bull; 50% Social</span>
+          </button>
+
+          <button type="button" class="btn-cenario-lab" data-cenario="drenagem" role="tab" aria-selected="false" id="tab-cenario-drenagem">
+            <span class="cenario-btn-title">
+              <svg class="ic ic-xs" aria-hidden="true" style="width: 14px; height: 14px;"><use href="#i-chart"/></svg>
+              Risco Hidrológico (CGE)
+            </span>
+            <span class="cenario-btn-pesos">35% Alagamento &bull; 25% Calor &bull; 20% Social &bull; 20% Sombra</span>
+          </button>
+        </div>
+
+        <!-- Banner Explicativo do Cenário Ativo -->
+        <div class="lab-cenario-banner" id="lab-cenario-banner" role="region" aria-live="polite">
+          <svg class="ic ic-sm lab-cenario-banner-icon" aria-hidden="true"><use href="#i-info"/></svg>
+          <div class="lab-cenario-banner-content">
+            <h4 id="lab-cenario-nome">Padrão Multicritério EQUO (Cenário Base)</h4>
+            <p id="lab-cenario-desc">
+              Equilíbrio tripartite entre estresse térmico de superfície, déficit severo de cobertura arbórea e vulnerabilidade social da população residente. Garante visão integrada e holística do território.
+            </p>
+          </div>
+        </div>
+
+        <!-- Painel Unificado: Top 5 Territórios Prioritários no Cenário -->
+        <div class="lab-top5-panel" aria-labelledby="t-lab-top5">
+          <div class="lab-col-header">
+            <div class="lab-col-header-info">
+              <h3 id="t-lab-top5" class="lab-col-title">
+                <svg class="ic ic-xs" aria-hidden="true" style="color: #b91c1c;"><use href="#i-pin"/></svg>
+                Top 5 Territórios Prioritários no Cenário
+              </h3>
+              <p class="lab-col-desc text-muted">
+                Territórios que demandam maior prioridade de intervenção socioambiental conforme a ponderação de critérios ativa.
+              </p>
+            </div>
+            <div class="lab-col-header-meta">
+              <span class="text-muted lab-top-indicador-badge" id="lab-top-indicador">
+                <svg class="ic ic-xs" aria-hidden="true" style="width: 14px; height: 14px;"><use href="#i-chart"/></svg>
+                Variação vs. Padrão Multicritério
+              </span>
+            </div>
+          </div>
+          <div class="lab-top-list" id="lab-top-list" role="list">
+            <!-- Renderizado dinamicamente via renderLaboratorio() -->
+          </div>
+        </div>
+
+        <!-- 
+          ═════════════════════════════════════════════════════════════════════════════
+          MÓDULO PRESERVADO PARA ROADMAP FUTURO (v1.1) — COMPARADOR TERRITORIAL DIRETO
+          Retirado da interface ativa do MVP para simplificação da primeira versão.
+          A estrutura de marcação e as funções em main.js (renderComparativoLadoALado,
+          getDistritoPorId, formatarPop, estadoLaboratorio) foram mantidas intactas
+          e documentadas para permitir reativação imediata em versões futuras.
+          ═════════════════════════════════════════════════════════════════════════════
+          <div class="lab-card-col" aria-labelledby="t-lab-comparador" id="modulo-comparador-preservado">
+            <div class="lab-col-header">
+              <h3 id="t-lab-comparador" class="lab-col-title">
+                <svg class="ic ic-xs" aria-hidden="true" style="color: #0284c7;"><use href="#i-chart"/></svg>
+                Comparador Territorial Direto
+              </h3>
+              <span class="text-muted" style="font-size: 0.75rem;">Análise Bilateral</span>
+            </div>
+            <div class="lab-comparador-controls">
+              <div class="lab-select-group">
+                <label for="lab-select-dist-a">Território A:</label>
+                <select id="lab-select-dist-a" class="lab-select"></select>
+              </div>
+              <div class="lab-select-group">
+                <label for="lab-select-dist-b">Território B:</label>
+                <select id="lab-select-dist-b" class="lab-select"></select>
+              </div>
+            </div>
+            <div class="lab-compare-table-wrap">
+              <table class="lab-compare-table" aria-label="Comparativo de indicadores territoriais entre Território A e Território B">
+                <thead>
+                  <tr>
+                    <th class="col-metric" scope="col">Indicador Territorial</th>
+                    <th class="col-dist-a" id="th-dist-a" scope="col">Território A</th>
+                    <th class="col-dist-b" id="th-dist-b" scope="col">Território B</th>
+                  </tr>
+                </thead>
+                <tbody id="lab-compare-tbody"></tbody>
+              </table>
+            </div>
+            <div class="lab-compare-insight" id="lab-compare-insight" role="note"></div>
+          </div>
+          ═════════════════════════════════════════════════════════════════════════════
+        -->
+
+        <!-- Nota de Transparência do Laboratório -->
+        <div class="lab-disclaimer-box" role="note">
+          <svg class="ic ic-xs" aria-hidden="true" style="color: #64748b; flex-shrink: 0;"><use href="#i-info"/></svg>
+          <span>
+            <strong>Transparência Metodológica:</strong> As simulações deste laboratório são ferramentas de análise de sensibilidade e não alteram as bases cartográficas oficiais. O objetivo é demonstrar tecnicamente aos formuladores de políticas públicas como a ponderação de critérios molda a distribuição de investimentos urbanos.
+          </span>
+        </div>
+      </section>
+
     </main>
+
+    <!-- Footer Global Institucional -->
+    <footer class="app-footer" role="contentinfo" aria-label="Rodapé institucional da plataforma EQUO">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <!-- Coluna 1: Identidade e Proposta -->
+          <div class="footer-col footer-col-brand">
+            <div class="footer-brand-title">
+              <svg class="ic ic-sm footer-logo-icon" aria-hidden="true"><use href="#i-pin"/></svg>
+              <span>EQUO</span>
+              <span class="footer-version-tag" title="Versão atual do MVP">v0.9.0-mvp</span>
+            </div>
+            <p class="footer-brand-desc">
+              Plataforma de inteligência territorial e suporte à tomada de decisão para mitigação de ilhas de calor, ampliação da arborização e justiça climática na cidade de São Paulo.
+            </p>
+            <div class="footer-status-pill" role="status">
+              <span class="status-indicator-dot" aria-hidden="true"></span>
+              <span>Ambiente Experimental &bull; MVP Demonstrativo</span>
+            </div>
+          </div>
+
+          <!-- Coluna 2: Navegação & Metodologia -->
+          <div class="footer-col">
+            <h4 class="footer-col-title">Navegação &amp; Fontes</h4>
+            <ul class="footer-links-list">
+              <li><a href="index.html" class="footer-link">Dashboard Territorial</a></li>
+              <li><a href="sobre.html" class="footer-link">Sobre o Projeto &amp; Governança</a></li>
+              <li><a href="sobre.html#metodologia" class="footer-link">Metodologia Multicritério</a></li>
+              <li><a href="sobre.html#fontes" class="footer-link">Bases Oficiais (GeoSampa / CGE / CEM)</a></li>
+              <li><a href="configuracoes.html" class="footer-link">Configurações da Plataforma</a></li>
+            </ul>
+          </div>
+
+          <!-- Coluna 3: Acessibilidade & Suporte -->
+          <div class="footer-col">
+            <h4 class="footer-col-title">Acessibilidade &amp; Contato</h4>
+            <ul class="footer-links-list">
+              <li><a href="configuracoes.html" class="footer-link">Preferências de Acessibilidade</a></li>
+              <li><a href="#vlibras-widget" class="footer-link" id="link-footer-vlibras" title="Abrir tradução em Libras pelo VLibras">Tradução em Libras (VLibras)</a></li>
+              <li>
+                <span class="footer-keyboard-hint">Atalhos: <kbd>Alt</kbd>+<kbd>T</kbd> (Tema) &bull; <kbd>Esc</kbd> (Fechar)</span>
+              </li>
+              <li class="footer-contact-item">
+                <span class="footer-contact-label">Contato institucional &amp; suporte:</span>
+                <a href="mailto:contato@equo.org.br?subject=Contato%20EQUO%20S%C3%A3o%20Paulo" class="footer-contact-link" title="Enviar e-mail para a equipe do projeto">
+                  <svg class="ic ic-xs" aria-hidden="true" style="width:14px;height:14px;"><use href="#i-info"/></svg>
+                  contato@equo.org.br
+                </a>
+                <span class="footer-contact-note">(Endereço configurável &mdash; preencher antes da publicação oficial)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Linha Inferior: Aviso de Caráter Demonstrativo e Isenção de Responsabilidade -->
+        <div class="footer-bottom-bar">
+          <div class="footer-disclaimer">
+            <strong>Aviso Legal &amp; Metodológico:</strong> O EQUO é um protótipo experimental de validação funcional. As análises combinam dados cartográficos municipais abertos com modelagens demonstrativas e relatos comunitários para suporte à reflexão técnica. <em>Não substitui laudos técnicos oficiais, medições in loco nem determinações da Defesa Civil ou órgãos reguladores.</em> Decisões de campo devem ser sempre humanas.
+          </div>
+          <div class="footer-copy">
+            &copy; 2025&ndash;2026 EQUO SP &bull; Plataforma Aberta de Equidade Urbana &bull; Versão 0.9.0-mvp
+          </div>
+        </div>
+      </div>
+    </footer>
   </div><!-- /main -->
 
   <!-- Modal: Transparência da IA e Metodologia -->
@@ -498,6 +736,127 @@
           </div>
         </form>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal: Envio de Contribuição Comunitária (Vozes do Território) -->
+  <div id="modal-contribuicao" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-contrib-title" hidden>
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <h2 id="modal-contrib-title" class="modal-title">
+          <svg class="ic" aria-hidden="true" style="color:#1b8a63;"><use href="#i-pin"/></svg>
+          Contribuir com o Território
+        </h2>
+        <button class="modal-close-btn" type="button" aria-label="Fechar modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          Compartilhe informações observadas na sua rotina em São Paulo. Seu relato auxilia na identificação de pontos críticos que necessitam de arborização, sombra ou drenagem urbana.
+        </p>
+
+        <div class="modal-transp-box" role="note">
+          <svg class="ic ic-sm" aria-hidden="true" style="color:#1b8a63; flex-shrink:0;"><use href="#i-info"/></svg>
+          <p><strong>Aviso de demonstração (MVP):</strong> Este formulário funciona em modo cliente. Os dados são salvos na sessão local para simulação do fluxo e não são transmitidos à Prefeitura de São Paulo nem alteram pontuações oficiais de risco.</p>
+        </div>
+
+        <form id="form-contribuicao" novalidate>
+          <div class="form-grid-2col">
+            <div class="form-group">
+              <label for="contrib-territorio" class="form-label">Território / Distrito afetado: <span class="campo-obrigatorio" title="Obrigatório">*</span></label>
+              <select id="contrib-territorio" class="form-select" required aria-required="true" aria-describedby="contrib-territorio-help contrib-territorio-error">
+                <option value="">Selecione um distrito ou território...</option>
+              </select>
+              <span class="form-help" id="contrib-territorio-help">Distrito ou área crítica onde a situação ocorre.</span>
+              <span class="field-error-msg" id="contrib-territorio-error" role="alert" hidden></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contrib-categoria" class="form-label">Categoria do problema: <span class="campo-obrigatorio" title="Obrigatório">*</span></label>
+              <select id="contrib-categoria" class="form-select" required aria-required="true" aria-describedby="contrib-categoria-help contrib-categoria-error">
+                <option value="">Selecione a categoria...</option>
+                <option value="calor">Calor &amp; Sombra (Falta crítica de árvores / calçadas quentes)</option>
+                <option value="alagamento">Alagamento Frequente (Enxurrada / invasão de vias)</option>
+                <option value="drenagem">Drenagem Urbana (Bueiros entupidos / canais assoreados)</option>
+                <option value="arvores">Áreas Verdes (Canteiro ou praça degradada / espaço para plantio)</option>
+                <option value="outro">Outro impacto socioambiental</option>
+              </select>
+              <span class="form-help" id="contrib-categoria-help">Tema predominante da observação de campo.</span>
+              <span class="field-error-msg" id="contrib-categoria-error" role="alert" hidden></span>
+            </div>
+          </div>
+
+          <div class="form-grid-2col">
+            <div class="form-group">
+              <label for="contrib-ponto" class="form-label">Ponto de referência ou localização aproximada:</label>
+              <input type="text" id="contrib-ponto" class="form-input" placeholder="Ex.: Esquina da Av. Cantídio Sampaio com Rua X, próx. ao ponto de ônibus" maxlength="120" aria-describedby="contrib-ponto-help contrib-ponto-error">
+              <span class="form-help form-help-warning" id="contrib-ponto-help">Por privacidade, <strong>não</strong> informe o número da sua residência nem dados privados.</span>
+              <span class="field-error-msg" id="contrib-ponto-error" role="alert" hidden></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contrib-frequencia" class="form-label">Frequência da ocorrência:</label>
+              <select id="contrib-frequencia" class="form-select" aria-describedby="contrib-frequencia-help contrib-frequencia-error">
+                <option value="recorrente" selected>Recorrente (acontece com frequência ou continuamente)</option>
+                <option value="sazonal">Sazonal (em épocas específicas, ex.: temporais de verão)</option>
+                <option value="pontual">Pontual / Evento específico (situação isolada ou recente)</option>
+              </select>
+              <span class="form-help" id="contrib-frequencia-help">Padrão temporal em que o problema é observado.</span>
+              <span class="field-error-msg" id="contrib-frequencia-error" role="alert" hidden></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <label for="contrib-descricao" class="form-label">Descrição detalhada do relato: <span class="campo-obrigatorio" title="Obrigatório">*</span></label>
+              <span class="char-counter" id="contrib-char-count" aria-live="polite">0 / 600</span>
+            </div>
+            <textarea id="contrib-descricao" class="form-textarea" rows="4" minlength="15" maxlength="600" required aria-required="true" aria-describedby="contrib-desc-help contrib-descricao-error"
+              placeholder="Descreva o que acontece no local, como a falta de sombra ou o alagamento afeta as pessoas que circulam ou residem na região, e eventuais sugestões de intervenção (mínimo de 15 caracteres)..."></textarea>
+            <span class="form-help" id="contrib-desc-help">Mínimo de 15 e máximo de 600 caracteres. Seja objetivo(a).</span>
+            <span class="field-error-msg" id="contrib-descricao-error" role="alert" hidden></span>
+          </div>
+
+          <div class="form-grid-2col">
+            <div class="form-group">
+              <label for="contrib-autor" class="form-label">Identificação opcional (pseudônimo ou papel local):</label>
+              <input type="text" id="contrib-autor" class="form-input" placeholder="Ex.: Morador(a) há 8 anos, Agente Comunitário(a), Coletivo Local" maxlength="70" aria-describedby="contrib-autor-help contrib-autor-error">
+              <span class="form-help" id="contrib-autor-help">Não informe CPF, RG, telefone ou e-mail pessoal.</span>
+              <span class="field-error-msg" id="contrib-autor-error" role="alert" hidden></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contrib-foto" class="form-label">Anexo de foto / evidência de campo (opcional):</label>
+              <div class="file-upload-box">
+                <input type="file" id="contrib-foto" class="form-file-input" accept="image/jpeg,image/png,image/webp" aria-describedby="contrib-foto-help contrib-foto-error">
+                <label for="contrib-foto" class="file-upload-label" id="contrib-foto-label">
+                  <svg class="ic ic-sm" aria-hidden="true"><use href="#i-doc"/></svg>
+                  <span id="contrib-foto-text">Escolher imagem (máx. 5MB)</span>
+                </label>
+                <button type="button" id="btn-remover-foto" class="btn-remover-foto" title="Remover imagem selecionada" hidden aria-label="Remover imagem selecionada">
+                  &times; Remover
+                </button>
+              </div>
+              <span class="field-error-msg" id="contrib-foto-error" role="alert" hidden></span>
+              <span class="form-help form-help-warning" id="contrib-foto-help">Apenas espaços públicos. <strong>Não</strong> envie fotos com rostos identificáveis nem placas de veículos.</span>
+            </div>
+          </div>
+
+          <div class="form-feedback-msg" id="contrib-form-feedback" role="alert" hidden></div>
+
+          <div class="modal-footer">
+            <button class="btn btn-ghost modal-btn-close" type="button">Cancelar</button>
+            <button class="btn btn-primary" id="btn-salvar-contribuicao" type="submit">Registrar contribuição</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Widget Acessível VLibras (Tradução para Libras - Solução Pública Aberta) -->
+  <div vw class="enabled" aria-label="Acessibilidade em Libras" id="vlibras-widget">
+    <div vw-access-button class="active" title="Abrir tradutor de Libras"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
     </div>
   </div>
 

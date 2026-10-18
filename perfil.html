@@ -142,7 +142,7 @@
                 <path d="M8 30c0-5 4.5-8 10-8s10 3 10 8" fill="#e8f5f0" />
               </svg>
             </div>
-            <p class="user"><span class="user-display-name">Gestor Demonstrativo</span><small>Painel Demonstrativo — MVP</small></p>
+            <p class="user"><span class="user-display-name">Acesso Demonstrativo</span><small class="user-role-label">Painel Demonstrativo — MVP</small></p>
             <svg class="ic ic-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           </button>
           <div id="user-dropdown-menu" class="user-dropdown-menu" role="menu" hidden></div>
@@ -184,10 +184,9 @@
               </svg>
             </div>
             <div class="profile-banner-info">
-              <h2 id="t-perfil-dados" class="user-display-name">Gestor Demonstrativo</h2>
-              <span class="profile-role-tag">
+              <h2 id="t-perfil-dados" class="user-display-name">Acesso Demonstrativo</h2>
+              <span class="profile-role-tag" style="display:none;">
                 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"/></svg>
-                Analista de Apoio à Decisão Ambiental (Demonstração)
               </span>
             </div>
           </div>
@@ -245,16 +244,28 @@
 
             <form id="form-editar-perfil" novalidate>
               <div class="profile-input-group">
-                <label for="input-perfil-nome">Nome de exibição:</label>
+                <label for="input-perfil-nome">Nome de exibição (opcional):</label>
                 <input type="text" id="input-perfil-nome" class="profile-input" maxlength="40"
-                  placeholder="Ex.: Gestor Demonstrativo" aria-describedby="perfil-erro-msg">
+                  placeholder="Ex.: Mariana (ou deixe em branco para saudação genérica)" aria-describedby="perfil-erro-msg">
                 <div id="perfil-erro-msg" class="profile-error-text" role="alert"></div>
+                <small style="color:var(--muted);font-size:0.75rem;margin-top:4px;display:block;">
+                  Quando preenchido, a plataforma exibirá &ldquo;Olá, [seu nome]!&rdquo;. Sem nome cadastrado, exibirá &ldquo;Olá! Bem-vindo ao EQUO.&rdquo;.
+                </small>
+              </div>
+
+              <div class="profile-input-group" style="margin-top: 14px;">
+                <label for="input-perfil-cargo">Profissão / Função (opcional):</label>
+                <input type="text" id="input-perfil-cargo" class="profile-input" maxlength="50"
+                  placeholder="Ex.: Analista Ambiental, Urbanista, Agente Comunitário...">
+                <small style="color:var(--muted);font-size:0.75rem;margin-top:4px;display:block;">
+                  Exibida na interface apenas quando informada. Não é obrigatória para usar o protótipo.
+                </small>
               </div>
 
               <div class="profile-actions-row">
                 <button type="submit" id="btn-salvar-perfil" class="btn btn-primary">Salvar alterações</button>
                 <button type="button" id="btn-cancelar-perfil" class="btn btn-ghost">Cancelar</button>
-                <button type="button" id="btn-restaurar-perfil" class="btn btn-ghost">Restaurar padrão</button>
+                <button type="button" id="btn-restaurar-perfil" class="btn btn-ghost" title="Limpar identificação personalizada">Restaurar padrão</button>
               </div>
             </form>
           </article>
@@ -278,12 +289,85 @@
 
       </div>
     </main>
+
+    <!-- Footer Global Institucional -->
+    <footer class="app-footer" role="contentinfo" aria-label="Rodapé institucional da plataforma EQUO">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <!-- Coluna 1: Identidade e Proposta -->
+          <div class="footer-col footer-col-brand">
+            <div class="footer-brand-title">
+              <svg class="ic ic-sm footer-logo-icon" aria-hidden="true"><use href="#i-user"/></svg>
+              <span>EQUO</span>
+              <span class="footer-version-tag" title="Versão atual do MVP">v0.9.0-mvp</span>
+            </div>
+            <p class="footer-brand-desc">
+              Plataforma de inteligência territorial e suporte à tomada de decisão para mitigação de ilhas de calor, ampliação da arborização e justiça climática na cidade de São Paulo.
+            </p>
+            <div class="footer-status-pill" role="status">
+              <span class="status-indicator-dot" aria-hidden="true"></span>
+              <span>Ambiente Experimental &bull; MVP Demonstrativo</span>
+            </div>
+          </div>
+
+          <!-- Coluna 2: Navegação & Metodologia -->
+          <div class="footer-col">
+            <h4 class="footer-col-title">Navegação &amp; Fontes</h4>
+            <ul class="footer-links-list">
+              <li><a href="index.html" class="footer-link">Dashboard Territorial</a></li>
+              <li><a href="sobre.html" class="footer-link">Sobre o Projeto &amp; Governança</a></li>
+              <li><a href="sobre.html#metodologia" class="footer-link">Metodologia Multicritério</a></li>
+              <li><a href="sobre.html#fontes" class="footer-link">Bases Oficiais (GeoSampa / CGE / CEM)</a></li>
+              <li><a href="configuracoes.html" class="footer-link">Configurações da Plataforma</a></li>
+            </ul>
+          </div>
+
+          <!-- Coluna 3: Acessibilidade & Suporte -->
+          <div class="footer-col">
+            <h4 class="footer-col-title">Acessibilidade &amp; Contato</h4>
+            <ul class="footer-links-list">
+              <li><a href="configuracoes.html#acessibilidade" class="footer-link">Preferências de Acessibilidade</a></li>
+              <li><a href="#vlibras-widget" class="footer-link" id="link-footer-vlibras" title="Abrir tradução em Libras pelo VLibras">Tradução em Libras (VLibras)</a></li>
+              <li>
+                <span class="footer-keyboard-hint">Atalhos: <kbd>Alt</kbd>+<kbd>T</kbd> (Tema) &bull; <kbd>Esc</kbd> (Fechar)</span>
+              </li>
+              <li class="footer-contact-item">
+                <span class="footer-contact-label">Contato institucional &amp; suporte:</span>
+                <a href="mailto:contato@equo.org.br?subject=Contato%20EQUO%20S%C3%A3o%20Paulo" class="footer-contact-link" title="Enviar e-mail para a equipe do projeto">
+                  <svg class="ic ic-xs" aria-hidden="true" style="width:14px;height:14px;"><use href="#i-info"/></svg>
+                  contato@equo.org.br
+                </a>
+                <span class="footer-contact-note">(Endereço configurável &mdash; preencher antes da publicação oficial)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Linha Inferior: Aviso de Caráter Demonstrativo e Isenção de Responsabilidade -->
+        <div class="footer-bottom-bar">
+          <div class="footer-disclaimer">
+            <strong>Aviso Legal &amp; Metodológico:</strong> O EQUO é um protótipo experimental de validação funcional. As análises combinam dados cartográficos municipais abertos com modelagens demonstrativas e relatos comunitários para suporte à reflexão técnica. <em>Não substitui laudos técnicos oficiais, medições in loco nem determinações da Defesa Civil ou órgãos reguladores.</em> Decisões de campo devem ser sempre humanas.
+          </div>
+          <div class="footer-copy">
+            &copy; 2025&ndash;2026 EQUO SP &bull; Plataforma Aberta de Equidade Urbana &bull; Versão 0.9.0-mvp
+          </div>
+        </div>
+      </div>
+    </footer>
   </div><!-- /main -->
 
   <!-- Toast flutuante de notificação -->
   <div id="settings-toast" class="settings-toast" role="status" aria-live="polite">
     <svg class="ic ic-sm settings-toast-icon" aria-hidden="true"><use href="#i-check"/></svg>
     <span class="toast-msg">Nome de exibição atualizado com sucesso!</span>
+  </div>
+
+  <!-- Widget Acessível VLibras (Tradução para Libras - Solução Pública Aberta) -->
+  <div vw class="enabled" aria-label="Acessibilidade em Libras" id="vlibras-widget">
+    <div vw-access-button class="active" title="Abrir tradutor de Libras"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
   </div>
 
   <script src="shared.js"></script>

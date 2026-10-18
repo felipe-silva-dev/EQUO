@@ -144,7 +144,7 @@
                 <path d="M8 30c0-5 4.5-8 10-8s10 3 10 8" fill="#e8f5f0" />
               </svg>
             </div>
-            <p class="user"><span class="user-display-name">Gestor Demonstrativo</span><small>Painel Demonstrativo — MVP</small></p>
+            <p class="user"><span class="user-display-name">Acesso Demonstrativo</span><small class="user-role-label">Painel Demonstrativo — MVP</small></p>
             <svg class="ic ic-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           </button>
           <div id="user-dropdown-menu" class="user-dropdown-menu" role="menu" hidden></div>
@@ -176,7 +176,7 @@
       <div class="settings-stack">
 
         <!-- Card 1: Acessibilidade & Exibição -->
-        <article class="settings-card" aria-labelledby="t-sec-acessibilidade">
+        <article class="settings-card" id="acessibilidade" aria-labelledby="t-sec-acessibilidade">
           <div class="settings-card-header">
             <h2 id="t-sec-acessibilidade">
               <svg class="ic" aria-hidden="true" style="color:#1b8a63;"><use href="#i-eye"/></svg>
@@ -302,6 +302,149 @@
           </div>
         </article>
 
+        <!-- Card 4: Ajuda e Dúvidas Frequentes (FAQ) -->
+        <article class="settings-card" id="ajuda-faq" aria-labelledby="t-sec-faq">
+          <div class="settings-card-header">
+            <h2 id="t-sec-faq">
+              <svg class="ic" aria-hidden="true" style="color:#1b8a63;"><use href="#i-help"/></svg>
+              Ajuda &amp; Dúvidas Frequentes (FAQ)
+            </h2>
+            <p class="settings-card-subtitle">Esclarecimentos transparentes sobre o funcionamento, indicadores, dados e colaboração no protótipo EQUO.</p>
+          </div>
+
+          <div class="faq-accordion" role="region" aria-label="Perguntas frequentes sobre o EQUO">
+
+            <!-- Pergunta 1 -->
+            <details class="faq-item" open>
+              <summary class="faq-summary">
+                <span class="faq-summary-text">
+                  <span class="faq-icon" aria-hidden="true">🌱</span>
+                  <strong>O que é o EQUO?</strong>
+                </span>
+                <span class="faq-arrow" aria-hidden="true">▾</span>
+              </summary>
+              <div class="faq-answer">
+                <p>O <strong>EQUO</strong> é um protótipo conceitual (MVP) de inteligência territorial e suporte à tomada de decisão para políticas públicas de resiliência climática em São Paulo. Ele integra dados de estresse térmico urbano, carência de cobertura arbórea, vulnerabilidade social e suscetibilidade a alagamentos para auxiliar na identificação técnica de territórios prioritários para plantio de árvores e intervenções de infraestrutura verde.</p>
+              </div>
+            </details>
+
+            <!-- Pergunta 2 -->
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span class="faq-summary-text">
+                  <span class="faq-icon" aria-hidden="true">📊</span>
+                  <strong>Como interpretar os indicadores e as prioridades territoriais?</strong>
+                </span>
+                <span class="faq-arrow" aria-hidden="true">▾</span>
+              </summary>
+              <div class="faq-answer">
+                <p>O <strong>Score Ponderado de Prioridade (0 a 100)</strong> resulta de um cálculo determinístico aberto: <strong>40% Risco de Calor</strong> + <strong>35% Déficit Arbóreo</strong> + <strong>25% Vulnerabilidade Social</strong>. Territórios com pontuação igual ou superior a 65 pontos são classificados como de <em>Alta</em> ou <em>Muito Alta Prioridade</em>. No painel, também é possível consultar a dimensão de drenagem urbana e simular novos pesos no <em>Laboratório de Priorização</em>.</p>
+              </div>
+            </details>
+
+            <!-- Pergunta 3 -->
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span class="faq-summary-text">
+                  <span class="faq-icon" aria-hidden="true">🗺️</span>
+                  <strong>De onde vêm os dados apresentados?</strong>
+                </span>
+                <span class="faq-arrow" aria-hidden="true">▾</span>
+              </summary>
+              <div class="faq-answer">
+                <p>A delimitação cartográfica dos 96 distritos e recortes municipais foi estruturada a partir da base oficial aberta da Prefeitura de São Paulo (GeoSampa). A estrutura das dimensões ambientais foi inspirada em relatórios públicos do CGE (Centro de Gerenciamento de Emergências Climáticas), do CEM/Cebrap e da Defesa Civil de São Paulo.</p>
+              </div>
+            </details>
+
+            <!-- Pergunta 4 -->
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span class="faq-summary-text">
+                  <span class="faq-icon" aria-hidden="true">🧪</span>
+                  <strong>Os dados são oficiais, demonstrativos ou simulados?</strong>
+                </span>
+                <span class="faq-arrow" aria-hidden="true">▾</span>
+              </summary>
+              <div class="faq-answer">
+                <p>No estágio atual do MVP, os valores numéricos de microclima e vulnerabilidade são <strong>demonstrativos e simulados</strong> para validação de interface, usabilidade e lógica de decisão. Nenhum indicador deve ser tratado como medição oficial de campo ou laudo definitivo da Prefeitura sem homologação prévia dos órgãos técnicos competentes.</p>
+              </div>
+            </details>
+
+            <!-- Pergunta 5 -->
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span class="faq-summary-text">
+                  <span class="faq-icon" aria-hidden="true">📍</span>
+                  <strong>Como enviar uma contribuição comunitária?</strong>
+                </span>
+                <span class="faq-arrow" aria-hidden="true">▾</span>
+              </summary>
+              <div class="faq-answer">
+                <p>No Dashboard ou na seção pública de apresentação (<a href="sobre.html#vozes-cidada">Vozes do Território</a>), clique no botão <strong>&ldquo;+ Enviar contribuição&rdquo;</strong>. Selecione o território, escolha a categoria observada (ex.: falta de sombra, alagamento ou calor excessivo), indique um ponto de referência e descreva o problema. A identificação pessoal e o anexo de fotos são opcionais.</p>
+              </div>
+            </details>
+
+            <!-- Pergunta 6 -->
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span class="faq-summary-text">
+                  <span class="faq-icon" aria-hidden="true">📬</span>
+                  <strong>O que acontece depois que uma contribuição é enviada?</strong>
+                </span>
+                <span class="faq-arrow" aria-hidden="true">▾</span>
+              </summary>
+              <div class="faq-answer">
+                <p>Como o EQUO é um protótipo conceitual em validação, o relato é armazenado localmente no navegador (LocalStorage) e exibido no mural de contribuições da sessão. <strong>Não há envio automático para secretarias municipais, abertura de chamado oficial no SP156 nem despacho automático nesta fase</strong>. Os relatos servem para ilustrar como a participação popular qualifica a leitura territorial.</p>
+              </div>
+            </details>
+
+            <!-- Pergunta 7 -->
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span class="faq-summary-text">
+                  <span class="faq-icon" aria-hidden="true">📱</span>
+                  <strong>As contribuições ficam disponíveis em outros dispositivos?</strong>
+                </span>
+                <span class="faq-arrow" aria-hidden="true">▾</span>
+              </summary>
+              <div class="faq-answer">
+                <p><strong>Não.</strong> Todo o armazenamento do MVP é estritamente local (no navegador do seu computador ou celular). Não há banco de dados centralizado nem sincronização em nuvem nesta etapa. Caso você utilize outro navegador ou limpe os dados do site, as informações salvas serão restauradas para o estado padrão.</p>
+              </div>
+            </details>
+
+            <!-- Pergunta 8 -->
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span class="faq-summary-text">
+                  <span class="faq-icon" aria-hidden="true">✉️</span>
+                  <strong>Como relatar um problema ou enviar uma dúvida?</strong>
+                </span>
+                <span class="faq-arrow" aria-hidden="true">▾</span>
+              </summary>
+              <div class="faq-answer">
+                <p>Você pode entrar em contato diretamente com a equipe do projeto pelo canal institucional abaixo. Suas considerações e sugestões metodológicas serão documentadas para os próximos ciclos de desenvolvimento.</p>
+              </div>
+            </details>
+
+          </div>
+
+          <!-- Caixa de Contato & Dúvidas Reutilizando Mecanismo Oficial -->
+          <div class="faq-contact-card" role="region" aria-label="Canal de contato e dúvidas do projeto">
+            <div class="faq-contact-icon" aria-hidden="true">✉️</div>
+            <div class="faq-contact-info">
+              <h3>Enviar uma dúvida ou sugestão à equipe</h3>
+              <p>O EQUO disponibiliza o canal eletrônico institucional <strong>contato@equo.org.br</strong> para esclarecimentos técnicos, propostas de cooperação e relato de inconsistências de interface.</p>
+              <a href="mailto:contato@equo.org.br?subject=D%C3%BAvida%20e%20Sugest%C3%A3o%20-%20Plataforma%20EQUO" class="faq-contact-btn" title="Abrir cliente de e-mail para enviar mensagem">
+                <svg class="ic ic-sm" aria-hidden="true"><use href="#i-mail"/></svg>
+                <span>Enviar e-mail para contato@equo.org.br</span>
+              </a>
+              <small style="display:block;margin-top:8px;font-size:0.75rem;color:var(--muted);">
+                *Endereço institucional em fase de parametrização pré-publicação. A mensagem será enviada por meio do aplicativo de correio padrão do seu dispositivo.
+              </small>
+            </div>
+          </div>
+        </article>
+
         <!-- Card 4: Roadmap Institucional Discreto -->
         <div class="modal-alert-box" style="margin: 0; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 18px 20px;">
           <h3 style="margin: 0 0 6px; font-size: 0.94rem; color: #334155; font-weight: 700; display: flex; align-items: center; gap: 8px;">
@@ -315,12 +458,85 @@
 
       </div>
     </main>
+
+    <!-- Footer Global Institucional -->
+    <footer class="app-footer" role="contentinfo" aria-label="Rodapé institucional da plataforma EQUO">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <!-- Coluna 1: Identidade e Proposta -->
+          <div class="footer-col footer-col-brand">
+            <div class="footer-brand-title">
+              <svg class="ic ic-sm footer-logo-icon" aria-hidden="true"><use href="#i-settings"/></svg>
+              <span>EQUO</span>
+              <span class="footer-version-tag" title="Versão atual do MVP">v0.9.0-mvp</span>
+            </div>
+            <p class="footer-brand-desc">
+              Plataforma de inteligência territorial e suporte à tomada de decisão para mitigação de ilhas de calor, ampliação da arborização e justiça climática na cidade de São Paulo.
+            </p>
+            <div class="footer-status-pill" role="status">
+              <span class="status-indicator-dot" aria-hidden="true"></span>
+              <span>Ambiente Experimental &bull; MVP Demonstrativo</span>
+            </div>
+          </div>
+
+          <!-- Coluna 2: Navegação & Metodologia -->
+          <div class="footer-col">
+            <h4 class="footer-col-title">Navegação &amp; Fontes</h4>
+            <ul class="footer-links-list">
+              <li><a href="index.html" class="footer-link">Dashboard Territorial</a></li>
+              <li><a href="sobre.html" class="footer-link">Sobre o Projeto &amp; Governança</a></li>
+              <li><a href="sobre.html#metodologia" class="footer-link">Metodologia Multicritério</a></li>
+              <li><a href="sobre.html#fontes" class="footer-link">Bases Oficiais (GeoSampa / CGE / CEM)</a></li>
+              <li><a href="configuracoes.html" class="footer-link">Configurações da Plataforma</a></li>
+            </ul>
+          </div>
+
+          <!-- Coluna 3: Acessibilidade & Suporte -->
+          <div class="footer-col">
+            <h4 class="footer-col-title">Acessibilidade &amp; Contato</h4>
+            <ul class="footer-links-list">
+              <li><a href="configuracoes.html#acessibilidade" class="footer-link">Preferências de Acessibilidade</a></li>
+              <li><a href="#vlibras-widget" class="footer-link" id="link-footer-vlibras" title="Abrir tradução em Libras pelo VLibras">Tradução em Libras (VLibras)</a></li>
+              <li>
+                <span class="footer-keyboard-hint">Atalhos: <kbd>Alt</kbd>+<kbd>T</kbd> (Tema) &bull; <kbd>Esc</kbd> (Fechar)</span>
+              </li>
+              <li class="footer-contact-item">
+                <span class="footer-contact-label">Contato institucional &amp; suporte:</span>
+                <a href="mailto:contato@equo.org.br?subject=Contato%20EQUO%20S%C3%A3o%20Paulo" class="footer-contact-link" title="Enviar e-mail para a equipe do projeto">
+                  <svg class="ic ic-xs" aria-hidden="true" style="width:14px;height:14px;"><use href="#i-info"/></svg>
+                  contato@equo.org.br
+                </a>
+                <span class="footer-contact-note">(Endereço configurável &mdash; preencher antes da publicação oficial)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Linha Inferior: Aviso de Caráter Demonstrativo e Isenção de Responsabilidade -->
+        <div class="footer-bottom-bar">
+          <div class="footer-disclaimer">
+            <strong>Aviso Legal &amp; Metodológico:</strong> O EQUO é um protótipo experimental de validação funcional. As análises combinam dados cartográficos municipais abertos com modelagens demonstrativas e relatos comunitários para suporte à reflexão técnica. <em>Não substitui laudos técnicos oficiais, medições in loco nem determinações da Defesa Civil ou órgãos reguladores.</em> Decisões de campo devem ser sempre humanas.
+          </div>
+          <div class="footer-copy">
+            &copy; 2025&ndash;2026 EQUO SP &bull; Plataforma Aberta de Equidade Urbana &bull; Versão 0.9.0-mvp
+          </div>
+        </div>
+      </div>
+    </footer>
   </div><!-- /main -->
 
   <!-- Toast flutuante de notificação -->
   <div id="settings-toast" class="settings-toast" role="status" aria-live="polite">
     <svg class="ic ic-sm settings-toast-icon" aria-hidden="true"><use href="#i-check"/></svg>
     <span class="toast-msg">Preferência salva com sucesso!</span>
+  </div>
+
+  <!-- Widget Acessível VLibras (Tradução para Libras - Solução Pública Aberta) -->
+  <div vw class="enabled" aria-label="Acessibilidade em Libras" id="vlibras-widget">
+    <div vw-access-button class="active" title="Abrir tradutor de Libras"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
   </div>
 
   <script src="shared.js"></script>
