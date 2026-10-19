@@ -370,6 +370,81 @@ body.login-page {
   to { transform: rotate(360deg); }
 }
 
+/* ── Acesso Rápido ao Modo Demonstrativo ─────────────────────── */
+.login-quick-demo-box {
+  margin-top: 14px;
+}
+
+.login-quick-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.74rem;
+  margin-bottom: 10px;
+}
+
+.login-quick-divider::before,
+.login-quick-divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.login-quick-divider span {
+  padding: 0 10px;
+  text-transform: lowercase;
+}
+
+.btn-quick-demo {
+  width: 100%;
+  min-height: 44px;
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: var(--radius-field);
+  color: #166534;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 6px rgba(34, 197, 94, 0.12);
+}
+
+.btn-quick-demo:hover {
+  background: #dcfce7;
+  border-color: #4ade80;
+  color: #14532d;
+  box-shadow: 0 3px 10px rgba(34, 197, 94, 0.22);
+  transform: translateY(-1px);
+}
+
+.btn-quick-demo:active {
+  transform: translateY(0);
+}
+
+.btn-quick-demo:focus-visible {
+  outline: 3px solid rgba(34, 197, 94, 0.4);
+  outline-offset: 2px;
+}
+
+.quick-demo-sparkle {
+  color: #16a34a;
+  font-size: 1rem;
+}
+
+.btn-quick-demo svg {
+  transition: transform 0.15s ease;
+}
+
+.btn-quick-demo:hover svg {
+  transform: translateX(3px);
+}
+
 /* Nota demonstrativa institucional */
 .login-demo-notice {
   margin-top: 18px;
@@ -950,5 +1025,32 @@ body.dark-theme.login-page .login-public-link.highlight {
 
 body.dark-theme.login-page .login-public-link.highlight:hover {
   background: #1e3a2b;
+}
+
+body.dark-theme.login-page .login-quick-divider::before,
+body.dark-theme.login-page .login-quick-divider::after {
+  border-bottom-color: #383838;
+}
+
+body.dark-theme.login-page .login-quick-divider span {
+  color: #9ca3af;
+}
+
+body.dark-theme.login-page .btn-quick-demo {
+  background: #142a1f;
+  border-color: #15803d;
+  color: #86efac;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-theme.login-page .btn-quick-demo:hover {
+  background: #1b3829;
+  border-color: #22c55e;
+  color: #bbf7d0;
+  box-shadow: 0 3px 10px rgba(34, 197, 94, 0.15);
+}
+
+body.dark-theme.login-page .quick-demo-sparkle {
+  color: #4ade80;
 }
 

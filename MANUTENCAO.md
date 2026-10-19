@@ -57,15 +57,18 @@ O EQUO pode ser hospedado em qualquer provedor de conteúdo estático. A platafo
    - **Install Command**: Deixe em branco.
 4. Clique em **Deploy**. O deploy é concluído em menos de 10 segundos.
 
-### 2.2 Configuração de Segurança (`vercel.json`)
+### 2.2 Configuração de Redirecionamento e Segurança (`vercel.json`)
 
-O repositório já inclui o arquivo `vercel.json` pré-configurado com os seguintes cabeçalhos de segurança:
+O repositório inclui o arquivo `vercel.json` pré-configurado com redirecionamento da raiz e cabeçalhos de proteção:
 
 ```json
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/", "destination": "/login.html", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -79,6 +82,23 @@ O repositório já inclui o arquivo `vercel.json` pré-configurado com os seguin
   ]
 }
 ```
+
+### 2.3 Fluxo de Entrada, Autenticação Demonstrativa e Limitações do Modelo Estático
+
+O fluxo de acesso do MVP é orientado por boas práticas de usabilidade e transparência:
+
+1. **Roteamento de Entrada**:
+   - Ao acessar a URL base do projeto (seja localmente via `server.py` ou na Vercel), o visitante é automaticamente direcionado à tela de autenticação (`/login.html`).
+2. **Duas Vias Claras de Acesso na Tela de Login**:
+   - **Login Institucional Homologado**: Permite inserir credenciais de teste (`demo@equo.local` / `EQUO-demo-2026`) com simulação de perfil institucional de gestão ambiental.
+   - **Modo Demonstrativo (Acesso Rápido)**: Botão explícito destacado (*"✦ Entrar no Modo Demonstrativo (Acesso Rápido)"*) que dispensa preenchimento de campos e direciona avaliadores ao dashboard em 1 clique, com perfil de "Acesso Demonstrativo".
+   - **Acesso Público Cidadão**: Links diretos para páginas abertas que não requerem credenciais (`sobre.html` e envio de relatos comunitários).
+3. **Guarda de Rotas no Cliente (`sessionStorage`)**:
+   - As páginas internas de gestão (`index.html`) verificam a existência de sessão ativa (`equo_auth_session`). Caso ausente, redirecionam o visitante imediatamente para `login.html`.
+   - Ao clicar em *"Sair da Demonstração"*, a sessão é eliminada do navegador e a tela de login é reaberta.
+4. **Transparência Arquitetural e Limitações**:
+   - Como o EQUO adota uma **arquitetura Zero-Build (frontend estático puro)**, a guarda de rotas via JavaScript orienta o fluxo de navegação e evita acessos acidentais ao dashboard, mas **não substitui** autenticação criptográfica segura de backend nem confere sigilo a dados públicos inspecionáveis via console.
+   - Na versão produtiva corporativa, o sistema deverá integrar provedores oficiais de identidade (como **Gov.br**, **OAuth2/OpenID Connect** municipal ou SSO corporativo) com verificação de tokens criptografados (JWT) em servidor seguro.
 
 ---
 
@@ -175,28 +195,99 @@ Cada território é modelado na matriz `REGIOES` no início de `main.js`:
 1. **Extração e Normalização:** Ao baixar os dados dos portais públicos (ex.: shapefile do GeoSampa ou tabela de alagamentos do CGE), normalize os valores para a escala percentual de 0 a 100 utilizando método Min-Max ou percentis municipais.
 2. **Atualização da Matriz:** Edite a variável `REGIOES` em `main.js` inserindo os valores apurados.
 3. **Territórios sob Levantamento:** Caso algum território possua carência de medições recentes (como no caso de `Parelheiros`), marque `dadosCompletos: false`. A aplicação lidará automaticamente com o status não consolidado, protegendo a análise contra subestimações de risco.
+---
+
+## 4. Diretrizes de Responsividade Mobile e Experiência do Usuário (Smartphones e Tablets)
+
+Para assegurar navegação confortável e ágil em dispositivos móveis (360px a 768px), o EQUO adota regras consolidadas de UI/UX responsiva:
+
+### 4.1 Menu Lateral Compacto e Recolhível (Hamburger)
+- Em telas com largura $\le 768\text{px}$, a barra lateral (`aside.sidebar`) é transformada em um cabeçalho compacto de topo.
+- O botão `#btn-sidebar-toggle` controla a exibição da lista de navegação com atributos acessíveis (`aria-expanded="false"`, `aria-label="Abrir menu de navegação"`).
+- O menu se fecha automaticamente ao selecionar qualquer link interno, ao tocar fora do menu ou ao pressionar a tecla `Esc`.
+
+### 4.2 Indicadores Resumidos (KPIs) em Grade 2x2
+- Os 4 cartões de indicadores são dispostos em matriz compacta de duas colunas (`repeat(2, 1fr)`), suprimindo descrições secundárias redundantes e mantendo foco no valor numérico e na variação percentual.
+- Reduz a altura vertical ocupada de $\approx 540\text{px}$ para $\approx 220\text{px}$, permitindo ao usuário visualizar imediatamente o mapa e os dados operacionais.
+
+### 4.3 Mapa Territorial Fluido no Celular
+- Configurado com `touch-action: pan-y`, viabilizando rolagem vertical natural da página com o polegar sem capturar o toque de rolagem de forma acidental.
+- Altura controlada ($\le 290\text{px}$) com controles de zoom e centralização em dimensões confortáveis para toque ($\ge 32\text{px} \times 32\text{px}$).
+
+### 4.4 Tabela de Territórios em Cartões Responsivos (Mobile Card View)
+- Em vez de uma tabela ampla de 9 colunas que exige rolagem horizontal desconfortável, cada linha `<tr>` é reestruturada em um cartão independente com borda suave, fundo contrastante e métricas dispostas em grade 2x2 interna (`Calor`, `Vegetação`, `Vulnerab.`, `Alagamento`).
+- O botão *"Inspecionar"* ocupa a largura total inferior do cartão, facilitando o toque com o polegar para sincronizar o mapa e o dossiê.
+
+### 4.5 Posicionamento Seguro do VLibras
+- O botão de acessibilidade em Libras é fixado em `bottom: 110px; right: 14px;` em viewports móveis, eliminando sobreposições sobre botões de formulário, paginação da tabela ou links institucionais.
+
+### 4.6 Laboratório de Sensibilidade Recolhível
+- A seção experimental de cenários alternativos conta com o botão `#btn-toggle-lab` (*"Recolher"* / *"Expandir simulações"*), permitindo ao gestor recolher o laboratório com 1 clique para focar exclusivamente no mapa e no dossiê técnico.
+
+---
+
+## 5. Matriz Territorial e Atualização de Dados Municipais
+
+### 5.1 Fontes Oficiais Homologadas
+- **Malha Cartográfica e Limites dos 96 Distritos:** GeoSampa (Prefeitura de São Paulo / SMUL).
+- **Cobertura Vegetal e Déficit Arbóreo:** Plano Municipal de Arborização Urbana (PMAU) / SVMA.
+- **Histórico e Pontos Críticos de Alagamentos:** Centro de Gerenciamento de Emergências Climáticas (CGE SP).
+- **Vulnerabilidade Socioeconômica:** Índice Paulista de Vulnerabilidade Social (IPVS / Fundação Seade) e Centro de Estudos da Metrópole (CEM).
+
+### 5.2 Estrutura da Matriz de Territórios em `main.js`
+
+Cada território é modelado na matriz `REGIOES` no início de `main.js`:
+
+```javascript
+{
+  id: 1,
+  nome: "Lajeado",
+  nomeCurto: "Lajeado",
+  zona: "Zona Leste",
+  zonaSigla: "ZL",
+  pop: 185000,
+  risco: 88,             // 0 a 100: Risco térmico de superfície
+  arb: 12,               // 0 a 100: Percentual de cobertura arbórea
+  vuln: 82,              // 0 a 100: Índice de vulnerabilidade social
+  saude: 75,             // 0 a 100: Internações por doenças cardiorrespiratórias
+  alagamento: 65,        // 0 a 100: Susceptibilidade a alagamentos (CGE)
+  impermeab: 82,         // 0 a 100: Taxa de solo impermeabilizado
+  baciaHidrografica: "Bacia do Rio Itaquera / Aricanduva",
+  pontosAlagamento: [
+    { local: "Av. Nordestina alt. 5800", criticidade: "Alta" }
+  ],
+  dadosCompletos: true,  // false caso esteja sob levantamento em campo
+  tipo: "distrito"       // "distrito" | "sub-regiao" | "area-critica"
+}
+```
+
+### 5.3 Procedimento para Substituição dos Dados Simulados
+
+1. **Extração e Normalização:** Ao baixar os dados dos portais públicos (ex.: shapefile do GeoSampa ou tabela de alagamentos do CGE), normalize os valores para a escala percentual de 0 a 100 utilizando método Min-Max ou percentis municipais.
+2. **Atualização da Matriz:** Edite a variável `REGIOES` em `main.js` inserindo os valores apurados.
+3. **Territórios sob Levantamento:** Caso algum território possua carência de medições recentes (como no caso de `Parelheiros`), marque `dadosCompletos: false`. A aplicação lidará automaticamente com o status não consolidado, protegendo a análise contra subestimações de risco.
 4. **Fórmula Multicritério:** A prioridade é calculada deterministicamente em `calcPrioridade(r)`:
    $$\text{Score Base} = (\text{risco} \times 0.40) + ((100 - \text{arb}) \times 0.35) + (\text{vuln} \times 0.25)$$
    Não altere os pesos base sem validação prévia com o comitê técnico da SVMA/SMSUB.
 
 ---
 
-## 5. Privacidade, LGPD e Moderação Cidadã (Vozes do Território)
+## 6. Privacidade, LGPD e Moderação Cidadã (Vozes do Território)
 
 A seção **Vozes do Território e Contribuições Comunitárias** é um canal colaborativo para relatos de campo. Sua operação exige rigoroso cumprimento da **Lei Geral de Proteção de Dados (Lei nº 13.709/2018 - LGPD)**.
 
-### 5.1 Diretrizes de Minimização de Dados (Art. 6º, III da LGPD)
+### 6.1 Diretrizes de Minimização de Dados (Art. 6º, III da LGPD)
 
 - **Proibição de Dados Pessoais Sensíveis:** O formulário não deve coletar CPF, RG, telefone, endereço residencial com número de lote ou dados biométricos.
 - **Localização Aproximada:** Instrua o usuário a fornecer apenas pontos de referência públicos (ex.: cruzamentos, praças, estações), nunca a numeração de domicílios particulares.
 - **Identificação Opcional:** O campo de identificação aceita pseudônimos ou papéis comunitários (ex.: *"Morador da região"*, *"Agente Comunitária de Saúde"*), garantindo o anonimato de quem relata.
 - **Diretrizes para Imagens:** Aceitar apenas registros fotográficos de vias, calçadas, valas ou áreas verdes. Rejeitar ou desfocar fotos contendo rostos de pedestres ou placas de automóveis.
 
-### 5.2 Sanitização e Segurança Contra XSS
+### 6.2 Sanitização e Segurança Contra XSS
 
 Todas as strings exibidas na interface são higienizadas via função `esc(texto)` em `main.js`, convertendo caracteres perigosos (`<`, `>`, `&`, `"`, `'`) em entidades HTML seguras antes da renderização no DOM.
 
-### 5.3 Transição de Armazenamento: LocalStorage para Backend de Nuvem
+### 6.3 Transição de Armazenamento: LocalStorage para Backend de Nuvem
 
 No MVP atual, os relatos são salvos localmente no navegador via chave `equo_vozes_contribs`. Para a versão oficial integrada:
 1. Desenvolver uma API REST (ou Serverless Function na Vercel/AWS) com banco de dados PostgreSQL/PostGIS.
@@ -206,7 +297,7 @@ No MVP atual, os relatos são salvos localmente no navegador via chave `equo_voz
 
 ---
 
-## 6. Plano de Contingência Operacional
+## 7. Plano de Contingência Operacional
 
 | Cenário de Falha | Impacto Potencial | Procedimento de Contingência |
 | :--- | :--- | :--- |
@@ -217,7 +308,7 @@ No MVP atual, os relatos são salvos localmente no navegador via chave `equo_voz
 
 ---
 
-## 7. Custódia Técnica, Governança e Ciclo de Commits
+## 8. Custódia Técnica, Governança e Ciclo de Commits
 
 ### 7.1 Versionamento Semântico (SemVer)
 

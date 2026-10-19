@@ -35,6 +35,8 @@
   var btnLogin = document.getElementById("btn-login");
   var btnText = document.getElementById("btn-text");
   var btnSpinner = document.getElementById("btn-spinner");
+  var btnQuickDemo = document.getElementById("btn-quick-demo");
+  var rememberInput = document.getElementById("remember");
 
   // Elementos de ajuda e modal
   var linkEsqueci = document.getElementById("link-esqueci");
@@ -149,7 +151,9 @@
         return;
       }
 
-      // Credenciais válidas: Estado de carregamento e redirecionamento direto
+      // Credenciais válidas: Grava sessão e ativa estado de carregamento
+      gravarSessao("autenticado", "Gestor Municipal", "Gestão Ambiental PMSP", emailVal);
+
       if (btnLogin) btnLogin.disabled = true;
       if (btnText) btnText.textContent = "Autenticando...";
       if (btnSpinner) btnSpinner.hidden = false;
@@ -158,6 +162,47 @@
       setTimeout(function() {
         window.location.href = "index.html";
       }, 400);
+    });
+  }
+
+  /* ── 3.1. Acesso Rápido ao Modo Demonstrativo ─────────────── */
+  function gravarSessao(mode, user, role, email) {
+    var sessionData = {
+      mode: mode, // "autenticado" ou "demonstracao"
+      user: user,
+      role: role,
+      email: email || DEMO_EMAIL,
+      timestamp: Date.now()
+    };
+    try {
+      sessionStorage.setItem("equo_auth_session", JSON.stringify(sessionData));
+      if (rememberInput && rememberInput.checked) {
+        localStorage.setItem("equo_auth_session", JSON.stringify(sessionData));
+      }
+      // Inicializa identificadores do perfil para exibição coerente
+      var nomeExistente = localStorage.getItem("equo_user_name");
+      if (!nomeExistente || nomeExistente === "Gestor Municipal" || nomeExistente === "Acesso Demonstrativo") {
+        localStorage.setItem("equo_user_name", user);
+      }
+      var cargoExistente = localStorage.getItem("equo_user_role");
+      if (!cargoExistente || cargoExistente === "Gestão Ambiental PMSP" || cargoExistente === "Painel Demonstrativo — MVP") {
+        localStorage.setItem("equo_user_role", role);
+      }
+    } catch (e) {
+      console.warn("[EQUO] Não foi possível gravar sessão:", e);
+    }
+  }
+
+  if (btnQuickDemo) {
+    btnQuickDemo.addEventListener("click", function(e) {
+      e.preventDefault();
+      limparErros();
+      btnQuickDemo.disabled = true;
+      btnQuickDemo.innerHTML = '<span class="spinner" aria-hidden="true" style="border-color: rgba(22, 101, 52, 0.3); border-top-color: #166534; width: 16px; height: 16px;"></span> <span>Acessando demonstração...</span>';
+      gravarSessao("demonstracao", "Acesso Demonstrativo", "Painel Demonstrativo — MVP", DEMO_EMAIL);
+      setTimeout(function() {
+        window.location.href = "index.html";
+      }, 350);
     });
   }
 

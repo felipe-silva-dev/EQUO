@@ -388,6 +388,16 @@
           '<span>Sair da Demonstração</span>' +
         '</a>' +
       '</div>';
+
+    var linkLogout = menu.querySelector(".user-menu-item-logout");
+    if (linkLogout) {
+      linkLogout.addEventListener("click", function() {
+        try {
+          sessionStorage.removeItem("equo_auth_session");
+          localStorage.removeItem("equo_auth_session");
+        } catch (e) {}
+      });
+    }
   }
 
   function abrirMenuUsuario() {
@@ -515,6 +525,61 @@
     renderNotificacoes();
     aplicarPreferenciasSalvas();
     initVLibrasResiliente();
+    initSidebarMobile();
+  }
+
+  /* ══ 3.1. CONTROLE DO MENU MOBILE COMPACTO / HAMBURGER DA SIDEBAR ══ */
+  function initSidebarMobile() {
+    var btnToggle = document.getElementById("btn-sidebar-toggle");
+    var sidebar = document.querySelector(".sidebar");
+    if (!btnToggle || !sidebar) return;
+
+    btnToggle.addEventListener("click", function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var isOpen = sidebar.classList.contains("nav-open");
+      if (isOpen) {
+        sidebar.classList.remove("nav-open");
+        btnToggle.setAttribute("aria-expanded", "false");
+        btnToggle.setAttribute("aria-label", "Abrir menu de navegação");
+      } else {
+        sidebar.classList.add("nav-open");
+        btnToggle.setAttribute("aria-expanded", "true");
+        btnToggle.setAttribute("aria-label", "Fechar menu de navegação");
+      }
+    });
+
+    // Fechar ao clicar em qualquer link de navegação na sidebar
+    sidebar.querySelectorAll("nav a").forEach(function(link) {
+      link.addEventListener("click", function() {
+        if (window.innerWidth <= 768 && sidebar.classList.contains("nav-open")) {
+          sidebar.classList.remove("nav-open");
+          btnToggle.setAttribute("aria-expanded", "false");
+          btnToggle.setAttribute("aria-label", "Abrir menu de navegação");
+        }
+      });
+    });
+
+    // Fechar ao clicar fora em mobile
+    document.addEventListener("click", function(e) {
+      if (window.innerWidth <= 768 && sidebar.classList.contains("nav-open")) {
+        if (!sidebar.contains(e.target) && e.target !== btnToggle && !btnToggle.contains(e.target)) {
+          sidebar.classList.remove("nav-open");
+          btnToggle.setAttribute("aria-expanded", "false");
+          btnToggle.setAttribute("aria-label", "Abrir menu de navegação");
+        }
+      }
+    });
+
+    // Fechar com Escape
+    document.addEventListener("keydown", function(e) {
+      if ((e.key === "Escape" || e.keyCode === 27) && sidebar.classList.contains("nav-open")) {
+        sidebar.classList.remove("nav-open");
+        btnToggle.setAttribute("aria-expanded", "false");
+        btnToggle.setAttribute("aria-label", "Abrir menu de navegação");
+        btnToggle.focus();
+      }
+    });
   }
 
   /* ══ 4. INICIALIZAÇÃO RESILIENTE DO VLIBRAS (ACESSIBILIDADE EM LIBRAS) ═ */

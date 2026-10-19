@@ -3654,6 +3654,21 @@ function initLaboratorio() {
   var secLab = document.getElementById("secao-laboratorio");
   if (!secLab) return;
 
+  // Botão de recolher/expandir o laboratório
+  var btnToggleLab = document.getElementById("btn-toggle-lab");
+  var corpoLab = document.getElementById("lab-corpo-conteudo");
+  if (btnToggleLab && corpoLab) {
+    btnToggleLab.addEventListener("click", function() {
+      var isExpanded = btnToggleLab.getAttribute("aria-expanded") === "true";
+      var novoEstado = !isExpanded;
+      btnToggleLab.setAttribute("aria-expanded", novoEstado ? "true" : "false");
+      corpoLab.hidden = !novoEstado;
+      var txt = btnToggleLab.querySelector(".btn-toggle-text");
+      if (txt) txt.textContent = novoEstado ? "Recolher" : "Expandir simulações";
+      btnToggleLab.classList.toggle("collapsed", !novoEstado);
+    });
+  }
+
   // Navegação entre cenários
   secLab.querySelectorAll(".btn-cenario-lab").forEach(function(btn) {
     btn.addEventListener("click", function() {

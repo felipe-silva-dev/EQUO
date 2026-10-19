@@ -11,6 +11,16 @@
   <link rel="stylesheet" href="components.css">
   <script>
     (function() {
+      // 1. Guarda de sessão de acesso demonstrativo/institucional
+      try {
+        var sess = sessionStorage.getItem("equo_auth_session") || localStorage.getItem("equo_auth_session");
+        if (!sess) {
+          window.location.replace("login.html");
+          return;
+        }
+      } catch(e) {}
+
+      // 2. Aplicação imediata de tema escuro
       try {
         if (localStorage.getItem("equo_theme") === "dark") {
           document.documentElement.classList.add("dark-theme");
@@ -110,10 +120,19 @@
   <!-- ══ Sidebar ══════════════════════════════════════════════ -->
   <aside class="sidebar">
     <div class="brand">
-      <span class="logo" aria-hidden="true">🌿</span>
-      <div><strong>EQUO</strong><small>Dados para cidades mais frescas, pessoas mais saudáveis</small></div>
+      <div class="brand-info">
+        <span class="logo" aria-hidden="true">🌿</span>
+        <div><strong>EQUO</strong><small>Dados para cidades mais frescas, pessoas mais saudáveis</small></div>
+      </div>
+      <button type="button" class="btn-sidebar-toggle" id="btn-sidebar-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="sidebar-nav">
+        <span class="hamburger-box" aria-hidden="true">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </span>
+      </button>
     </div>
-    <nav aria-label="Principal">
+    <nav aria-label="Principal" id="sidebar-nav" class="sidebar-nav">
       <ul>
         <li><a href="index.html" aria-current="page"><svg class="ic" aria-hidden="true">
               <use href="#i-home" />
@@ -424,7 +443,14 @@
               Explore hipóteses metodológicas alternativas para alocação de recursos e plantio arbóreo. Compare como diferentes pesos analíticos alteram o ranking de urgência dos distritos de São Paulo.
             </p>
           </div>
+          <button type="button" class="btn-toggle-collapsible" id="btn-toggle-lab" aria-expanded="true" aria-controls="lab-corpo-conteudo" title="Recolher ou expandir simulações do Laboratório">
+            <span class="btn-toggle-text">Recolher</span>
+            <svg class="ic ic-xs ic-chevron-toggle" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
         </div>
+
+        <!-- Conteúdo Expansível / Recolhível do Laboratório -->
+        <div id="lab-corpo-conteudo" class="lab-corpo-conteudo">
 
         <!-- Seletor de Cenários de Priorização -->
         <div class="lab-cenarios-nav" role="tablist" aria-label="Cenários de priorização territorial">
@@ -554,6 +580,7 @@
             <strong>Transparência Metodológica:</strong> As simulações deste laboratório são ferramentas de análise de sensibilidade e não alteram as bases cartográficas oficiais. O objetivo é demonstrar tecnicamente aos formuladores de políticas públicas como a ponderação de critérios molda a distribuição de investimentos urbanos.
           </span>
         </div>
+        </div><!-- /#lab-corpo-conteudo -->
       </section>
 
     </main>

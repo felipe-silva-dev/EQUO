@@ -7,9 +7,20 @@
   display: flex;
   gap: 10px;
   align-items: center;
+  justify-content: space-between;
   margin-bottom: 20px;
   padding-bottom: 16px;
   border-bottom: 1px solid rgba(255,255,255,.13);
+}
+
+.brand-info {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-sidebar-toggle {
+  display: none;
 }
 
 .brand strong {
@@ -2001,6 +2012,46 @@ body.dark-theme .accordion-body {
 }
 
 @media (max-width: 768px) {
+  .btn-sidebar-toggle {
+    display: inline-flex !important;
+  }
+  /* KPIs Compactos em Grade 2x2 */
+  .kpis {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+  }
+  .kpi {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    border-radius: 12px !important;
+  }
+  .kpi-icon {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 1.05rem !important;
+    flex-shrink: 0 !important;
+  }
+  .kpi-titulo {
+    font-size: 0.74rem !important;
+    line-height: 1.25 !important;
+    margin-bottom: 2px !important;
+  }
+  .kpi .num {
+    font-size: 1.4rem !important;
+    margin: 2px 0 4px !important;
+    line-height: 1.1 !important;
+  }
+  .kpi-sub {
+    display: none !important;
+  }
+  .kpi-trend-label {
+    display: none !important;
+  }
+  .kpi-trend {
+    font-size: 0.75rem !important;
+    margin: 0 !important;
+  }
   .score-factors-grid.compact-grid {
     grid-template-columns: 1fr;
   }
@@ -2039,6 +2090,162 @@ body.dark-theme .accordion-body {
     text-align: center;
     padding: 4px 6px;
     font-size: 0.7rem;
+  }
+
+  /* ── Adaptação do Mapa no Mobile ─────────────────────────────── */
+  .mapa-wrap {
+    touch-action: pan-y;
+  }
+  .mapa-wrap svg#mapa {
+    max-height: 290px;
+    width: 100%;
+    height: auto;
+    touch-action: pan-y;
+  }
+  .map-controls-zoom {
+    top: 8px;
+    left: 8px;
+  }
+  .map-ctrl-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 1.05rem;
+  }
+  .mapa-leg {
+    position: static;
+    margin-top: 8px;
+    border-radius: 8px;
+    padding: 6px 10px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .mapa-leg .legend {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+
+  /* ── Visualização Responsiva da Tabela em Cartões (Mobile) ───── */
+  .tab-scroll {
+    overflow-x: visible;
+  }
+  .tab-scroll table,
+  .tab-scroll tbody,
+  .tab-scroll tr,
+  .tab-scroll td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .tab-scroll thead {
+    display: none;
+  }
+  .tab-scroll tr {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  body.dark-theme .tab-scroll tr {
+    background: #242424;
+    border-color: #383838;
+  }
+  .tab-scroll tr.tr-selected {
+    border-color: #1b8a63;
+    background: #f0fdf4;
+  }
+  body.dark-theme .tab-scroll tr.tr-selected {
+    background: #172a20;
+    border-color: #22c55e;
+  }
+  .tab-scroll tr .cell-num {
+    display: none;
+  }
+  .tab-scroll tr .cell-regiao {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0 0 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.95rem;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow: visible !important;
+  }
+  .tab-scroll tr .cell-regiao strong {
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow: visible !important;
+  }
+  body.dark-theme .tab-scroll tr .cell-regiao {
+    border-bottom-color: #333333;
+  }
+  .tab-scroll tr .cell-score {
+    padding: 8px 0 6px 0;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tab-scroll tr .cell-score strong {
+    color: #1b8a63;
+  }
+  body.dark-theme .tab-scroll tr .cell-score strong {
+    color: #34d399;
+  }
+  /* Mini indicadores em grade 2x2 interna */
+  .tab-scroll tr .cell-val {
+    display: inline-block;
+    width: 48%;
+    font-size: 0.78rem;
+    padding: 4px 0;
+    color: var(--text-muted, #64748b);
+  }
+  .tab-scroll tr .cell-val:nth-child(4)::before { content: "Calor: "; font-weight: 600; color: #475569; }
+  .tab-scroll tr .cell-val:nth-child(5)::before { content: "Vegetação: "; font-weight: 600; color: #475569; }
+  .tab-scroll tr .cell-val:nth-child(6)::before { content: "Vulnerab.: "; font-weight: 600; color: #475569; }
+  .tab-scroll tr .cell-val:nth-child(7)::before { content: "Alagamento: "; font-weight: 600; color: #475569; }
+  body.dark-theme .tab-scroll tr .cell-val:nth-child(4)::before,
+  body.dark-theme .tab-scroll tr .cell-val:nth-child(5)::before,
+  body.dark-theme .tab-scroll tr .cell-val:nth-child(6)::before,
+  body.dark-theme .tab-scroll tr .cell-val:nth-child(7)::before {
+    color: #94a3b8;
+  }
+  .tab-scroll tr .cell-prio {
+    padding: 8px 0 4px 0;
+    display: block;
+  }
+  .tab-scroll tr .col-acoes {
+    display: block;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #e2e8f0;
+  }
+  body.dark-theme .tab-scroll tr .col-acoes {
+    border-top-color: #333333;
+  }
+  .tab-scroll tr .col-acoes .btn-icon {
+    width: 100%;
+    height: 38px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #0f172a;
+    font-size: 0.82rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .tab-scroll tr .col-acoes .btn-icon::after {
+    content: " Inspecionar no mapa e dossiê";
+  }
+  body.dark-theme .tab-scroll tr .col-acoes .btn-icon {
+    background: #333333;
+    color: #e5e7eb;
   }
 }
 
@@ -6384,6 +6591,55 @@ body.high-contrast .footer-disclaimer {
   line-height: 1.5;
 }
 
+/* Botão de alternância recolhível do Laboratório */
+.btn-toggle-collapsible {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+.btn-toggle-collapsible:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+.btn-toggle-collapsible:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 1px;
+}
+.ic-chevron-toggle {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s ease;
+}
+.btn-toggle-collapsible.collapsed .ic-chevron-toggle {
+  transform: rotate(-90deg);
+}
+.lab-corpo-conteudo {
+  transition: opacity 0.2s ease;
+}
+.lab-corpo-conteudo[hidden] {
+  display: none !important;
+}
+body.dark-theme .btn-toggle-collapsible {
+  background: #2a2a2a;
+  border-color: #404040;
+  color: #e5e7eb;
+}
+body.dark-theme .btn-toggle-collapsible:hover {
+  background: #333333;
+  color: #ffffff;
+}
+
 /* Seletor de Cenários */
 .lab-cenarios-nav {
   display: flex;
@@ -7074,6 +7330,7 @@ body.high-contrast .lab-compare-table-wrap {
   z-index: 920 !important;
 }
 
+[vw] [vw-access-button],
 [vw] .vw-access-button {
   bottom: 82px !important;
   right: 18px !important;
@@ -7083,6 +7340,8 @@ body.high-contrast .lab-compare-table-wrap {
   outline: none !important;
 }
 
+[vw] [vw-access-button]:hover,
+[vw] [vw-access-button]:focus-visible,
 [vw] .vw-access-button:hover,
 [vw] .vw-access-button:focus-visible {
   transform: scale(1.08) !important;
@@ -7097,9 +7356,36 @@ body.high-contrast .lab-compare-table-wrap {
 }
 
 @media (max-width: 900px) {
+  .app-footer {
+    margin-top: 24px;
+    padding: 20px 0 16px;
+  }
   .footer-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 18px;
+  }
+  .footer-col-brand .footer-brand-desc {
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+  .footer-links-list li {
+    margin-bottom: 5px;
+  }
+  .footer-link {
+    font-size: 0.8rem;
+  }
+  .footer-bottom-bar {
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+  .footer-disclaimer {
+    font-size: 0.72rem;
+    line-height: 1.35;
+    padding: 8px 10px;
+  }
+  .footer-copy {
+    font-size: 0.72rem;
+    margin-top: 8px;
   }
   .lab-grid {
     grid-template-columns: 1fr;
@@ -7110,10 +7396,11 @@ body.high-contrast .lab-compare-table-wrap {
   .btn-cenario-lab {
     width: 100%;
   }
+  [vw] [vw-access-button],
   [vw] .vw-access-button {
-    bottom: 74px !important;
-    right: 12px !important;
-    transform: scale(0.9) !important;
+    bottom: 110px !important;
+    right: 14px !important;
+    transform: scale(0.88) !important;
   }
 }
 
