@@ -1082,6 +1082,10 @@ function desmarcarDistrito() {
     card.classList.remove("vozes-card-active");
   });
 
+  // Oculta barra de atalho de seleção no mapa
+  var quickBar = document.getElementById("map-selection-quick-bar");
+  if (quickBar) quickBar.hidden = true;
+
   var svg = document.getElementById("mapa");
   if (svg) {
     var vb = ZONE_VIEWBOXES[estado.zonaAtiva] || "0 0 460 320";
@@ -1114,6 +1118,18 @@ function exibirDetalhesDistritoBase(b) {
   document.querySelectorAll(".vozes-card").forEach(function(card) {
     card.classList.remove("vozes-card-active");
   });
+
+  // Atualiza barra de atalho no mapa
+  var quickBar = document.getElementById("map-selection-quick-bar");
+  if (quickBar) {
+    quickBar.hidden = false;
+    var dot = document.getElementById("map-sel-dot");
+    var nameEl = document.getElementById("map-sel-name");
+    var metaEl = document.getElementById("map-sel-meta");
+    if (dot) dot.style.backgroundColor = "#94a3b8";
+    if (nameEl) nameEl.textContent = formatarNomeDistritoBase(b.nome);
+    if (metaEl) metaEl.textContent = "Malha GeoSampa • Sem levantamento no MVP";
+  }
 
   atualizarTooltipBase(b);
   renderPainelDetalhes();
@@ -1163,14 +1179,45 @@ function selecionarDistrito(id, rolarTabela, centralizarMapa) {
 
   var reg = dados.find(function(d) { return d.id === id || String(d.id) === String(id); });
 
-  // Centraliza a visualização no mapa quando solicitado a partir da listagem
-  if (centralizarMapa && reg && reg.cx && reg.cy) {
-    var svg = document.getElementById("mapa");
-    if (svg) {
-      var boxW = 200, boxH = 140;
-      var minX = Math.max(0, Math.min(460 - boxW, reg.cx - boxW / 2));
-      var minY = Math.max(0, Math.min(320 - boxH, reg.cy - boxH / 2));
-      svg.setAttribute("viewBox", minX.toFixed(1) + " " + minY.toFixed(1) + " " + boxW + " " + boxH);
+  // Centraliza a visualização no mapa quando solicitado a partir da listagem e rola suavemente até o conjunto mapa + dossiê
+  if (centralizarMapa) {
+    if (reg && reg.cx && reg.cy) {
+      var svg = document.getElementById("mapa");
+      if (svg) {
+        var boxW = 200, boxH = 140;
+        var minX = Math.max(0, Math.min(460 - boxW, reg.cx - boxW / 2));
+        var minY = Math.max(0, Math.min(320 - boxH, reg.cy - boxH / 2));
+        svg.setAttribute("viewBox", minX.toFixed(1) + " " + minY.toFixed(1) + " " + boxW + " " + boxH);
+      }
+    }
+    var secaoMapa = document.getElementById("secao-mapa") || document.querySelector(".card-mapa-principal");
+    if (secaoMapa) {
+      var navHeight = (window.innerWidth <= 768) ? 60 : 70;
+      var elTop = secaoMapa.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo({
+        top: Math.max(0, elTop - navHeight),
+        behavior: "smooth"
+      });
+    }
+  }
+
+  // Atualiza barra rápida de seleção no mapa
+  var quickBar = document.getElementById("map-selection-quick-bar");
+  if (quickBar && reg) {
+    quickBar.hidden = false;
+    var dot = document.getElementById("map-sel-dot");
+    var nameEl = document.getElementById("map-sel-name");
+    var metaEl = document.getElementById("map-sel-meta");
+    var nivelPrio = nivelPrioridade(reg.prioridade, reg);
+    var corHex = (CORES[nivelPrio] || CORES["Baixa"]).hex;
+    if (dot) dot.style.backgroundColor = corHex;
+    if (nameEl) nameEl.textContent = reg.nome + " (" + reg.zona + ")";
+    if (metaEl) {
+      if (reg.dadosCompletos !== false) {
+        metaEl.textContent = "Score: " + reg.prioridade + " pts • Prioridade " + nivelPrio;
+      } else {
+        metaEl.textContent = "Sob levantamento • Telemetria em calibração";
+      }
     }
   }
 
@@ -1226,6 +1273,18 @@ function definirZona(zona) {
   if (svg) {
     var vb = ZONE_VIEWBOXES[zona] || "0 0 460 320";
     svg.setAttribute("viewBox", vb);
+  }
+
+  // Se o território selecionado não pertence à nova zona filtrada, desmarca para não deixar dados inconsistentes
+  if (zona !== "todas") {
+    if (estado.distritoSelecionadoId) {
+      var selReg = dados.find(function(d) { return d.id === estado.distritoSelecionadoId; });
+      if (selReg && selReg.zona !== zona) {
+        desmarcarDistrito();
+      }
+    } else if (estado.distritoBaseSelecionado) {
+      desmarcarDistrito();
+    }
   }
 
   renderMapa();
@@ -2779,6 +2838,7 @@ function renderPainelDetalhes() {
             '<strong>✓ Parecer Técnico: Intervenção Aprovada</strong> às ' + esc(statusValidacao.hora) + '. ' +
             'Território homologado com parecer favorável para inclusão em cronogramas de infraestrutura verde e arborização.' +
             '<div class="feedback-disclaimer-sub">Ambiente consultivo demonstrativo: registro mantido na sessão local, sem alteração em banco oficial da PMSP.</div>' +
+            '<div style="margin-top:5px;"><button type="button" class="btn-dossier-edit-notes" id="btn-editar-nota-parecer">✎ Adicionar / editar justificativa técnica</button></div>' +
           '</div>';
       } else if (statusValidacao.tipo === "suspenso" || statusValidacao.tipo === "rejeitado") {
         validacaoFeedbackHtml =
@@ -2786,6 +2846,7 @@ function renderPainelDetalhes() {
             '<strong>⏸ Parecer Técnico: Intervenção Suspensa / Reavaliação</strong> às ' + esc(statusValidacao.hora) + '. ' +
             'Intervenção suspensa cautelarmente para nova vistoria técnica ambiental e drenagem de campo.' +
             '<div class="feedback-disclaimer-sub">Ambiente consultivo demonstrativo: registro mantido na sessão local, sem alteração em banco oficial da PMSP.</div>' +
+            '<div style="margin-top:5px;"><button type="button" class="btn-dossier-edit-notes" id="btn-editar-nota-parecer">✎ Adicionar / editar justificativa técnica</button></div>' +
           '</div>';
       } else if (statusValidacao.tipo === "reavaliacao") {
         validacaoFeedbackHtml =
@@ -2793,6 +2854,7 @@ function renderPainelDetalhes() {
             '<strong>🔄 Parecer Técnico: Solicitação de Reavaliação</strong> às ' + esc(statusValidacao.hora) + '. ' +
             'Solicitação registrada com sucesso: território encaminhado para vistoria de campo e calibração dos indicadores ambientais.' +
             '<div class="feedback-disclaimer-sub">Ambiente consultivo demonstrativo: registro mantido na sessão local, sem alteração em banco oficial da PMSP.</div>' +
+            '<div style="margin-top:5px;"><button type="button" class="btn-dossier-edit-notes" id="btn-editar-nota-parecer">✎ Adicionar / editar justificativa técnica</button></div>' +
           '</div>';
       } else if (statusValidacao.tipo === "justificado" || statusValidacao.tipo === "neutro") {
         validacaoFeedbackHtml =
@@ -2800,6 +2862,7 @@ function renderPainelDetalhes() {
             '<strong>📝 Parecer Registrado (' + esc(statusValidacao.acao || 'Despacho Técnico') + ')</strong> às ' + esc(statusValidacao.hora) + ':<br>' +
             '<em>“' + esc(statusValidacao.justificativa || 'Parecer de campo arquivado.') + '”</em>' +
             '<div class="feedback-disclaimer-sub">Ambiente consultivo demonstrativo: registro mantido na sessão local.</div>' +
+            '<div style="margin-top:5px;"><button type="button" class="btn-dossier-edit-notes" id="btn-editar-nota-parecer">✎ Editar justificativa técnica</button></div>' +
           '</div>';
       } else if (statusValidacao.tipo === "erro") {
         validacaoFeedbackHtml =
@@ -2821,6 +2884,10 @@ function renderPainelDetalhes() {
         '<button class="btn-voltar-panorama" id="btn-voltar-panorama" type="button" aria-label="Voltar ao panorama territorial de São Paulo">' +
           '<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>' +
           '<span>← Voltar ao panorama</span>' +
+        '</button>' +
+        '<button class="btn-ver-mapa-anchor" id="btn-ver-no-mapa" type="button" aria-label="Rolar e focar no mapa territorial" title="Ver localização e limites no mapa territorial">' +
+          '<svg class="ic ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="10" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"/></svg>' +
+          '<span>Ver no mapa ↑</span>' +
         '</button>' +
       '</div>';
 
@@ -3054,17 +3121,15 @@ function renderPainelDetalhes() {
       // Card com o score simplificado, compacto e tripartite
       scoreCardHtml +
 
-      // Grupo de seções complementares recolhíveis (Alagamentos, IA e Rastreabilidade)
-      accordionsHtml +
-
-      validacaoFeedbackHtml +
-
-      // ══ SEÇÃO DE DECISÃO CONSULTIVA OBRIGATÓRIA COMPACTA ══
-      '<div class="dossier-validation-section compact-validation" role="region" aria-label="Decisão Consultiva da Gestão">' +
+      // ══ SEÇÃO DE DECISÃO TÉCNICA OBRIGATÓRIA COMPACTA ══
+      '<div class="dossier-validation-section compact-validation" role="region" aria-label="Decisão Técnica do Território">' +
         '<div class="compact-val-head">' +
-          '<h4 class="validation-title">Decisão Consultiva do Território</h4>' +
+          '<h4 class="validation-title">Decisão Técnica do Território</h4>' +
           '<span class="consultative-badge" style="font-size:0.65rem;padding:2px 6px;">Ambiente Demonstrativo</span>' +
         '</div>' +
+
+        validacaoFeedbackHtml +
+
         '<div class="validation-actions dossier-validation-actions compact-actions">' +
           '<button class="btn-dossier btn-dossier-approve btn-val btn-aprovar" id="btn-val-aprovar" type="button" title="Aprovar intervenção para este território">' +
             '<span class="btn-val-icon" aria-hidden="true">✓</span> Aprovar intervenção' +
@@ -3076,11 +3141,20 @@ function renderPainelDetalhes() {
             '<span class="btn-val-icon" aria-hidden="true">🔄</span> Solicitar reavaliação' +
           '</button>' +
         '</div>' +
+
+        '<button class="btn-dossier-link-justify" id="btn-val-justificar" type="button" title="Registrar parecer ou justificativa técnica por escrito">' +
+          '<svg class="ic ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>' +
+          '<span>Registrar parecer / justificativa por escrito</span>' +
+        '</button>' +
+
         '<div class="consultative-disclaimer compact-disclaimer">' +
           '<svg class="ic ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>' +
           '<span>Ambiente consultivo demonstrativo: as ações aqui simuladas operam como apoio técnico ao planejamento da gestão municipal e não gravam alterações definitivas em banco de dados oficial da PMSP.</span>' +
         '</div>' +
-      '</div>';
+      '</div>' +
+
+      // Grupo de seções complementares recolhíveis (Alagamentos, IA e Rastreabilidade)
+      accordionsHtml;
 
     // Wiring dos botões do dossiê
     var btnVoltar = painel.querySelector("#btn-voltar-panorama");
@@ -3090,9 +3164,30 @@ function renderPainelDetalhes() {
       });
     }
 
+    var btnVerMapa = painel.querySelector("#btn-ver-no-mapa");
+    if (btnVerMapa) {
+      btnVerMapa.addEventListener("click", function() {
+        var secaoMapa = document.getElementById("secao-mapa") || document.getElementById("mapa");
+        if (secaoMapa) {
+          var navHeight = (window.innerWidth <= 768) ? 60 : 70;
+          var elTop = secaoMapa.getBoundingClientRect().top + window.pageYOffset;
+          window.scrollTo({
+            top: Math.max(0, elTop - navHeight),
+            behavior: "smooth"
+          });
+        }
+      });
+    }
+
     var btnAprovar = painel.querySelector("#btn-val-aprovar");
     if (btnAprovar) {
       btnAprovar.addEventListener("click", function() {
+        if (reg.dadosCompletos === false) {
+          var confirmar = confirm("Atenção: " + reg.nome + " possui dados microclimáticos sob levantamento em campo. Deseja justificar e aprovar a intervenção?");
+          if (!confirmar) return;
+          abrirModalJustificativa(reg, "aprovado");
+          return;
+        }
         registrarValidacao("aprovado", "Aprovação de Intervenção", reg);
       });
     }
@@ -3111,6 +3206,20 @@ function renderPainelDetalhes() {
       });
     }
 
+    var btnJustificar = painel.querySelector("#btn-val-justificar");
+    if (btnJustificar) {
+      btnJustificar.addEventListener("click", function() {
+        abrirModalJustificativa(reg, statusValidacao ? statusValidacao.tipo : "aprovado");
+      });
+    }
+
+    var btnEditarNota = painel.querySelector("#btn-editar-nota-parecer");
+    if (btnEditarNota) {
+      btnEditarNota.addEventListener("click", function() {
+        abrirModalJustificativa(reg, statusValidacao ? statusValidacao.tipo : "aprovado");
+      });
+    }
+
     var btnMetodologia = painel.querySelector("#btn-open-methodology-note");
     if (btnMetodologia) {
       btnMetodologia.addEventListener("click", function() {
@@ -3119,6 +3228,29 @@ function renderPainelDetalhes() {
     }
   }
 }
+
+function abrirModalJustificativa(reg, acaoPrevia) {
+  var modal = document.getElementById("modal-justificativa");
+  if (!modal || !reg) return;
+  var spanDistrito = document.getElementById("modal-just-distrito");
+  if (spanDistrito) spanDistrito.textContent = reg.nome + " (" + reg.zona + ")";
+  var txt = document.getElementById("txt-justificativa");
+  var valAtual = estado.validacoes && estado.validacoes[reg.id];
+  if (txt) {
+    txt.value = (valAtual && valAtual.justificativa) ? valAtual.justificativa : "";
+  }
+  if (acaoPrevia) {
+    var radios = modal.querySelectorAll('input[name="acao-tipo"]');
+    radios.forEach(function(r) {
+      var val = r.value.toLowerCase();
+      if (acaoPrevia === "aprovado" && val.includes("aprovar")) r.checked = true;
+      if (acaoPrevia === "suspenso" && (val.includes("suspender") || val.includes("vistoria"))) r.checked = true;
+      if (acaoPrevia === "reavaliacao" && val.includes("reavalia")) r.checked = true;
+    });
+  }
+  abrirModal("modal-justificativa");
+}
+
 function renderIA() {
   renderPainelDetalhes();
 }
@@ -3218,8 +3350,10 @@ function initModais() {
       var hora = d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
       if (!estado.validacoes) estado.validacoes = {};
       var tipoVal = "neutro";
-      if (acao.toLowerCase().includes("aprovar")) tipoVal = "aprovado";
-      else if (acao.toLowerCase().includes("vistoria") || acao.toLowerCase().includes("suspender")) tipoVal = "suspenso";
+      var acaoLower = acao.toLowerCase();
+      if (acaoLower.includes("aprovar")) tipoVal = "aprovado";
+      else if (acaoLower.includes("vistoria") || acaoLower.includes("suspender") || acaoLower.includes("rejeitar")) tipoVal = "suspenso";
+      else if (acaoLower.includes("reavalia")) tipoVal = "reavaliacao";
       estado.validacoes[selId] = {
         tipo: tipoVal,
         hora: hora,
@@ -3742,8 +3876,33 @@ function initControles() {
   if (selectPrio) {
     selectPrio.addEventListener("change", function() {
       estado.filtroNivel = this.value;
+      if (estado.filtroNivel !== "todos" && estado.distritoSelecionadoId) {
+        var selReg = dados.find(function(d) { return d.id === estado.distritoSelecionadoId; });
+        if (selReg) {
+          var nivel = nivelPrioridade(selReg.prioridade, selReg);
+          if (nivel !== estado.filtroNivel) {
+            desmarcarDistrito();
+          }
+        }
+      }
       renderMapa();
       renderTabela();
+    });
+  }
+
+  // Botão de atalho do mapa para o dossiê (Mobile / UX Ágil)
+  var btnGotoDossier = document.getElementById("btn-map-goto-dossier");
+  if (btnGotoDossier) {
+    btnGotoDossier.addEventListener("click", function() {
+      var painel = document.getElementById("painel-distrito");
+      if (painel) {
+        var navHeight = (window.innerWidth <= 768) ? 60 : 70;
+        var elTop = painel.getBoundingClientRect().top + window.pageYOffset;
+        window.scrollTo({
+          top: Math.max(0, elTop - navHeight),
+          behavior: "smooth"
+        });
+      }
     });
   }
 

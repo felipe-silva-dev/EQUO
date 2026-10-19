@@ -309,6 +309,20 @@
             <div id="map-tooltip" class="map-tooltip" role="tooltip" aria-hidden="true"></div>
           </div>
 
+          <!-- Barra de Atalho e Sincronização de Decisão Territorial (Mobile / UX Ágil) -->
+          <div class="map-selection-quick-bar" id="map-selection-quick-bar" hidden>
+            <div class="map-selection-info">
+              <span class="map-sel-dot" id="map-sel-dot"></span>
+              <div class="map-sel-texts">
+                <span class="map-sel-name" id="map-sel-name">Nenhum território selecionado</span>
+                <span class="map-sel-meta" id="map-sel-meta"></span>
+              </div>
+            </div>
+            <button type="button" class="btn-map-goto-dossier" id="btn-map-goto-dossier" aria-label="Rolar para o dossiê e registrar decisão técnica">
+              <span>Dossiê &amp; Decisão &darr;</span>
+            </button>
+          </div>
+
           <div class="map-footer-notes">
             <span class="nota-fonte"><strong>Base territorial oficial:</strong> Malha completa dos 96 distritos do Município de São Paulo (GeoSampa / PMSP). Hidrografia: Rios Tietê e Pinheiros, Represas Billings e Guarapiranga. Áreas externas representam municípios vizinhos da RMSP.</span>
             <span class="nota-disclaimer"><strong>Cobertura do MVP:</strong> 30 distritos monitorados (29 com modelagem simulada de calor/vegetação + 1 sob levantamento de mananciais) e 66 distritos contextuais sem levantamento nesta etapa. Dados simulados para validação do protótipo.</span>
@@ -749,12 +763,9 @@
           <div class="form-group">
             <label class="form-label">Ação técnica recomendada:</label>
             <div class="form-radios">
-              <label><input type="radio" name="acao-tipo" value="Aprovar recomendação integral" checked> Aprovar
-                recomendação integral</label>
-              <label><input type="radio" name="acao-tipo" value="Vistoria técnica presencial"> Solicitar vistoria
-                técnica presencial</label>
-              <label><input type="radio" name="acao-tipo" value="Ajuste de espécies nativas"> Ajustar espécies para
-                maior sombreamento</label>
+              <label><input type="radio" name="acao-tipo" value="Aprovar intervenção" checked> Aprovar intervenção prioritária</label>
+              <label><input type="radio" name="acao-tipo" value="Suspender intervenção"> Suspender intervenção cautelarmente</label>
+              <label><input type="radio" name="acao-tipo" value="Solicitar reavaliação de campo"> Solicitar reavaliação de campo e indicadores</label>
             </div>
           </div>
           <div class="modal-footer">

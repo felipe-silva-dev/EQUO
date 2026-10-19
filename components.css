@@ -2011,6 +2011,179 @@ body.dark-theme .accordion-body {
   margin-top: 6px;
 }
 
+.btn-dossier-link-justify {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: none;
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+  color: #475569;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 6px 8px;
+  cursor: pointer;
+  margin-top: 6px;
+  width: 100%;
+  transition: all 0.15s ease;
+}
+
+.btn-dossier-link-justify:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.btn-dossier-edit-notes {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: inherit;
+  text-decoration: underline;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  margin-top: 4px;
+}
+
+/* ── Barra de Atalho de Seleção no Mapa (Mobile / UX Ágil) ─────── */
+.map-selection-quick-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-top: 10px;
+  box-shadow: 0 2px 5px rgba(22, 101, 52, 0.08);
+  animation: fadeIn 0.18s ease-in-out;
+}
+
+.map-selection-quick-bar[hidden] {
+  display: none !important;
+}
+
+.map-selection-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.map-sel-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #1b8a63;
+}
+
+.map-sel-texts {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.map-sel-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #14532d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.map-sel-meta {
+  font-size: 0.72rem;
+  color: #166534;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-map-goto-dossier {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #166534;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.btn-map-goto-dossier:hover {
+  background: #14532d;
+  transform: translateY(-1px);
+}
+
+.btn-ver-mapa-anchor {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f8fafc;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-ver-mapa-anchor:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+body.dark-theme .map-selection-quick-bar {
+  background: #14281e;
+  border-color: #22c55e;
+}
+
+body.dark-theme .map-sel-name {
+  color: #f0fdf4;
+}
+
+body.dark-theme .map-sel-meta {
+  color: #86efac;
+}
+
+body.dark-theme .btn-map-goto-dossier {
+  background: #22c55e;
+  color: #052e16;
+}
+
+body.dark-theme .btn-ver-mapa-anchor {
+  background: #262626;
+  border-color: #404040;
+  color: #e5e7eb;
+}
+
+body.dark-theme .btn-dossier-link-justify {
+  border-color: #475569;
+  color: #94a3b8;
+}
+
+body.dark-theme .btn-dossier-link-justify:hover {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
 @media (max-width: 768px) {
   .btn-sidebar-toggle {
     display: inline-flex !important;
@@ -2056,12 +2229,26 @@ body.dark-theme .accordion-body {
     grid-template-columns: 1fr;
   }
   .compact-actions {
-    grid-template-columns: 1fr;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 6px;
   }
-  .compact-actions .btn-dossier {
-    min-height: 40px;
-    font-size: 0.8rem;
-    padding: 8px 12px;
+  .compact-actions .btn-dossier-approve {
+    grid-column: 1 / -1;
+    min-height: 44px;
+    font-size: 0.86rem;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .compact-actions .btn-dossier-suspend,
+  .compact-actions .btn-dossier-reassess {
+    min-height: 42px;
+    font-size: 0.78rem;
+    padding: 8px 10px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2071,25 +2258,53 @@ body.dark-theme .accordion-body {
     flex-direction: column;
     align-items: flex-start;
   }
+  .card-mapa-principal,
+  .card-painel-detalhes {
+    padding: 14px !important;
+    border-radius: 14px !important;
+  }
   .map-toolbar-wrap {
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
+    padding: 8px 10px;
   }
   .map-filter-group {
-    flex-wrap: wrap;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
     width: 100%;
   }
+  .map-zone-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    width: 100%;
+    margin-bottom: 0;
+  }
+  .zone-pill {
+    padding: 6px 4px;
+    font-size: 0.71rem;
+    text-align: center;
+    border-radius: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .map-layer-bar {
+    display: flex;
     flex-wrap: wrap;
     gap: 4px;
     width: 100%;
   }
   .layer-pill {
-    flex: 1 1 auto;
+    flex: 1 1 calc(33.333% - 4px);
+    min-width: 70px;
     text-align: center;
-    padding: 4px 6px;
-    font-size: 0.7rem;
+    padding: 6px 4px;
+    font-size: 0.70rem;
+    white-space: nowrap;
   }
 
   /* ── Adaptação do Mapa no Mobile ─────────────────────────────── */
