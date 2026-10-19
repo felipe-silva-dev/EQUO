@@ -66,9 +66,6 @@ O repositório inclui o arquivo `vercel.json` pré-configurado com redirecioname
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [
-    { "source": "/", "destination": "/login.html", "permanent": false }
-  ],
   "headers": [
     {
       "source": "/(.*)",
