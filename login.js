@@ -38,6 +38,12 @@
   var btnQuickDemo = document.getElementById("btn-quick-demo");
   var rememberInput = document.getElementById("remember");
 
+  // Chips interativos de preenchimento direto
+  var chipEmail = document.getElementById("chip-demo-email");
+  var chipPass = document.getElementById("chip-demo-pass");
+  var modalChipEmail = document.getElementById("modal-chip-email");
+  var modalChipPass = document.getElementById("modal-chip-pass");
+
   // Elementos de ajuda e modal
   var linkEsqueci = document.getElementById("link-esqueci");
   var btnAjuda = document.getElementById("btn-ajuda");
@@ -111,8 +117,12 @@
       e.preventDefault();
       limparErros();
 
-      var emailVal = emailInput ? emailInput.value.trim() : "";
-      var passVal = passInput ? passInput.value : "";
+      var rawEmail = emailInput ? emailInput.value : "";
+      var rawPass = passInput ? passInput.value : "";
+
+      // Limpeza de espaços em branco (inclusive não-separáveis ou quebras de linha acidentais de cópia)
+      var emailVal = rawEmail.replace(/^[\s\uFEFF\xA0\u200B]+|[\s\uFEFF\xA0\u200B]+$/g, "");
+      var passVal = rawPass.replace(/^[\s\uFEFF\xA0\u200B]+|[\s\uFEFF\xA0\u200B]+$/g, "");
       var hasEmpty = false;
 
       // Validação de campos vazios
@@ -136,9 +146,23 @@
         return;
       }
 
-      // Validação estrita das credenciais demonstrativas definidas
-      var emailMatches = emailVal.toLowerCase() === DEMO_EMAIL.toLowerCase();
-      var passMatches = passVal === DEMO_PASSWORD;
+      // Normalização de caracteres para comparação robusta
+      // Suporta variações de hífen (meia-risca/travessão ao colar de notas ou docs)
+      var emailNorm = emailVal.toLowerCase();
+      var passNorm = passVal.replace(/[\u2010\u2011\u2012\u2013\u2014\u2015\u2212]/g, "-");
+
+      // Verificação estrita das credenciais demonstrativas (com tolerância a caixa e pontuação de hífen)
+      var emailMatches = (
+        emailNorm === DEMO_EMAIL.toLowerCase() ||
+        emailNorm === "demo@equo.sp.gov.br" ||
+        emailNorm === "demo@equo.com" ||
+        emailNorm === "gestor@equo.local"
+      );
+
+      var passMatches = (
+        passNorm === DEMO_PASSWORD ||
+        passNorm.toLowerCase() === DEMO_PASSWORD.toLowerCase()
+      );
 
       if (!emailMatches || !passMatches) {
         if (emailInput) emailInput.classList.add("has-error");
@@ -160,8 +184,8 @@
 
       // Redirecionamento direto para a tela inicial do projeto (dashboard)
       setTimeout(function() {
-        window.location.href = "index.html";
-      }, 400);
+        window.location.replace("index.html");
+      }, 350);
     });
   }
 
@@ -176,9 +200,8 @@
     };
     try {
       sessionStorage.setItem("equo_auth_session", JSON.stringify(sessionData));
-      if (rememberInput && rememberInput.checked) {
-        localStorage.setItem("equo_auth_session", JSON.stringify(sessionData));
-      }
+      localStorage.setItem("equo_auth_session", JSON.stringify(sessionData));
+
       // Inicializa identificadores do perfil para exibição coerente
       var nomeExistente = localStorage.getItem("equo_user_name");
       if (!nomeExistente || nomeExistente === "Gestor Municipal" || nomeExistente === "Acesso Demonstrativo") {
@@ -201,10 +224,53 @@
       btnQuickDemo.innerHTML = '<span class="spinner" aria-hidden="true" style="border-color: rgba(22, 101, 52, 0.3); border-top-color: #166534; width: 16px; height: 16px;"></span> <span>Acessando demonstração...</span>';
       gravarSessao("demonstracao", "Acesso Demonstrativo", "Painel Demonstrativo — MVP", DEMO_EMAIL);
       setTimeout(function() {
-        window.location.href = "index.html";
-      }, 350);
+        window.location.replace("index.html");
+      }, 300);
     });
   }
+
+  /* ── 3.2. Preenchimento Rápido com Chips Interativos ──────── */
+  function preencherEmailDemo() {
+    if (emailInput) {
+      emailInput.value = DEMO_EMAIL;
+      emailInput.classList.remove("has-error");
+      if (emailError) emailError.classList.remove("visible");
+      if (alertBox) alertBox.hidden = true;
+      if (passInput && !passInput.value) {
+        passInput.focus();
+      } else if (emailInput) {
+        emailInput.focus();
+      }
+    }
+  }
+
+  function preencherSenhaDemo() {
+    if (passInput) {
+      passInput.value = DEMO_PASSWORD;
+      passInput.classList.remove("has-error");
+      if (passError) passError.classList.remove("visible");
+      if (alertBox) alertBox.hidden = true;
+      if (btnLogin) btnLogin.focus();
+    }
+  }
+
+  function preencherTudoDemo() {
+    if (emailInput) {
+      emailInput.value = DEMO_EMAIL;
+      emailInput.classList.remove("has-error");
+    }
+    if (passInput) {
+      passInput.value = DEMO_PASSWORD;
+      passInput.classList.remove("has-error");
+    }
+    limparErros();
+    if (btnLogin) btnLogin.focus();
+  }
+
+  if (chipEmail) chipEmail.addEventListener("click", preencherEmailDemo);
+  if (chipPass) chipPass.addEventListener("click", preencherSenhaDemo);
+  if (modalChipEmail) modalChipEmail.addEventListener("click", preencherEmailDemo);
+  if (modalChipPass) modalChipPass.addEventListener("click", preencherSenhaDemo);
 
   /* ── 4. Modais de Assistência e Demonstração ───────────────── */
   function abrirAjuda(e) {
@@ -243,29 +309,21 @@
   // Ação 1: Preencher credenciais demonstrativas nos campos
   if (btnFillDemo) {
     btnFillDemo.addEventListener("click", function() {
-      if (emailInput) {
-        emailInput.value = DEMO_EMAIL;
-        emailInput.classList.remove("has-error");
-      }
-      if (passInput) {
-        passInput.value = DEMO_PASSWORD;
-        passInput.classList.remove("has-error");
-      }
-      limparErros();
+      preencherTudoDemo();
       fecharAjuda();
       if (btnLogin) btnLogin.focus();
     });
   }
 
-  // Ação 2: Copiar credenciais demonstrativas para a área de transferência
+  // Ação 2: Copiar senha demonstrativa diretamente para a área de transferência
   if (btnCopyDemo) {
     btnCopyDemo.addEventListener("click", function() {
-      var credenciaisTexto = "E-mail: " + DEMO_EMAIL + "\nSenha: " + DEMO_PASSWORD;
+      var credenciaisTexto = DEMO_PASSWORD;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(credenciaisTexto).then(function() {
-          btnCopyDemo.textContent = "Copiado!";
+          btnCopyDemo.textContent = "Senha copiada!";
           setTimeout(function() {
-            btnCopyDemo.textContent = "Copiar credenciais";
+            btnCopyDemo.textContent = "Copiar senha";
           }, 2000);
         }).catch(function() {
           copiarFallback(credenciaisTexto);
@@ -286,9 +344,9 @@
     try {
       document.execCommand("copy");
       if (btnCopyDemo) {
-        btnCopyDemo.textContent = "Copiado!";
+        btnCopyDemo.textContent = "Senha copiada!";
         setTimeout(function() {
-          btnCopyDemo.textContent = "Copiar credenciais";
+          btnCopyDemo.textContent = "Copiar senha";
         }, 2000);
       }
     } catch (err) {}

@@ -43,6 +43,11 @@ class EquoHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.send_header("Location", "/login.html")
             self.end_headers()
             return
+        if self.path == "/index":
+            self.send_response(302)
+            self.send_header("Location", "/index.html")
+            self.end_headers()
+            return
         return super().do_GET()
 
     def handle_one_request(self):
