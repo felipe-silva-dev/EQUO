@@ -25,7 +25,7 @@
 <body class="login-page">
 
   <!-- Botão flutuante de alternância de tema no login -->
-  <button id="btn-toggle-theme" type="button" class="login-theme-btn" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro" style="position: fixed; top: 18px; right: 18px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.25); color: #ffffff; width: 38px; height: 38px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; z-index: 1000; transition: background 0.15s, transform 0.15s;">
+  <button id="btn-toggle-theme" type="button" class="login-theme-btn" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro">
     <svg width="20" height="20" aria-hidden="true"><use href="#i-moon"/></svg>
   </button>
 
@@ -84,6 +84,13 @@
 
   <!-- ══ Container Central com Divisão em Dois Painéis ══════════ -->
   <main class="login-container" role="main">
+
+    <!-- ── Banner Ambiental Superior (Exclusivo Mobile / Tablet) ── -->
+    <div class="login-mobile-hero" role="region" aria-label="Árvores que fazem a diferença — Mais sombra, menos calor e cidades mais saudáveis.">
+      <img src="img/arvores_diferenca.jpg"
+        alt="Árvores que fazem a diferença — Mais sombra, menos calor e cidades mais saudáveis."
+        class="login-mobile-hero-img">
+    </div>
 
     <!-- ── Painel Esquerdo: Formulário de Autenticação ──────────── -->
     <section class="login-panel-form" aria-labelledby="login-heading">
